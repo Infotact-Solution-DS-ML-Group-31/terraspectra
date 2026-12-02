@@ -1,0 +1,133 @@
+{
+  "audit_phase": "F4.1",
+  "audit_date": "2026-11-30",
+  "project_deadline": "2026-12-10",
+  "repository": "terraspectra",
+  "branch": "main",
+  "baseline_commit": "05b628748807a518aea85442e64fba4abf923df3",
+  "git_status": {
+    "head": "05b628748807a518aea85442e64fba4abf923df3",
+    "origin_main": "05b628748807a518aea85442e64fba4abf923df3",
+    "ahead": 0,
+    "behind": 0,
+    "tracked_modifications": [],
+    "untracked_files_preserved": 22,
+    "working_tree_divergence": false
+  },
+  "deliverables": {
+    "docs/phase_f4_1_repository_audit.md": {
+      "status": "existing",
+      "overwritten": false
+    },
+    "docs/phase_f4_1_requirements_traceability.md": {
+      "status": "existing",
+      "overwritten": false
+    },
+    "docs/phase_f4_1_dataset_readiness.md": {
+      "status": "existing",
+      "overwritten": false
+    },
+    "docs/phase_f4_1_implementation_roadmap.md": {
+      "status": "created",
+      "overwritten": false
+    },
+    "data/processed/reports/phase_f4_1_audit.json": {
+      "status": "created",
+      "overwritten": false
+    }
+  },
+  "implemented_features": {
+    "npz_loading": "implemented_and_tested",
+    "metadata_tsv_loading": "implemented_and_tested",
+    "wavelength_handling": "partial_2436_only",
+    "quality_analysis": "implemented",
+    "roi_processing": "implemented_for_2436_and_3079",
+    "pca": "implemented_tested_and_exposed",
+    "kmeans": "implemented_tested_and_exposed",
+    "normalization_sensitivity": "implemented_tested_not_exposed",
+    "fastapi_analytics": "implemented_read_only",
+    "react_dashboard": "implemented_for_analytics",
+    "rasterio_integration": "installed_not_used",
+    "geotiff_processing": "missing",
+    "model_training": "missing",
+    "model_inference": "missing",
+    "deckgl": "missing"
+  },
+  "test_verification": {
+    "python_tests": {
+      "result": "73 passed",
+      "warning_count": 1
+    },
+    "frontend_build": {
+      "result": "passed",
+      "warning": "bundle larger than 500 kB"
+    }
+  },
+  "dataset_decisions": {
+    "botrytis_local": {
+      "exploratory_analytics": "GO",
+      "supervised_classification": "NO-GO",
+      "segmentation": "NO-GO",
+      "temporal_forecasting": "NO-GO",
+      "cross_dataset_generalization": "NO-GO"
+    },
+    "botrytis_full_metadata": {
+      "exploratory_analytics": "GO",
+      "supervised_classification": "CONDITIONAL GO",
+      "segmentation": "NO-GO",
+      "temporal_forecasting": "CONDITIONAL GO",
+      "cross_dataset_generalization": "NO-GO"
+    },
+    "zenodo_mat": {
+      "exploratory_analytics": "CONDITIONAL GO",
+      "supervised_classification": "NO-GO",
+      "segmentation": "NO-GO",
+      "temporal_forecasting": "NO-GO",
+      "cross_dataset_generalization": "NO-GO"
+    },
+    "alternaria_npz": {
+      "exploratory_analytics": "CONDITIONAL GO",
+      "supervised_classification": "NO-GO",
+      "segmentation": "NO-GO",
+      "temporal_forecasting": "NO-GO",
+      "cross_dataset_generalization": "NO-GO"
+    },
+    "usda_bacterial_leaf_spot": {
+      "archive_downloaded": false,
+      "archive_contents_verified": false,
+      "exploratory_analytics": "UNKNOWN",
+      "supervised_classification": "UNKNOWN",
+      "segmentation": "UNKNOWN",
+      "temporal_forecasting": "UNKNOWN",
+      "cross_dataset_generalization": "NO-GO"
+    }
+  },
+  "requirements_summary": {
+    "complete": 2,
+    "partial": 5,
+    "missing": 11,
+    "blocked_by_data": 1,
+    "blocked_by_hardware": 0
+  },
+  "priority_effort_hours": {
+    "priority_1_essential": "68-112",
+    "priority_2_advanced": "58-94",
+    "priority_3_research": "144-250"
+  },
+  "critical_risks": [
+    "Only 3 local cubes are available and all belong to one pathogen class",
+    "No labeled healthy versus diseased training data is locally available",
+    "Full data acquisition is not yet approved or complete",
+    "Local 2 GB GT 740M GPU is unsuitable for ViT or 3D-CNN training",
+    "No georeferenced raster, farm boundary or GeoTIFF dataset is available",
+    "No model checkpoint or inference implementation exists",
+    "The local 901-cube Botrytis archive gap prevents valid supervised generalization claims"
+  ],
+  "safety": {
+    "existing_files_modified": false,
+    "datasets_modified": false,
+    "files_committed": false,
+    "files_pushed": false,
+    "destructive_git_operations": false
+  }
+}

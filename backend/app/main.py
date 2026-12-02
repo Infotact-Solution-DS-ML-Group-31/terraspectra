@@ -19,7 +19,8 @@ from backend.app.api import (
     roi,
     reports,
     pca,
-    clustering
+    clustering,
+    ingestion,
 )
 
 app = FastAPI(
@@ -64,6 +65,7 @@ app.include_router(roi.router, prefix="/api")
 app.include_router(reports.router, prefix="/api")
 app.include_router(pca.router, prefix="/api")
 app.include_router(clustering.router, prefix="/api")
+app.include_router(ingestion.router, prefix="/api")
 
 
 @app.get("/")

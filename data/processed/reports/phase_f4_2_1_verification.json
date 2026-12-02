@@ -1,0 +1,36 @@
+{
+  "phase": "F4.2.1",
+  "verification_date": "2026-12-02",
+  "baseline_head": "05b628748807a518aea85442e64fba4abf923df3",
+  "branch": "main",
+  "commit_recommendation": "GO",
+  "defects_fixed": [
+    "Preserved Alternaria Trial 4 external TSV plant mappings (1797, 1827, 1855) with label_verified=false.",
+    "Added dataset-level plant_id namespacing across inspector.py and grouping.py to prevent cross-dataset collisions.",
+    "Added per_dataset_grouping_audits to avoid invalid cross-study pooling.",
+    "Sanitized original_file_path to project-relative POSIX paths in inventory and API responses.",
+    "Added explicit healthy_control_readiness distinguishing 8 provisional files, 4 unique arrays, and 0 verified controls.",
+    "Enforced wavelength_len vs spectral_axis consistency and explicit/declared axis conflict detection.",
+    "Added validate_window_slices() bounds checks and filtered MATLAB v7.3 internal #refs#/#subsystem# groups.",
+    "Streamed canonical_array_sha256() slice-by-slice to reduce peak memory.",
+    "Hardened IngestionService against malformed inventory JSON (HTTP 503) and unsafe dataset_id patterns.",
+    "Added requirements.txt declaring verified ingestion and backend dependencies."
+  ],
+  "per_dataset_biological_counts": {
+    "botrytis_local": {"observations": 3, "unique_verified_plants": 3, "verified_controls": 0},
+    "alternaria_local": {"observations": 3, "unique_verified_plants": 3, "verified_controls": 0},
+    "zenodo_mat": {"observations": 16, "unique_arrays": 12, "unique_verified_plants": 0, "provisional_healthy_files": 8, "unique_healthy_arrays": 4, "verified_controls": 0}
+  },
+  "dependencies": {
+    "python": "3.14.6",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "h5py": "3.16.0",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "fastapi": "0.162.7",
+    "pydantic": "2.14.3",
+    "uvicorn": "0.54.0",
+    "pytest": "9.2.0"
+  }
+}

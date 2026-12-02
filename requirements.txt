@@ -1,0 +1,15 @@
+# TerraSpectra Core, Ingestion, Analytics, and Backend Dependencies
+# Verified on Python 3.14.6 (Windows 10)
+numpy>=2.5.4,<3.0
+scipy>=1.18.1,<2.0
+h5py>=3.16.0,<4.0
+pandas>=3.1.1,<4.0
+scikit-learn>=1.9.1,<2.0
+matplotlib>=3.11.2,<4.0
+pillow>=13.0.0,<14.0
+psutil>=7.2.2,<8.0
+fastapi>=0.162.7,<1.0
+pydantic>=2.14.3,<3.0
+uvicorn>=0.54.0,<1.0
+httpx>=0.28.1,<1.0
+pytest>=9.2.0,<10.0

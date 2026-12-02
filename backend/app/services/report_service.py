@@ -72,6 +72,13 @@ REPORTS_CATALOG = [
         "type": "markdown",
         "description": "Methodology, per-cube results, stability findings, and scientific limitations for Phase F3.",
         "path": DOCS_DIR / "phase_f3_unsupervised_clustering.md"
+    },
+    {
+        "id": "phase_f4_2_dataset_inventory",
+        "title": "Phase F4.2 Multi-Format Dataset Inventory (JSON)",
+        "type": "json",
+        "description": "Standardized multi-format ingestion inventory, duplicate warnings, and biological grouping audit.",
+        "path": REPORTS_DIR / "phase_f4_2_dataset_inventory.json"
     }
 ]
 
