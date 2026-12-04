@@ -91,4 +91,46 @@ export const api = {
 
   getClusteringSpatialMap: (imageId: string, k = 3, maxSize = 64): Promise<ClusteringSpatialMapResponse> =>
     apiFetch(`/api/clustering/${imageId}/spatial-map?k=${k}&max_size=${maxSize}`),
+
+  listModels: (): Promise<unknown[]> =>
+    apiFetch('/api/models'),
+
+  getModelStatus: (): Promise<unknown> =>
+    apiFetch('/api/models/status'),
+
+  uploadDataset: async (file: File): Promise<unknown> => {
+    const form = new FormData();
+    form.append('file', file);
+    const response = await fetch(`${BASE_URL}/api/uploads`, {
+      method: 'POST',
+      body: form,
+      credentials: 'include',
+    });
+    const body = await response.json().catch(() => ({ detail: 'Upload failed' }));
+    if (!response.ok) throw new Error(`API ${response.status}: ${JSON.stringify(body)}`);
+    return body;
+  },
+
+  getUploadMetadata: (uploadId: string): Promise<unknown> =>
+    apiFetch(`/api/uploads/${uploadId}/metadata`),
+
+  deleteUpload: async (uploadId: string): Promise<void> => {
+    const response = await fetch(`${BASE_URL}/api/uploads/${uploadId}`, {
+      method: 'DELETE',
+      credentials: 'include',
+    });
+    if (!response.ok) throw new Error(`API ${response.status}: Could not delete upload`);
+  },
+
+  predict: async (modelId: string, uploadId: string): Promise<unknown> => {
+    const response = await fetch(`${BASE_URL}/api/inference/predict`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ model_id: modelId, upload_id: uploadId }),
+    });
+    const body = await response.json().catch(() => ({ detail: 'Prediction unavailable' }));
+    if (!response.ok) throw new Error(`API ${response.status}: ${JSON.stringify(body)}`);
+    return body;
+  },
 };

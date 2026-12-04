@@ -7,6 +7,9 @@ import { RoiComparisonView } from './views/RoiComparisonView';
 import { QualityReportsView } from './views/QualityReportsView';
 import { PcaAnalysisView } from './views/PcaAnalysisView';
 import { ClusteringView } from './views/ClusteringView';
+import { DatasetUploadView } from './views/DatasetUploadView';
+import { ModelExplorerView } from './views/ModelExplorerView';
+import { DiseasePredictionView } from './views/DiseasePredictionView';
 import { api } from './api/client';
 import type { ViewId } from './types/api';
 
@@ -36,6 +39,12 @@ function App() {
         return <PcaAnalysisView />;
       case 'clustering':
         return <ClusteringView />;
+      case 'dataset-upload':
+        return <DatasetUploadView />;
+      case 'model-explorer':
+        return <ModelExplorerView />;
+      case 'disease-prediction':
+        return <DiseasePredictionView />;
       default:
         return <OverviewView />;
     }

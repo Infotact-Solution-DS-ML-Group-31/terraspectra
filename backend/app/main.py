@@ -3,6 +3,8 @@ TerraSpectra FastAPI Application Entrypoint.
 Provides RESTful APIs for exploratory hyperspectral analytics.
 """
 
+import json
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -21,7 +23,84 @@ from backend.app.api import (
     pca,
     clustering,
     ingestion,
+    models,
+    uploads,
+    inference,
 )
+from backend.app.services.upload_service import MAX_UPLOAD_BYTES
+
+
+class RequestBodyLimitMiddleware:
+    """Reject oversized requests before multipart parsing buffers uploads."""
+
+    def __init__(self, app, max_bytes: int) -> None:
+        self.app = app
+        self.max_bytes = max_bytes
+
+    async def __call__(self, scope, receive, send):
+        if (
+            scope["type"] != "http"
+            or scope.get("method") != "POST"
+            or scope.get("path") != "/api/uploads"
+        ):
+            await self.app(scope, receive, send)
+            return
+
+        headers = dict(scope.get("headers", []))
+        content_length = headers.get(b"content-length")
+        if content_length is not None:
+            try:
+                declared_size = int(content_length)
+            except ValueError:
+                declared_size = self.max_bytes + 1
+            if declared_size > self.max_bytes:
+                await self._send_too_large(send)
+                return
+
+        received = 0
+        oversized = False
+        response_messages = []
+
+        async def limited_receive():
+            nonlocal received, oversized
+            message = await receive()
+            if message["type"] == "http.request":
+                received += len(message.get("body", b""))
+                if received > self.max_bytes:
+                    oversized = True
+                    return {"type": "http.request", "body": b"", "more_body": False}
+            return message
+
+        async def buffered_send(message):
+            response_messages.append(message)
+
+        await self.app(scope, limited_receive, buffered_send)
+        if oversized:
+            await self._send_too_large(send)
+            return
+        for message in response_messages:
+            await send(message)
+
+    async def _send_too_large(self, send):
+        body = json.dumps(
+            {
+                "detail": {
+                    "error": "request_too_large",
+                    "message": f"Maximum request body is {self.max_bytes} bytes.",
+                }
+            }
+        ).encode("utf-8")
+        await send(
+            {
+                "type": "http.response.start",
+                "status": 413,
+                "headers": [
+                    (b"content-type", b"application/json"),
+                    (b"content-length", str(len(body)).encode("ascii")),
+                ],
+            }
+        )
+        await send({"type": "http.response.body", "body": body})
 
 app = FastAPI(
     title=APP_NAME,
@@ -34,6 +113,7 @@ app = FastAPI(
     docs_url="/docs",
     redoc_url="/redoc"
 )
+app.add_middleware(RequestBodyLimitMiddleware, max_bytes=MAX_UPLOAD_BYTES)
 
 ALLOWED_ORIGINS = [
     "http://localhost:5173",
@@ -66,6 +146,9 @@ app.include_router(reports.router, prefix="/api")
 app.include_router(pca.router, prefix="/api")
 app.include_router(clustering.router, prefix="/api")
 app.include_router(ingestion.router, prefix="/api")
+app.include_router(models.router, prefix="/api")
+app.include_router(uploads.router, prefix="/api")
+app.include_router(inference.router, prefix="/api")
 
 
 @app.get("/")

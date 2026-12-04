@@ -1,0 +1,37 @@
+{
+  "status": "IMPLEMENTED",
+  "real_inference_status": "unavailable",
+  "synthetic_prediction_status": "prohibited",
+  "upload_limits": {
+    "max_upload_bytes": 268435456,
+    "max_request_body_bytes": 268435456,
+    "max_spectral_bands": 4096,
+    "max_dimension": 4096,
+    "max_elements": 268435456,
+    "max_uncompressed_array_bytes": 536870912,
+    "max_stored_upload_bytes": 1073741824,
+    "max_concurrent_validations": 2,
+    "upload_ttl_seconds": 86400
+  },
+  "supported_upload_formats": ["npz", "mat", "h5", "hdf5"],
+  "model_registry_status": "unavailable",
+  "api_endpoints": [
+    "GET /api/models",
+    "GET /api/models/status",
+    "GET /api/models/{model_id}",
+    "GET /api/models/{model_id}/evaluation",
+    "POST /api/uploads",
+    "GET /api/uploads/{upload_id}",
+    "GET /api/uploads/{upload_id}/metadata",
+    "GET /api/uploads/{upload_id}/validation",
+    "DELETE /api/uploads/{upload_id}",
+    "POST /api/inference/predict",
+    "GET /api/inference/results/{result_id}"
+  ],
+  "test_status": {
+    "focused_api": "7 passed",
+    "full_python_suite": "119 passed",
+    "frontend_production_build": "passed",
+    "browser_testing": "not_performed"
+  }
+}

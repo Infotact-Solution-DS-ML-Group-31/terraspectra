@@ -1,0 +1,13 @@
+{
+  "reason": "Real supervised evaluation is blocked: only 3 of 904 candidate cubes are local, all 3 belong to B. pseudocinerea, and no verified healthy or B. cinerea cubes are available locally.",
+  "registry_status": "unavailable",
+  "status": "NO-GO",
+  "task_readiness": {
+    "binary_disease_classification": "NO-GO",
+    "disease_severity_estimation": "NO-GO",
+    "early_disease_detection": "CONDITIONAL-GO",
+    "multiclass_classification": "NO-GO",
+    "segmentation": "CONDITIONAL-GO",
+    "temporal_forecasting": "NO-GO"
+  }
+}

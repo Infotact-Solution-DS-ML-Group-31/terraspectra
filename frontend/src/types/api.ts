@@ -134,7 +134,10 @@ export type ViewId =
   | 'roi-comparison'
   | 'pca-analysis'
   | 'clustering'
-  | 'quality-reports';
+  | 'quality-reports'
+  | 'dataset-upload'
+  | 'model-explorer'
+  | 'disease-prediction';
 
 export type CubeId = '2436' | '2973' | '3079';
 

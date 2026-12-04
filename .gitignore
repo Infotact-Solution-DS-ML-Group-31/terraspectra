@@ -37,6 +37,12 @@ data/mock/*.h5
 models/*.pt
 models/*.pth
 models/*.onnx
+data/processed/deep_learning/*.pt
+data/processed/deep_learning/*.pt.json
+data/processed/deep_learning/*.pth
+data/processed/deep_learning/*.ckpt
+data/uploads/
+temp/uploads/
 
 # Generated predictions
 outputs/predictions/

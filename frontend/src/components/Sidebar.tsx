@@ -9,6 +9,9 @@ import {
   Microscope,
   ScanLine,
   Boxes,
+  Upload,
+  Cpu,
+  Activity,
 } from 'lucide-react';
 import type { ViewId } from '../types/api';
 
@@ -26,6 +29,9 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'pca-analysis', label: 'PCA Analysis', icon: <ScanLine size={18} /> },
   { id: 'clustering', label: 'Exploratory Clustering', icon: <Boxes size={18} /> },
   { id: 'quality-reports', label: 'Quality & Reports', icon: <ClipboardList size={18} /> },
+  { id: 'dataset-upload', label: 'Dataset Upload', icon: <Upload size={18} /> },
+  { id: 'model-explorer', label: 'Model Explorer', icon: <Cpu size={18} /> },
+  { id: 'disease-prediction', label: 'Disease Prediction', icon: <Activity size={18} /> },
 ];
 
 interface SidebarProps {

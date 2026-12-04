@@ -1,0 +1,46 @@
+{
+  "status": "IMPLEMENTED_SOFTWARE_ONLY",
+  "registry_status": "unavailable",
+  "real_training_status": "blocked",
+  "synthetic_smoke_test_status": "required",
+  "inference_api_go": "NO-GO",
+  "scientific_validation": "not_performed",
+  "pytorch": {
+    "python": "3.14.6",
+    "torch": "2.15.0+cpu",
+    "cuda_available": false
+  },
+  "smoke_test_shapes": {
+    "cnn": [1, 2],
+    "vit": [1, 2],
+    "hybrid": [1, 2]
+  },
+  "parameter_counts": {
+    "cnn": 32706,
+    "vit": 149314,
+    "hybrid": 190534
+  },
+  "204_band_configuration": {
+    "input_shape": [1, 1, 204, 8, 8],
+    "cnn": {
+      "base_channels": 16,
+      "embedding_dim": 64,
+      "classes": 2
+    },
+    "vit": {
+      "embedding_dim": 64,
+      "depth": 2,
+      "heads": 4,
+      "mlp_dim": 128,
+      "spectral_patch": 16,
+      "spatial_patch": [4, 4]
+    },
+    "hybrid_fusion_dim": 64
+  },
+  "test_status": {
+    "focused_deep_learning": "13 passed (includes 204-band software checks)",
+    "focused_ml_and_deep_learning": "22 passed",
+    "focused_f4_5_integration": "7 passed",
+    "full_python_suite": "119 passed"
+  }
+}
