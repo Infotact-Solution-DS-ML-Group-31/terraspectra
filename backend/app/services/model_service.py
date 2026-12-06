@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-from pathlib import Path
 from typing import Optional
 
 from src.ml.model_registry import unified_model_registry
@@ -27,6 +26,5 @@ class ModelService:
             "reason": "No real disease evaluation is available.",
             "synthetic_metrics_are_not_reported": True,
         }
-
 
 model_service = ModelService()

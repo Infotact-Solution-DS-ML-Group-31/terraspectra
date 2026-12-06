@@ -1,15 +1,16 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { OverviewView } from './views/OverviewView';
 import { DatasetExplorerView } from './views/DatasetExplorerView';
 import { SpectralAnalyticsView } from './views/SpectralAnalyticsView';
 import { RoiComparisonView } from './views/RoiComparisonView';
 import { QualityReportsView } from './views/QualityReportsView';
-import { PcaAnalysisView } from './views/PcaAnalysisView';
-import { ClusteringView } from './views/ClusteringView';
+const PcaAnalysisView = lazy(() => import('./views/PcaAnalysisView').then((module) => ({ default: module.PcaAnalysisView })));
+const ClusteringView = lazy(() => import('./views/ClusteringView').then((module) => ({ default: module.ClusteringView })));
 import { DatasetUploadView } from './views/DatasetUploadView';
 import { ModelExplorerView } from './views/ModelExplorerView';
 import { DiseasePredictionView } from './views/DiseasePredictionView';
+const GisDashboardView = lazy(() => import('./views/GisDashboardView').then((module) => ({ default: module.GisDashboardView })));
 import { api } from './api/client';
 import type { ViewId } from './types/api';
 
@@ -45,6 +46,8 @@ function App() {
         return <ModelExplorerView />;
       case 'disease-prediction':
         return <DiseasePredictionView />;
+      case 'gis-dashboard':
+        return <GisDashboardView />;
       default:
         return <OverviewView />;
     }
@@ -59,7 +62,9 @@ function App() {
       />
       <main className="flex-1 overflow-y-auto">
         <div className="min-h-full px-8 py-8">
-          {renderView()}
+          <Suspense fallback={<div className="text-sm text-slate-400">Loading view...</div>}>
+            {renderView()}
+          </Suspense>
         </div>
       </main>
     </div>

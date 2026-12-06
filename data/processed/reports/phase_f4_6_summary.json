@@ -1,0 +1,31 @@
+{
+  "phase": "F4.6",
+  "status": "complete",
+  "geospatial_dependencies": {
+    "rasterio": "1.5.2",
+    "pyproj": "3.8.0",
+    "shapely": "2.2.0"
+  },
+  "synthetic_fixture": {
+    "path": "data/mock/synthetic_geotiff.tif",
+    "dimensions": [64, 64],
+    "bands": 8,
+    "crs": "EPSG:32643",
+    "provenance": "deterministic synthetic fixture",
+    "disease_labels": false
+  },
+  "limitations": [
+    "No real agricultural GeoTIFF was acquired.",
+    "No disease-risk or temporal forecast map is implemented.",
+    "Anomaly scores are exploratory cosine-dissimilarity measures only; not disease labels or probabilities."
+  ],
+  "anomaly_method": "1 - abs(cosine_similarity(pixel_spectrum, median_valid_reference_spectrum)); clipped to [0,1], zero norm yields score 1, nodata/non-finite excluded",
+  "verification": {
+    "python_tests": "superseded by F4.7 validation",
+    "focused_tests": "superseded by F4.7 validation",
+    "frontend_build": "passed with Vite 6.4.6",
+    "backend_http_smoke": "passed",
+    "frontend_http_smoke": "passed",
+    "browser_visual_alignment": "browser rendered raster and boundary layers; pan/zoom attempted; visual placement remains unverified"
+  }
+}

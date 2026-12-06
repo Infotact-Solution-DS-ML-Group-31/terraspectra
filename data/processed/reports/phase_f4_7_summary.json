@@ -1,0 +1,46 @@
+{
+  "phase": "F4.7",
+  "status": "complete",
+  "head": "4bdd0cf43c63731669e3b6b103ce69148bbe5972",
+  "committed": false,
+  "pushed": false,
+  "focused_tests": {
+    "result": "70 passed",
+    "runtime_seconds": 28.27,
+    "warnings": 1
+  },
+  "full_python_tests": {
+    "result": "133 passed",
+    "runtime_seconds": 52.84,
+    "warnings": 1
+  },
+  "frontend_build": {
+    "result": "passed",
+    "runtime_seconds": 20.21,
+    "typescript": "passed",
+    "chunk_warning": "index 608.61 kB; GIS 941.37 kB"
+  },
+  "vite_version": "6.4.6",
+  "npm_audit_vulnerabilities": 0,
+  "npm_ci_dry_run": "passed",
+  "browser_verification": "automated: analytics views and prediction-unavailable state; GIS raster upload, band/opacity, boundary/area and anomaly tested without console errors; backend logged HTTP 200 for export download but browser harness did not surface a Download object; reduced viewport and visual alignment not conclusively verified",
+  "selected_band_export": {
+    "valid_geotiff": true,
+    "crs": "EPSG:32643",
+    "dimensions": [64, 64],
+    "bands": 1,
+    "nodata": -9999.0,
+    "transform": [10.0, 0.0, 500000.0, 0.0, -10.0, 2000000.0]
+  },
+  "anomaly_export": {
+    "valid_geotiff": true,
+    "crs": "EPSG:32643",
+    "dimensions": [64, 64],
+    "bands": 1,
+    "nodata": "NaN",
+    "masked_pixels": 4,
+    "transform": [10.0, 0.0, 500000.0, 0.0, -10.0, 2000000.0]
+  },
+  "real_model_inference": "zero publicly eligible models; route returns HTTP 503; isolated trusted-checksum unvalidated synthetic DL helper test computed logits/probabilities; no end-to-end route integration",
+  "temporal_forecasting": "unsupported"
+}

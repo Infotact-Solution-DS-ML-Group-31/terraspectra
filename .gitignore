@@ -32,6 +32,9 @@ data/raw/
 data/processed/cubes/
 data/processed/**/*.npy
 data/mock/*.h5
+data/mock/*.tif
+data/mock/*.tiff
+data/mock/synthetic_geotiff_boundary.geojson
 
 # Model weights
 models/*.pt
@@ -43,6 +46,7 @@ data/processed/deep_learning/*.pth
 data/processed/deep_learning/*.ckpt
 data/uploads/
 temp/uploads/
+data/geospatial/generated/
 
 # Generated predictions
 outputs/predictions/

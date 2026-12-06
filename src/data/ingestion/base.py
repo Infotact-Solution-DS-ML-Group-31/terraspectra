@@ -190,16 +190,18 @@ def compute_array_stats_from_chunks(chunks: Iterable[np.ndarray]) -> Dict[str, A
     max_val: Optional[float] = None
 
     for chunk in chunks:
-        arr = np.asarray(chunk)
+        masked = np.ma.isMaskedArray(chunk)
+        arr = np.asarray(np.ma.getdata(chunk))
+        valid_mask = ~np.ma.getmaskarray(chunk) if masked else None
         if arr.dtype.kind == "f":
-            nans = int(np.isnan(arr).sum())
-            infs = int(np.isinf(arr).sum())
+            nans = int(np.isnan(arr).sum()) if valid_mask is None else int((np.isnan(arr) & valid_mask).sum())
+            infs = int(np.isinf(arr).sum()) if valid_mask is None else int((np.isinf(arr) & valid_mask).sum())
             nan_count += nans
             inf_count += infs
-            finite_mask = np.isfinite(arr)
+            finite_mask = np.isfinite(arr) if valid_mask is None else np.isfinite(arr) & valid_mask
             finite_vals = arr[finite_mask]
         else:
-            finite_vals = arr.ravel()
+            finite_vals = arr.ravel() if valid_mask is None else arr[valid_mask]
 
         if finite_vals.size > 0:
             gt1_count += int(np.count_nonzero(finite_vals > 1.0))

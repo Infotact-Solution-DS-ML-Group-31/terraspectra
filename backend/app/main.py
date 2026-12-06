@@ -26,6 +26,7 @@ from backend.app.api import (
     models,
     uploads,
     inference,
+    geospatial,
 )
 from backend.app.services.upload_service import MAX_UPLOAD_BYTES
 
@@ -38,11 +39,15 @@ class RequestBodyLimitMiddleware:
         self.max_bytes = max_bytes
 
     async def __call__(self, scope, receive, send):
-        if (
-            scope["type"] != "http"
-            or scope.get("method") != "POST"
-            or scope.get("path") != "/api/uploads"
-        ):
+        if scope["type"] != "http" or scope.get("method") != "POST":
+            await self.app(scope, receive, send)
+            return
+        path = scope.get("path", "")
+        if path == "/api/uploads":
+            request_limit = self.max_bytes
+        elif path.startswith("/api/geospatial/"):
+            request_limit = min(self.max_bytes, 8 * 1024 * 1024)
+        else:
             await self.app(scope, receive, send)
             return
 
@@ -52,9 +57,9 @@ class RequestBodyLimitMiddleware:
             try:
                 declared_size = int(content_length)
             except ValueError:
-                declared_size = self.max_bytes + 1
-            if declared_size > self.max_bytes:
-                await self._send_too_large(send)
+                declared_size = request_limit + 1
+            if declared_size > request_limit:
+                await self._send_too_large(send, request_limit)
                 return
 
         received = 0
@@ -66,7 +71,7 @@ class RequestBodyLimitMiddleware:
             message = await receive()
             if message["type"] == "http.request":
                 received += len(message.get("body", b""))
-                if received > self.max_bytes:
+                if received > request_limit:
                     oversized = True
                     return {"type": "http.request", "body": b"", "more_body": False}
             return message
@@ -76,17 +81,17 @@ class RequestBodyLimitMiddleware:
 
         await self.app(scope, limited_receive, buffered_send)
         if oversized:
-            await self._send_too_large(send)
+            await self._send_too_large(send, request_limit)
             return
         for message in response_messages:
             await send(message)
 
-    async def _send_too_large(self, send):
+    async def _send_too_large(self, send, request_limit: int):
         body = json.dumps(
             {
                 "detail": {
                     "error": "request_too_large",
-                    "message": f"Maximum request body is {self.max_bytes} bytes.",
+                    "message": f"Maximum request body is {request_limit} bytes.",
                 }
             }
         ).encode("utf-8")
@@ -149,6 +154,7 @@ app.include_router(ingestion.router, prefix="/api")
 app.include_router(models.router, prefix="/api")
 app.include_router(uploads.router, prefix="/api")
 app.include_router(inference.router, prefix="/api")
+app.include_router(geospatial.router, prefix="/api")
 
 
 @app.get("/")

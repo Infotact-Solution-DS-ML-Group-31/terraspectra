@@ -33,7 +33,7 @@ MAX_ELEMENT_COUNT = 268_435_456
 MAX_DIMENSION = 4096
 MAX_CONCURRENT_VALIDATIONS = 2
 UPLOAD_TTL_SECONDS = 24 * 60 * 60
-SUPPORTED_EXTENSIONS = {".npz", ".mat", ".h5", ".hdf5"}
+SUPPORTED_EXTENSIONS = {".npz", ".mat", ".h5", ".hdf5", ".tif", ".tiff"}
 SAFE_ID_RE = re.compile(r"^[0-9a-f]{32}$")
 SIGNATURES = {
     b"\x89HDF\r\n\x1a\n",
@@ -73,6 +73,8 @@ class UploadService:
             return prefix.startswith(b"\x89HDF\r\n\x1a\n")
         if extension == ".mat":
             return b"MATLAB" in prefix or prefix.startswith(b"\x84\x68")
+        if extension in {".tif", ".tiff"}:
+            return prefix.startswith((b"II*\x00", b"MM\x00*", b"II+\x00", b"MM\x00+"))
         return False
 
     async def upload(self, file: UploadFile) -> Dict[str, Any]:
@@ -128,7 +130,7 @@ class UploadService:
                 "status_code": 415,
                 "body": {
                     "error": "unsupported_format",
-                    "message": "Supported extensions are NPZ, MAT, H5 and HDF5.",
+                    "message": "Supported extensions are NPZ, MAT, H5, HDF5, TIF and TIFF.",
                 },
             }
 
@@ -202,6 +204,16 @@ class UploadService:
             record = self._records.get(upload_id)
             return dict(record) if record is not None else None
 
+    def list_validated_geotiff_uploads(self) -> list[Dict[str, Any]]:
+        self.cleanup_expired()
+        with self._lock:
+            return [
+                dict(record)
+                for record in self._records.values()
+                if record["status"] == "validated"
+                and Path(record["stored_filename"]).suffix.lower() in {".tif", ".tiff"}
+            ]
+
     def cleanup_expired(self) -> None:
         cutoff = time.time() - UPLOAD_TTL_SECONDS
         with self._lock:
@@ -270,12 +282,13 @@ class UploadService:
                     raise MalformedDatasetError(
                         f"Spectral band count exceeds the {MAX_SPECTRAL_BANDS} limit."
                     )
-                meta = registry.inspect_file(
-                    resolved,
-                    dataset_id=f"upload:{upload_id}",
-                    check_values=True,
-                    compute_hash=True,
-                )
+                if meta.file_format != "geotiff":
+                    meta = registry.inspect_file(
+                        resolved,
+                        dataset_id=f"upload:{upload_id}",
+                        check_values=True,
+                        compute_hash=True,
+                    )
                 result = {
                     "is_valid": meta.is_valid,
                     "file_format": meta.file_format,
@@ -284,35 +297,37 @@ class UploadService:
                     "spectral_axis": meta.spectral_axis,
                     "wavelength_available": meta.wavelength_available,
                     "calibration_status": meta.calibration_status,
+                    "georeferencing": meta.georeferencing,
                     "finite_check_passed": meta.finite_check_passed,
                     "nan_count": meta.nan_count,
                     "inf_count": meta.inf_count,
                     "warnings": meta.validation_warnings,
                     "errors": meta.validation_errors,
-                    "sha256": meta.content_sha256,
+                    "sha256": meta.content_sha256 or record["sha256"],
                 }
-                try:
-                    loaded = registry.load_file(
-                        resolved,
-                        dataset_id=f"upload:{upload_id}",
-                        spectral_axis=meta.spectral_axis,
-                        array_key=meta.array_key,
-                        reject_non_finite=False,
-                    )
-                    cube = loaded.data
-                    spatial = cube.reshape(-1, cube.shape[-1])
-                    finite = spatial[np.isfinite(spatial).all(axis=1)]
-                    if finite.size:
-                        mean_profile = np.asarray(finite.mean(axis=0), dtype=float).tolist()
-                        median_profile = np.asarray(np.median(finite, axis=0), dtype=float).tolist()
-                        result["spectral_statistics"] = {
-                            "mean_profile": mean_profile,
-                            "median_profile": median_profile,
-                            "valid_pixel_count": int(finite.shape[0]),
-                            "whole_cube_analysis": True,
-                        }
-                except Exception as exc:
-                    result["errors"].append(f"Spectral statistics unavailable: {exc}")
+                if meta.file_format != "geotiff":
+                    try:
+                        loaded = registry.load_file(
+                            resolved,
+                            dataset_id=f"upload:{upload_id}",
+                            spectral_axis=meta.spectral_axis,
+                            array_key=meta.array_key,
+                            reject_non_finite=False,
+                        )
+                        cube = loaded.data
+                        spatial = cube.reshape(-1, cube.shape[-1])
+                        finite = spatial[np.isfinite(spatial).all(axis=1)]
+                        if finite.size:
+                            mean_profile = np.asarray(finite.mean(axis=0), dtype=float).tolist()
+                            median_profile = np.asarray(np.median(finite, axis=0), dtype=float).tolist()
+                            result["spectral_statistics"] = {
+                                "mean_profile": mean_profile,
+                                "median_profile": median_profile,
+                                "valid_pixel_count": int(finite.shape[0]),
+                                "whole_cube_analysis": True,
+                            }
+                    except Exception as exc:
+                        result["errors"].append(f"Spectral statistics unavailable: {exc}")
                 status = "validated" if meta.is_valid else "rejected"
             except AmbiguousSpectralAxisError as exc:
                 status = "rejected"

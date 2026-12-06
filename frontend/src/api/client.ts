@@ -37,6 +37,76 @@ async function apiFetch<T>(path: string): Promise<T> {
 }
 
 export const api = {
+  listGeospatialRasters: (): Promise<{ rasters: Array<{ raster_id: string; name: string; provenance: string; width: number; height: number; band_count: number; crs: string | null }> }> =>
+    apiFetch('/api/geospatial/rasters'),
+
+  getGeospatialMetadata: (rasterId: string): Promise<Record<string, any>> =>
+    apiFetch(`/api/geospatial/rasters/${rasterId}/metadata`),
+
+  getGeospatialPreview: (rasterId: string, band = 1, maxWidth = 512): Promise<any> =>
+    apiFetch(`/api/geospatial/rasters/${rasterId}/preview?band=${band}&max_width=${maxWidth}`),
+
+  validateGeospatialGeometry: async (geojson: unknown): Promise<unknown> => {
+    const response = await fetch(`${BASE_URL}/api/geospatial/geometry/validate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(geojson),
+      credentials: 'include',
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error(`API ${response.status}: ${JSON.stringify(body)}`);
+    return body;
+  },
+
+  getGeospatialDemoBoundary: (): Promise<unknown> =>
+    apiFetch('/api/geospatial/geometry/demo'),
+
+  calculateGeospatialArea: async (geojson: unknown): Promise<Record<string, number>> => {
+    const response = await fetch(`${BASE_URL}/api/geospatial/geometry/area`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(geojson),
+      credentials: 'include',
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error(`API ${response.status}: ${JSON.stringify(body)}`);
+    return body;
+  },
+
+  runGeospatialAnomaly: async (rasterId: string): Promise<Record<string, unknown>> => {
+    const response = await fetch(`${BASE_URL}/api/geospatial/rasters/${rasterId}/anomaly`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{}',
+      credentials: 'include',
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error(`API ${response.status}: ${JSON.stringify(body)}`);
+    return body;
+  },
+
+  exportGeospatialRaster: async (rasterId: string, band?: number): Promise<{ download_url: string }> => {
+    const response = await fetch(`${BASE_URL}/api/geospatial/rasters/${rasterId}/export${band ? `?band=${band}` : ''}`, {
+      method: 'POST',
+      credentials: 'include',
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error(`API ${response.status}: ${JSON.stringify(body)}`);
+    return body;
+  },
+
+  exportGeospatialAnomaly: async (rasterId: string): Promise<{ download_url: string }> => {
+    const response = await fetch(`${BASE_URL}/api/geospatial/rasters/${rasterId}/export/anomaly`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{}',
+      credentials: 'include',
+    });
+    const body = await response.json();
+    if (!response.ok) throw new Error(`API ${response.status}: ${JSON.stringify(body)}`);
+    return body;
+  },
+
   health: (): Promise<HealthResponse> =>
     apiFetch('/api/health'),
 

@@ -137,7 +137,8 @@ export type ViewId =
   | 'quality-reports'
   | 'dataset-upload'
   | 'model-explorer'
-  | 'disease-prediction';
+  | 'disease-prediction'
+  | 'gis-dashboard';
 
 export type CubeId = '2436' | '2973' | '3079';
 

@@ -4,7 +4,7 @@ TerraSpectra Multi-Format Hyperspectral Ingestion and Validation Package (Phase 
 
 from src.data.ingestion.adapters import (
     AdapterRegistry,
-    GeoTiffAdapterStub,
+    GeoTiffAdapter,
     Hdf5Adapter,
     MatAdapter,
     NpzAdapter,
@@ -40,7 +40,7 @@ __all__ = [
     "AdapterRegistry",
     "AmbiguousSpectralAxisError",
     "FormatCapabilities",
-    "GeoTiffAdapterStub",
+    "GeoTiffAdapter",
     "GroupingAuditResult",
     "GroupingError",
     "Hdf5Adapter",

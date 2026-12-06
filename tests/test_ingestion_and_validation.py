@@ -202,8 +202,8 @@ def test_non_finite_detection_and_rejection(tmp_path: Path):
 def test_unsupported_extension_and_duplicate_hash(tmp_path: Path):
     tif_path = tmp_path / "field.tif"
     tif_path.write_bytes(b"placeholder")
-    with pytest.raises(UnsupportedFormatError):
-        registry.get_adapter(tif_path)
+    with pytest.raises(MalformedDatasetError):
+        registry.inspect_file(tif_path)
 
     arr = np.arange(24, dtype=np.float32).reshape((2, 3, 4))
     assert canonical_array_sha256(arr) == canonical_array_sha256(arr.copy())
@@ -270,7 +270,7 @@ def test_ingestion_api_endpoints():
     assert res_fmt.status_code == 200
     formats = {item["format_id"]: item for item in res_fmt.json()}
     assert {"npz", "mat", "hdf5", "geotiff"}.issubset(formats.keys())
-    assert formats["geotiff"]["status"] == "planned_extension"
+    assert formats["geotiff"]["status"] == "supported"
 
     res_inv = client.get("/api/ingestion/inventory")
     assert res_inv.status_code == 200

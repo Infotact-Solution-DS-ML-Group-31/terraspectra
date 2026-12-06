@@ -12,6 +12,7 @@ import {
   Upload,
   Cpu,
   Activity,
+  Map,
 } from 'lucide-react';
 import type { ViewId } from '../types/api';
 
@@ -32,6 +33,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'dataset-upload', label: 'Dataset Upload', icon: <Upload size={18} /> },
   { id: 'model-explorer', label: 'Model Explorer', icon: <Cpu size={18} /> },
   { id: 'disease-prediction', label: 'Disease Prediction', icon: <Activity size={18} /> },
+  { id: 'gis-dashboard', label: 'GIS Dashboard', icon: <Map size={18} /> },
 ];
 
 interface SidebarProps {

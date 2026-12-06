@@ -10,6 +10,9 @@ import zipfile
 
 import h5py
 import numpy as np
+import rasterio
+from rasterio.errors import RasterioError
+from rasterio.windows import Window
 from numpy.lib import format as np_format
 from scipy.io import loadmat, whosmat
 
@@ -31,6 +34,7 @@ from src.data.ingestion.exceptions import (
     UnsupportedFormatError,
 )
 from src.data.ingestion.metadata import StandardDatasetMetadata
+from src.geospatial import open_local_geotiff
 
 
 _WAVELENGTH_KEY_CANDIDATES = ("wavelengths_nm", "wavelengths", "wavelength", "wl")
@@ -924,37 +928,235 @@ class MatAdapter(Hdf5Adapter):
         return loaded.data[row_slice, col_slice, :]
 
 
-class GeoTiffAdapterStub(HyperspectralAdapter):
-    """
-    Extension-point stub for future GeoTIFF (.tif, .tiff) ingestion.
-    Demonstrates how CRS/geotransform and windowed rasterio reads plug into the registry
-    without altering existing analytics services.
-    """
+class GeoTiffAdapter(HyperspectralAdapter):
+    """Rasterio-backed GeoTIFF adapter using band-first disk reads and HWB loading."""
 
     format_id = "geotiff"
     extensions = (".tif", ".tiff")
+    MAX_FULL_LOAD_BYTES = 256 * 1024 * 1024
 
     @classmethod
     def capabilities(cls) -> FormatCapabilities:
         return FormatCapabilities(
             format_id=cls.format_id,
             extensions=list(cls.extensions),
-            status="planned_extension",
+            status="supported",
             supports_lazy_header_inspection=True,
             supports_windowed_read=True,
             supports_georeferencing=True,
-            notes="Planned GeoTIFF adapter extension point (rasterio windowed I/O + CRS/transform metadata).",
+            notes="Rasterio windowed I/O with CRS, affine, nodata, band metadata and georeferenced export support.",
         )
 
-    def inspect(self, path: Path, **kwargs: Any) -> StandardDatasetMetadata:
-        raise UnsupportedFormatError(
-            "GeoTIFF ingestion is a planned extension point and is not active in Phase F4.2."
-        )
+    @staticmethod
+    def _georeferencing(src: rasterio.io.DatasetReader) -> Dict[str, Any]:
+        bounds = src.bounds
+        resolution = src.res
+        transform = src.transform
+        try:
+            is_invertible = bool(transform) and abs(transform.determinant) > np.finfo(np.float64).eps
+        except Exception:
+            is_invertible = False
+        return {
+            "width": src.width,
+            "height": src.height,
+            "band_count": src.count,
+            "dtype": str(src.dtypes[0]),
+            "crs": src.crs.to_string() if src.crs else None,
+            "crs_wkt": src.crs.wkt if src.crs else None,
+            "transform": list(transform) if transform else None,
+            "bounds": [bounds.left, bounds.bottom, bounds.right, bounds.top],
+            "resolution": [resolution[0], resolution[1]],
+            "nodata": src.nodata,
+            "band_descriptions": list(src.descriptions),
+            "tags": dict(src.tags()),
+            "band_tags": [dict(src.tags(i + 1)) for i in range(src.count)],
+            "georeferencing_valid": bool(src.crs is not None and is_invertible),
+            "is_rotated": bool(not transform.is_rectilinear if transform else True),
+        }
 
-    def load(self, path: Path, **kwargs: Any) -> LoadedCube:
-        raise UnsupportedFormatError(
-            "GeoTIFF ingestion is a planned extension point and is not active in Phase F4.2."
-        )
+    def inspect(
+        self,
+        path: Path,
+        *,
+        dataset_id: Optional[str] = None,
+        spectral_axis: Optional[int] = None,
+        array_key: Optional[str] = None,
+        check_values: bool = True,
+        compute_hash: bool = False,
+    ) -> StandardDatasetMetadata:
+        try:
+            with open_local_geotiff(path) as src:
+                geo = self._georeferencing(src)
+                element_count = src.width * src.height * src.count
+                estimated_bytes = element_count * np.dtype(src.dtypes[0]).itemsize
+                if estimated_bytes > self.MAX_FULL_LOAD_BYTES:
+                    if check_values:
+                        check_values = False
+                        warnings = ["Full value checks disabled for oversized raster; windowed reads are required."]
+                    else:
+                        warnings = []
+                else:
+                    warnings = []
+
+                if src.count < 1:
+                    raise MalformedDatasetError(f"{path.name}: GeoTIFF contains no raster bands.")
+                if src.width < 1 or src.height < 1:
+                    raise MalformedDatasetError(f"{path.name}: invalid raster dimensions.")
+                if src.count > 4096:
+                    raise MalformedDatasetError(f"{path.name}: band count exceeds the 4096-band limit.")
+                if len(set(src.dtypes)) != 1 or np.dtype(src.dtypes[0]).kind not in ("u", "i", "f"):
+                    raise MalformedDatasetError(f"{path.name}: raster bands must share a supported numeric dtype.")
+                if src.crs is None:
+                    warnings.append("No CRS is recorded; raster must not be placed on a geographic map or used for acreage.")
+                if geo["is_rotated"]:
+                    warnings.append("Raster transform is rotated or skewed; rectangular preview overlays require explicit warping.")
+
+                wavelengths = None
+                wavelength_units = None
+                band_tags = geo["band_tags"]
+                candidates = []
+                for tags in band_tags:
+                    for key in ("Wavelength", "wavelength", "WAVELENGTH", "wavelength_nm"):
+                        if key in tags:
+                            try:
+                                candidates.append(float(tags[key]))
+                            except (TypeError, ValueError):
+                                pass
+                            break
+                if len(candidates) == src.count:
+                    wavelengths = np.asarray(candidates, dtype=np.float64)
+                    if any("nm" in str(k).lower() for tags in band_tags for k in tags):
+                        wavelength_units = "nm"
+                    else:
+                        wavelength_units = "unknown"
+
+                stats: Dict[str, Any] = {}
+                content_hash = None
+                if check_values and estimated_bytes <= self.MAX_FULL_LOAD_BYTES:
+                    data = src.read(masked=True)
+                    stats = compute_array_stats_from_chunks([data])
+                    if compute_hash:
+                        content_hash = canonical_array_sha256(np.asarray(data))
+                elif compute_hash:
+                    warnings.append("Content hash requires a bounded full read and was not computed.")
+
+                errors = []
+                if not src.transform.is_rectilinear:
+                    warnings.append("Affine transform is not axis-aligned; acreage and overlay assumptions require validation.")
+
+                return StandardDatasetMetadata(
+                    dataset_id=dataset_id or path.stem,
+                    file_format="geotiff",
+                    original_file_path=str(path),
+                    file_size_bytes=path.stat().st_size,
+                    array_dimensions=[src.height, src.width, src.count],
+                    dtype=str(src.dtypes[0]),
+                    spectral_band_count=src.count,
+                    spectral_axis=2,
+                    spectral_axis_source="rasterio_bands",
+                    wavelength_available=wavelengths is not None,
+                    wavelength_units=wavelength_units,
+                    wavelength_range=[float(wavelengths.min()), float(wavelengths.max())] if wavelengths is not None else None,
+                    band_index_base=1,
+                    calibration_status="wavelength_metadata_available" if wavelengths is not None else "unknown",
+                    measurement_units="unknown",
+                    spatial_resolution=f"{geo['resolution'][0]} x {geo['resolution'][1]}",
+                    georeferencing=geo,
+                    finite_check_passed=stats.get("finite_check_passed"),
+                    nan_count=stats.get("nan_count"),
+                    inf_count=stats.get("inf_count"),
+                    values_exceeding_1_count=stats.get("values_exceeding_1_count"),
+                    min_finite=stats.get("min_finite"),
+                    max_finite=stats.get("max_finite"),
+                    content_sha256=content_hash,
+                    is_synthetic="synthetic" in str(geo["tags"]).lower(),
+                    recommended_use="pipeline_testing_only" if "synthetic" in str(geo["tags"]).lower() else "exploratory",
+                    validation_warnings=warnings,
+                    validation_errors=errors,
+                    is_valid=len(errors) == 0,
+                )
+        except (RasterioError, OSError) as exc:
+            raise MalformedDatasetError(f"{path.name}: invalid or unsupported GeoTIFF ({exc})") from exc
+
+    def load(
+        self,
+        path: Path,
+        *,
+        dataset_id: Optional[str] = None,
+        spectral_axis: Optional[int] = None,
+        array_key: Optional[str] = None,
+        canonical_hwb: bool = False,
+        reject_non_finite: bool = False,
+    ) -> LoadedCube:
+        try:
+            with open_local_geotiff(path) as src:
+                if spectral_axis not in (None, -1, 0, 2):
+                    raise MalformedDatasetError("GeoTIFF spectral_axis must be 0 (band-first) or 2 (height-width-band).")
+                element_count = src.width * src.height * src.count
+                estimated_bytes = element_count * np.dtype(src.dtypes[0]).itemsize
+                if estimated_bytes > self.MAX_FULL_LOAD_BYTES:
+                    raise UnsafeDataError(
+                        f"{path.name}: full raster load exceeds the {self.MAX_FULL_LOAD_BYTES}-byte limit; use windowed reads."
+                    )
+                data = src.read(masked=True)
+                hwb = np.moveaxis(data, 0, -1)
+                meta = self.inspect(path, dataset_id=dataset_id)
+                wavelengths = None
+                tags = meta.georeferencing["band_tags"] if meta.georeferencing else []
+                values = []
+                for band_tags in tags:
+                    for key in ("Wavelength", "wavelength", "WAVELENGTH", "wavelength_nm"):
+                        if key in band_tags:
+                            values.append(float(band_tags[key]))
+                            break
+                if len(values) == src.count:
+                    wavelengths = np.asarray(values, dtype=np.float64)
+                stats = compute_array_stats_from_chunks([hwb])
+                self._enforce_finite_if_requested(stats, reject_non_finite, path)
+                out = hwb if canonical_hwb or spectral_axis in (2, -1) else np.moveaxis(hwb, -1, 0)
+                return LoadedCube(
+                    data=out,
+                    original_shape=(src.height, src.width, src.count),
+                    spectral_axis=2,
+                    band_indices=np.arange(1, src.count + 1, dtype=np.int32),
+                    wavelengths=wavelengths,
+                    metadata=meta,
+                )
+        except (RasterioError, OSError) as exc:
+            raise MalformedDatasetError(f"{path.name}: invalid or unsupported GeoTIFF ({exc})") from exc
+
+    def read_window(
+        self,
+        path: Path,
+        row_slice: slice,
+        col_slice: slice,
+        *,
+        spectral_axis: Optional[int] = None,
+        array_key: Optional[str] = None,
+    ) -> np.ndarray:
+        with open_local_geotiff(path) as src:
+            if (
+                (row_slice.start is not None and row_slice.start < 0)
+                or (col_slice.start is not None and col_slice.start < 0)
+                or (row_slice.stop is not None and row_slice.stop > src.height)
+                or (col_slice.stop is not None and col_slice.stop > src.width)
+            ):
+                raise MalformedDatasetError("GeoTIFF spatial window is out of bounds.")
+            r_start, r_stop, r_step = row_slice.indices(src.height)
+            c_start, c_stop, c_step = col_slice.indices(src.width)
+            if r_step != 1 or c_step != 1:
+                raise MalformedDatasetError("GeoTIFF window reads require step=1.")
+            if r_start < 0 or c_start < 0 or r_stop > src.height or c_stop > src.width:
+                raise MalformedDatasetError("GeoTIFF spatial window is out of bounds.")
+            height, width = r_stop - r_start, c_stop - c_start
+            if height <= 0 or width <= 0:
+                raise MalformedDatasetError("GeoTIFF spatial window is empty.")
+            data = src.read(window=Window(c_start, r_start, width, height), masked=True)
+            return np.moveaxis(data, 0, -1)
+
+
+# Backward-compatible name for integrations that referenced the former planned stub.
+GeoTiffAdapterStub = GeoTiffAdapter
 
 
 class AdapterRegistry:
@@ -965,9 +1167,10 @@ class AdapterRegistry:
             "npz": NpzAdapter(),
             "mat": MatAdapter(),
             "hdf5": Hdf5Adapter(),
+            "geotiff": GeoTiffAdapter(),
         }
         self._planned: Dict[str, HyperspectralAdapter] = {
-            "geotiff": GeoTiffAdapterStub(),
+
         }
 
     def list_capabilities(self) -> List[FormatCapabilities]:

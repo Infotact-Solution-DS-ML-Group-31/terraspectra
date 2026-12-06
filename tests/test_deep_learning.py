@@ -296,6 +296,42 @@ def test_synthetic_checkpoint_cannot_be_used_for_inference(tmp_path: Path):
         )
 
 
+def test_unvalidated_checkpoint_runs_internal_inference_only(tmp_path: Path):
+    model = make_models()[0]
+    inputs = torch.randn(2, 1, 16, 8, 8)
+    targets = torch.tensor([0, 1])
+    loss = torch.nn.functional.cross_entropy(model(inputs), targets)
+    loss.backward()
+    torch.optim.AdamW(model.parameters(), lr=1e-3).step()
+
+    checkpoint = tmp_path / "unvalidated.pt"
+    saved = save_checkpoint(
+        checkpoint,
+        model=model,
+        metadata={
+            "spectral_bands": 16,
+            "num_classes": 2,
+            "training_status": "trained_not_validated",
+            "data_provenance": "synthetic unit test only",
+        },
+    )
+    inference = InferenceInterface(
+        model=make_models()[0],
+        checkpoint_path=checkpoint,
+        spectral_bands=16,
+        num_classes=2,
+        expected_checksum=saved["artifact_checksum_sha256"],
+        class_mapping={0: "synthetic_class_a", 1: "synthetic_class_b"},
+    )
+    logits = inference.predict_logits(inputs)
+    probabilities = inference.predict_probabilities(inputs)
+
+    assert logits.shape == (2, 2)
+    assert probabilities.shape == (2, 2)
+    assert torch.isfinite(logits).all()
+    assert torch.allclose(probabilities.sum(dim=1), torch.ones(2))
+
+
 def test_deep_learning_package_exports_are_lazy():
     from src.ml.deep_learning import CNN3DConfig as ExportedCNNConfig
     from src.ml.deep_learning import HyperspectralPatchDataset as ExportedDataset
