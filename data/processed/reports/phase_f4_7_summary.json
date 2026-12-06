@@ -1,9 +1,11 @@
 {
   "phase": "F4.7",
   "status": "complete",
-  "head": "4bdd0cf43c63731669e3b6b103ce69148bbe5972",
-  "committed": false,
-  "pushed": false,
+  "previous_head": "4bdd0cf43c63731669e3b6b103ce69148bbe5972",
+  "head": "5a2b700b5ee8c666628aaf096f8b5ebace316687",
+  "commit": "5a2b700b5ee8c666628aaf096f8b5ebace316687",
+  "committed": true,
+  "pushed": true,
   "focused_tests": {
     "result": "70 passed",
     "runtime_seconds": 28.27,

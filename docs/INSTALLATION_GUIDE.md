@@ -1,0 +1,96 @@
+# TerraSpectra Installation Guide
+
+## Scope and tested environment
+
+The application is a local research prototype. The verified development environment was Windows with PowerShell, Python **3.14.6**, Node.js **v22.23.1**, npm **10.9.8**, and Git. The requirements file records Windows 10 as the tested OS target; no formal minimum hardware specification or deployment platform has been certified.
+
+The Python analytics environment was tested with CPU-only PyTorch **2.15.0**. CUDA/GPU installation is optional and has not been validated as a reproducible installation path. Raster work is windowed and subject to documented memory caps, but actual memory needs depend on the input raster. Reserve enough disk space for any source data you separately acquire; these datasets are not included in a fresh clone.
+
+## Fresh clone and core Python dependencies
+
+```powershell
+git clone https://github.com/Infotact-Solution-DS-ML-Group-31/terraspectra.git
+Set-Location terraspectra
+py -3.14 -m venv .venv
+& .\.venv\Scripts\python.exe -m pip install --upgrade pip
+& .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Core dependencies include Rasterio (and its GDAL runtime), PyProj, Shapely, FastAPI, Pydantic, Uvicorn, NumPy, Pandas, SciPy, scikit-learn, Matplotlib, and pytest. The project relies on Rasterio wheels for the GDAL runtime; it does not declare a separate `gdal` Python package.
+
+## Optional deep learning
+
+PyTorch is kept separate from `requirements.txt`. To install the optional CPU/default PyTorch distribution described by the project manifest:
+
+```powershell
+& .\.venv\Scripts\python.exe -m pip install -r requirements-deeplearning.txt
+```
+
+The checked environment used `torch 2.15.0+cpu`. Before using CUDA, select the wheel/index command for the exact operating system, Python, driver, and CUDA runtime using the official [PyTorch installation selector](https://pytorch.org/get-started/locally/); do not assume the CPU manifest enables a GPU. GPU behavior has not been certified.
+
+Deep-learning model modules, training helpers, checkpoint tests, and `tests/test_deep_learning.py` require PyTorch. The entire Python suite imports those tests, so install the optional dependency to reproduce the full test run. Real disease inference is unavailable even when PyTorch is installed.
+
+## Generate local demonstration fixtures
+
+The following commands run from the repository root. They create ignored local files; they do not download data or produce real agricultural observations.
+
+```powershell
+# 128x128x64 synthetic HDF5 cube, synthetic healthy/stressed labels
+& .\.venv\Scripts\python.exe src\data\create_synthetic_dataset.py
+
+# 64x64, 8-band synthetic GeoTIFF plus matching synthetic GeoJSON
+& .\.venv\Scripts\python.exe src\data\create_synthetic_geotiff.py
+
+# 32x32, 204-band synthetic GeoTIFF
+& .\.venv\Scripts\python.exe src\data\create_synthetic_204_band_geotiff.py
+```
+
+Default outputs are:
+
+- `data/mock/synthetic_hyperspectral.h5`
+- `data/mock/synthetic_geotiff.tif`
+- `data/mock/synthetic_geotiff_boundary.geojson`
+- `data/mock/synthetic_204_band_geotiff.tif`
+
+The HDF5 generator accepts `output_path`, `height`, `width`, `bands`, and `seed` as Python function arguments. The GeoTIFF generators accept an output path as a Python function argument; the eight-band generator also accepts a boundary path. Their command-line entry points use the defaults above and do not parse custom CLI flags.
+
+## Frontend installation
+
+```powershell
+Set-Location frontend
+npm ci
+```
+
+Use the committed `package-lock.json`; `npm ci` installs the locked dependency tree. Node.js v22.23.1 and npm 10.9.8 were used for the final F4.7 checks.
+
+## Start the application
+
+Start the backend from the repository root in one PowerShell terminal:
+
+```powershell
+& .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
+
+Start the frontend from `frontend` in another:
+
+```powershell
+Set-Location frontend
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+- Dashboard: <http://127.0.0.1:5173>
+- Backend: <http://127.0.0.1:8000>
+- Swagger UI: <http://127.0.0.1:8000/docs>
+- Health check: <http://127.0.0.1:8000/api/health>
+
+The API permits configured localhost origins on ports 5173, 3000, and 8000. `VITE_API_BASE_URL` can override the frontend API base URL at build time; it defaults to `http://127.0.0.1:8000`. Optional backend limit overrides are `TERRASPECTRA_MAX_UNCOMPRESSED_UPLOAD_BYTES` and `TERRASPECTRA_MAX_STORED_UPLOAD_BYTES`. No credentials or API keys are required for local operation. Do not expose the development servers to an untrusted network.
+
+Use **Ctrl+C** in each terminal to stop its server.
+
+## Restore real datasets separately
+
+A fresh Git clone does not include ignored `data/raw/` files, saved analytical artifacts, or generated fixtures. The currently available local datasets and provenance are described in [Dataset documentation](DATASET_DOCUMENTATION.md). Obtain real data only from the cited official repositories, preserve source licenses and checksums, and keep pathogen/source/calibration namespaces separate. Do not fabricate missing cubes or controls. The Botrytis repository's full collection requires separate access; the USDA candidate was not downloaded.
+
+## Reproducibility status
+
+The F4.7 maintained environment verified fixture generation, actual backend/frontend local startup, `npm ci --dry-run`, frontend production build, and the 133-test Python suite. During F5.1, a separate shallow clone successfully installed core Python requirements and optional CPU PyTorch, generated all three fixtures, ran clean `npm ci` and the production build, and passed FastAPI TestClient health/GIS smoke requests. This clean-clone check used the in-process TestClient; a separate Uvicorn process was not started from that clone. See the [Testing report](TESTING_REPORT.md) for outcomes and warnings.

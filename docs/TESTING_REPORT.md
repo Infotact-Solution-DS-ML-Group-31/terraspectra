@@ -1,0 +1,78 @@
+# TerraSpectra Testing and Verification Report
+
+## Scope and scientific interpretation
+
+This report combines the F4.7 software baseline and the F5.1 documentation/reproducibility checks. Test results are evidence that specified software paths behave as tested; they **do not measure disease-prediction accuracy**. Synthetic forward passes, fixtures, and checkpoint round trips are software tests, not biological evidence.
+
+## F4.7 automated test baseline
+
+| Test group | Result | Runtime | Warnings |
+|---|---:|---:|---|
+| Focused geospatial, ingestion/upload, API, ML and inference regression suite (F4.7 baseline) | 70 passed | 28.27 s | 1 Starlette deprecation |
+| Full Python test suite (F4.7 baseline) | 133 passed | 52.84 s | 1 Starlette deprecation |
+| Full Python suite rerun during F5.1 | 133 passed | 84.93 s | 1 Starlette deprecation |
+
+Warning recorded: Starlette's `TestClient` usage with `httpx` is deprecated and suggests `httpx2`. The test command completed successfully; the warning was not suppressed.
+
+Coverage includes:
+
+- NPZ/MAT/HDF5/GeoTIFF adapter metadata, ambiguity handling, finite and nodata masks, and windowed reads.
+- Grouped biological splits, duplicate-content leakage prevention, feature extraction and classical pipeline execution.
+- Deep-learning 3D-CNN, ViT and hybrid forward/backward/software checkpoint checks, including 204-band smoke tests and checkpoint checksum/synthetic-status rejection.
+- Upload file signatures, size/resource limits, validation and API responses.
+- GeoTIFF CRS/transform/axis alignment, synthetic 204-band handling, bounded tile reads/stitching, overlap reconstruction, and missing-coverage checks.
+- GeoJSON geometry validation, holes/feature collections, area conversion, anomaly scoring, and metadata-safe exports.
+- API behavior including unavailable model eligibility and public prediction responses.
+
+The test fixtures are synthetic or structural checks. They do not form a labeled, independent biological evaluation set.
+
+## Analytical results from real source data
+
+These are exploratory real-cube analyses, separate from software-test results:
+
+- Real-data PCA was independently fitted to image 2436 and image 3079; image 2973 was skipped because no appropriate ROI mask was available. Reported PC1/PC2/PC3 variance was 57.66%/21.65%/5.53% for 2436 and 73.22%/21.41%/3.65% for 3079. These values describe within-cube dimensionality, not disease prediction.
+- Per-cube exploratory K-Means and normalization-sensitivity investigations are documented in the phase reports. Clusters and visual ROI comparisons are not disease labels.
+- No real supervised disease classifier was trained/evaluated, and no accuracy, F1, AUC, disease probability, forecast, or segmentation result is claimed.
+
+## Frontend and dependency verification
+
+- Vite 6.4.6 production build ran TypeScript (`tsc`) and Vite successfully; 3,000 modules transformed; F4.7 baseline runtime 20.21 s.
+- F5.1 rerun also passed TypeScript and the production build; runtime 32.48 s.
+- Advisory bundle warnings: main JS chunk 608.61 kB and GIS chunk 941.37 kB after minification.
+- `npm audit`: zero vulnerabilities on the F4.7 baseline and F5.1 rerun.
+- `npm ci --dry-run`: passed in the maintained checkout. The F5.1 fresh-clone attempt additionally records whether a clean `npm ci` and build completed in the phase summary.
+- Clean-clone `npm ci` emitted a deprecation warning for `recharts@2.15.4` (2.x is no longer actively maintained; the warning recommends Recharts 3). The lockfile install completed and `npm audit` found zero vulnerabilities; no dependency upgrade was made as part of this documentation task.
+
+## Browser checks and limitations
+
+Automated browser checks loaded Overview, Dataset Explorer, Spectral Analytics, ROI Comparison, PCA, Clustering, Quality & Reports, Model Explorer, Disease Prediction, and GIS Dashboard. No browser console errors were observed during those checks. Prediction showed the unavailable state. GIS interactions included synthetic raster upload, band and opacity controls, synthetic boundary and area display, and an anomaly overlay response.
+
+Map pan/zoom gestures were sent, but visual raster and boundary alignment were not conclusively confirmed. The browser harness did not honor a reduced viewport. The backend logged HTTP 200 for a file download route, but the browser harness did not surface a Download object or confirm a client-saved file. These remain manual browser checks; HTTP 200 is not taken as proof of browser-side saving.
+
+## Export round-trip
+
+The generated selected-band and anomaly score GeoTIFFs were reopened with Rasterio:
+
+| Property | Selected-band export | Anomaly export |
+|---|---|---|
+| Driver / validity | GTiff; opened successfully | GTiff; opened successfully |
+| CRS | EPSG:32643 | EPSG:32643 |
+| Transform | `(10, 0, 500000, 0, -10, 2000000)` | `(10, 0, 500000, 0, -10, 2000000)` |
+| Dimensions / bands | 64×64 / 1 | 64×64 / 1 |
+| Nodata | `-9999` | NaN |
+| Mask | 4 invalid source pixels retained | 4 invalid pixels retained as nodata |
+
+These are synthetic demonstration exports, not agricultural outputs.
+
+## F5.1 reproduction record
+
+A shallow clone at F4.7 commit `5a2b700b5ee8c666628aaf096f8b5ebace316687` was reconstructed without copying ignored files:
+
+- Fresh Python 3.14 virtual environment; `requirements.txt` and optional CPU PyTorch requirements both installed successfully.
+- All three fixture generators completed: synthetic HDF5, 8-band GeoTIFF plus GeoJSON boundary, and 204-band GeoTIFF.
+- Clean frontend `npm ci` installed 240 packages and reported zero vulnerabilities. It emitted the Recharts 2.15.4 deprecation warning recorded above.
+- Clean-clone TypeScript/production build passed; 3,000 modules transformed; main/GIS bundles were 608.66/941.52 kB; build emitted the advisory large-chunk warning.
+- FastAPI `TestClient` smoke checks returned HTTP 200 for `/api/health`, `/api/geospatial/status`, and `/api/geospatial/rasters`; the synthetic raster appeared as 64×64, 8-band EPSG:32643.
+- A Uvicorn process was not started from the fresh clone; actual local backend/frontend startup was verified separately in the F4.7 maintained environment. No browser run was performed from this clean clone.
+
+The structured record is in [`phase_f5_1_summary.json`](../data/processed/reports/phase_f5_1_summary.json).

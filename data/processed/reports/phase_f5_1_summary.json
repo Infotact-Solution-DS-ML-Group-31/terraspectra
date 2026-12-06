@@ -1,0 +1,122 @@
+{
+  "phase": "F5.1",
+  "status": "documentation_and_reproducibility_complete",
+  "source_commit": "5a2b700b5ee8c666628aaf096f8b5ebace316687",
+  "repository_state": {
+    "branch": "main",
+    "head": "5a2b700b5ee8c666628aaf096f8b5ebace316687",
+    "origin_main": "5a2b700b5ee8c666628aaf096f8b5ebace316687",
+    "staged_files": 0,
+    "committed_or_pushed_in_f5_1": false,
+    "unrelated_prior_phase_untracked_files_preserved": 21
+  },
+  "documentation": {
+    "readme": "updated",
+    "guides_created": [
+      "docs/INSTALLATION_GUIDE.md",
+      "docs/USER_GUIDE.md",
+      "docs/SYSTEM_ARCHITECTURE.md",
+      "docs/API_REFERENCE.md",
+      "docs/DATASET_DOCUMENTATION.md",
+      "docs/MODEL_DOCUMENTATION.md",
+      "docs/TESTING_REPORT.md",
+      "docs/TROUBLESHOOTING.md"
+    ],
+    "existing_report_corrected": "data/processed/reports/phase_f4_7_summary.json",
+    "summary": "data/processed/reports/phase_f5_1_summary.json",
+    "api_openapi_operation_count": 47,
+    "api_operation_distribution": "46 under /api plus GET /",
+    "original_assignment_brief_found": false,
+    "requirements_scope_reconstructed_from": "docs/phase_f4_1_requirements_traceability.md and implementation evidence"
+  },
+  "fresh_clone_reproduction": {
+    "clone_commit": "5a2b700b5ee8c666628aaf096f8b5ebace316687",
+    "python": "3.14.6",
+    "core_requirements_install": "passed",
+    "optional_cpu_pytorch_install": "passed; torch 2.15.0",
+    "fixture_generation": {
+      "synthetic_hyperspectral_hdf5": "passed; 128x128x64",
+      "synthetic_geotiff_and_geojson": "passed; 64x64x8, EPSG:32643",
+      "synthetic_204_band_geotiff": "passed; 32x32x204"
+    },
+    "frontend": {
+      "node": "v22.23.1",
+      "npm": "10.9.8",
+      "npm_ci": "passed; 240 packages installed; 0 vulnerabilities",
+      "npm_ci_warning": "recharts@2.15.4 is deprecated and its 2.x branch is no longer actively maintained",
+      "typescript_and_production_build": "passed; 3000 modules transformed",
+      "bundle_sizes_kb": {
+        "main": 608.66,
+        "gis": 941.52
+      },
+      "build_warning": "main and GIS bundles exceed 500 kB after minification"
+    },
+    "backend_smoke": {
+      "method": "FastAPI TestClient in-process; no Uvicorn process started in the clone",
+      "health": 200,
+      "geospatial_status": 200,
+      "geospatial_rasters": 200,
+      "synthetic_raster_discovered": true
+    }
+  },
+  "automated_verification": {
+    "full_python_suite": {
+      "result": "133 passed",
+      "runtime_seconds": 84.93,
+      "warnings": [
+        "StarletteDeprecationWarning: using httpx with starlette.testclient is deprecated; install httpx2 instead"
+      ]
+    },
+    "focused_f4_7_regression_baseline": {
+      "result": "70 passed",
+      "runtime_seconds": 28.27,
+      "warnings": 1
+    },
+    "maintained_frontend_build": {
+      "result": "passed; TypeScript and Vite production build",
+      "runtime_seconds": 32.48,
+      "modules_transformed": 3000,
+      "bundle_warning": "main 608.61 kB; GIS 941.37 kB"
+    },
+    "npm_audit": "0 vulnerabilities",
+    "git_diff_check": "passed",
+    "markdown_internal_links": "verified",
+    "credentials_or_machine_absolute_paths_in_documentation": "none found"
+  },
+  "browser_and_export": {
+    "browser_checks": "F4.7 automation covered all analytics views and prediction-unavailable state; GIS upload, band/opacity, boundary/area, and anomaly interaction; no console errors were observed",
+    "not_conclusively_verified": [
+      "visual raster and polygon map alignment",
+      "reduced viewport layout",
+      "browser-side file download saving"
+    ],
+    "export_round_trip": {
+      "selected_band": "Rasterio reopened a valid 64x64, one-band EPSG:32643 GeoTIFF; expected affine transform and -9999 nodata preserved",
+      "anomaly": "Rasterio reopened a valid 64x64, one-band EPSG:32643 float32 GeoTIFF; expected affine transform, NaN nodata, and four masked pixels preserved",
+      "provenance": "synthetic demonstration data"
+    }
+  },
+  "scientific_status": {
+    "eligible_real_disease_models": 0,
+    "public_prediction": "unavailable; endpoint returns HTTP 503; standalone deep-learning helper is not integrated into public inference",
+    "real_disease_classification": "blocked by insufficient validated, class-diverse biological data",
+    "disease_segmentation": "not implemented",
+    "temporal_forecasting": "not implemented; three-week disease forecasting is not implemented",
+    "five_acre_disease_risk_assessment": "unsupported",
+    "synthetic_fixtures": "demonstrate software behavior only; not biological observations or model evaluation"
+  },
+  "proposed_staging_manifest": [
+    "README.md",
+    "docs/INSTALLATION_GUIDE.md",
+    "docs/USER_GUIDE.md",
+    "docs/SYSTEM_ARCHITECTURE.md",
+    "docs/API_REFERENCE.md",
+    "docs/DATASET_DOCUMENTATION.md",
+    "docs/MODEL_DOCUMENTATION.md",
+    "docs/TESTING_REPORT.md",
+    "docs/TROUBLESHOOTING.md",
+    "data/processed/reports/phase_f4_7_summary.json",
+    "data/processed/reports/phase_f5_1_summary.json"
+  ],
+  "scope_boundary": "No staging, commit, push, raw-data changes, or F5.2 work performed."
+}
