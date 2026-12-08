@@ -1,0 +1,494 @@
+{
+  "phase": "F5.4",
+  "git_baseline": {
+    "branch": "main",
+    "head": "3989add5b5ea27b3ff6ef747f9b842b4c38f079a",
+    "origin_main": "3989add5b5ea27b3ff6ef747f9b842b4c38f079a",
+    "expected_staged_paths": [],
+    "preserved_untracked_file_count": 21
+  },
+  "screenshots": [
+    {
+      "filename": "01_overview.png",
+      "width": 843,
+      "height": 474,
+      "size_bytes": 50701
+    },
+    {
+      "filename": "02_dataset_explorer.png",
+      "width": 1400,
+      "height": 900,
+      "size_bytes": 74654
+    },
+    {
+      "filename": "03_spectral_analytics.png",
+      "width": 843,
+      "height": 474,
+      "size_bytes": 52066
+    },
+    {
+      "filename": "04_roi_comparison.png",
+      "width": 843,
+      "height": 474,
+      "size_bytes": 56439
+    },
+    {
+      "filename": "05_pca_analysis.png",
+      "width": 843,
+      "height": 474,
+      "size_bytes": 38528
+    },
+    {
+      "filename": "06_exploratory_clustering.png",
+      "width": 843,
+      "height": 474,
+      "size_bytes": 57209
+    },
+    {
+      "filename": "07_quality_reports.png",
+      "width": 1920,
+      "height": 1080,
+      "size_bytes": 67278
+    },
+    {
+      "filename": "08_dataset_upload.png",
+      "width": 843,
+      "height": 474,
+      "size_bytes": 41373
+    },
+    {
+      "filename": "09_model_explorer.png",
+      "width": 843,
+      "height": 474,
+      "size_bytes": 50179
+    },
+    {
+      "filename": "10_prediction_availability.png",
+      "width": 843,
+      "height": 474,
+      "size_bytes": 36162
+    },
+    {
+      "filename": "11_gis_raster.png",
+      "width": 843,
+      "height": 474,
+      "size_bytes": 35613
+    },
+    {
+      "filename": "12_gis_boundary_area.png",
+      "width": 843,
+      "height": 474,
+      "size_bytes": 34561
+    },
+    {
+      "filename": "13_gis_anomaly.png",
+      "width": 843,
+      "height": 474,
+      "size_bytes": 36504
+    },
+    {
+      "filename": "14_api_documentation.png",
+      "width": 1400,
+      "height": 900,
+      "size_bytes": 25053
+    }
+  ],
+  "browser_verification": {
+    "backend_health": "healthy",
+    "frontend_url": "http://127.0.0.1:5173/",
+    "capture_limit": "All 14 images are genuine browser captures. Most are 843x474; Dataset Explorer and Swagger were recaptured at 1400x900, and Quality & Reports at 1920x1080. The larger captures contain unused canvas because the running application occupies only part of the browser viewport.",
+    "responsive_checks": "Screenshots attempted at 1366x768 and 800x650; full visual overflow assessment requires manual inspection.",
+    "raster_alignment": "Source raster bounds are 500000.0 to 500640.0 easting and 1999360.0 to 2000000.0 northing in EPSG:32643; synthetic boundary corners fall inside the raster-derived geographic envelope.",
+    "boundary_area": {
+      "square_metres": 291833.42,
+      "hectares": 29.183342,
+      "acres": 72.113608
+    },
+    "anomaly_range": {
+      "minimum": 0.0001,
+      "maximum": 0.1288
+    },
+    "browser_download": "Automated browser download for selected band failed with net::ERR_ABORTED. Backend exports were generated and downloaded through curl, then round-tripped with Rasterio.",
+    "export_round_trip": {
+      "selected_band": {
+        "valid": true,
+        "crs": "EPSG:32643",
+        "width": 64,
+        "height": 64,
+        "band_count": 1,
+        "nodata": -9999.0
+      },
+      "anomaly": {
+        "valid": true,
+        "crs": "EPSG:32643",
+        "width": 64,
+        "height": 64,
+        "band_count": 1,
+        "nodata": "NaN"
+      }
+    },
+    "screenshot_recaptures": {
+      "02_dataset_explorer.png": "Scrolled to show the 512x512 dimensions, 204 bands, float16 format, and the start of acquisition metadata (pathogen, replicate, sample, and plant part).",
+      "07_quality_reports.png": "Scrolled quality view shows the exceedance warning fragment, Analytical Reports heading, and populated cards.",
+      "14_api_documentation.png": "Scrolled Swagger view shows Spectral Analytics, ROI Analysis, Scientific Reports, and PCA Analytics endpoint groups."
+    }
+  },
+  "documentation": {
+    "screenshot_readme": "docs/screenshots/README.md",
+    "demo_guide": "docs/FINAL_DEMO_GUIDE.md",
+    "submission_checklist": "docs/FINAL_SUBMISSION_CHECKLIST.md",
+    "readme_application_preview": true
+  },
+  "prior_phase_untracked_review": [
+    {
+      "path": "data/processed/features/3079_band_stability_analysis.csv",
+      "purpose": "Band stability analysis",
+      "size_bytes": 2309,
+      "referenced": false,
+      "reproducibility": "optional",
+      "duplicate_or_obsolete": "duplicate or supplementary to robustness output",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "OPTIONAL"
+    },
+    {
+      "path": "data/processed/features/3079_boundary_erosion_spectral_features.csv",
+      "purpose": "Boundary erosion spectral features",
+      "size_bytes": 89070,
+      "referenced": false,
+      "reproducibility": "optional",
+      "duplicate_or_obsolete": "supplementary",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "OPTIONAL"
+    },
+    {
+      "path": "data/processed/features/3079_spatial_block_spectral_features.csv",
+      "purpose": "Spatial block robustness features",
+      "size_bytes": 1061796,
+      "referenced": true,
+      "reproducibility": "essential",
+      "duplicate_or_obsolete": "not duplicate",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "INCLUDE"
+    },
+    {
+      "path": "data/processed/features/3079_spectral_distribution_percentiles.csv",
+      "purpose": "Spectral distribution percentiles",
+      "size_bytes": 65789,
+      "referenced": false,
+      "reproducibility": "optional",
+      "duplicate_or_obsolete": "supplementary",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "OPTIONAL"
+    },
+    {
+      "path": "data/processed/reports/3079_spectral_robustness_summary.json",
+      "purpose": "Spectral robustness summary",
+      "size_bytes": 33800,
+      "referenced": true,
+      "reproducibility": "essential",
+      "duplicate_or_obsolete": "not duplicate",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "INCLUDE"
+    },
+    {
+      "path": "data/processed/reports/biological_sample_summary.json",
+      "purpose": "Biological sample feasibility summary",
+      "size_bytes": 4837,
+      "referenced": true,
+      "reproducibility": "essential",
+      "duplicate_or_obsolete": "not duplicate",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "INCLUDE"
+    },
+    {
+      "path": "data/processed/reports/confounding_factors_analysis.csv",
+      "purpose": "Confounding-factor checks",
+      "size_bytes": 346,
+      "referenced": false,
+      "reproducibility": "supporting",
+      "duplicate_or_obsolete": "small supplementary output",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "OPTIONAL"
+    },
+    {
+      "path": "data/processed/reports/dataset_inventory.json",
+      "purpose": "Dataset inventory",
+      "size_bytes": 2753,
+      "referenced": true,
+      "reproducibility": "essential",
+      "duplicate_or_obsolete": "not duplicate",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "INCLUDE"
+    },
+    {
+      "path": "data/processed/reports/dataset_metadata_inventory.csv",
+      "purpose": "Detailed dataset metadata inventory",
+      "size_bytes": 82182,
+      "referenced": true,
+      "reproducibility": "supporting",
+      "duplicate_or_obsolete": "may overlap dataset inventory",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "OPTIONAL"
+    },
+    {
+      "path": "data/processed/reports/ml_feasibility_summary.json",
+      "purpose": "ML feasibility summary",
+      "size_bytes": 8086,
+      "referenced": true,
+      "reproducibility": "essential",
+      "duplicate_or_obsolete": "not duplicate",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "INCLUDE"
+    },
+    {
+      "path": "data/processed/reports/plant_sample_inventory.csv",
+      "purpose": "Plant-level sample inventory",
+      "size_bytes": 4547,
+      "referenced": true,
+      "reproducibility": "essential",
+      "duplicate_or_obsolete": "not duplicate",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "INCLUDE"
+    },
+    {
+      "path": "docs/3079_spectral_robustness_report.md",
+      "purpose": "Interpretive 3079 robustness report",
+      "size_bytes": 6657,
+      "referenced": true,
+      "reproducibility": "essential",
+      "duplicate_or_obsolete": "not duplicate",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "INCLUDE"
+    },
+    {
+      "path": "docs/dataset_suitability_assessment.md",
+      "purpose": "Cross-dataset suitability assessment",
+      "size_bytes": 9532,
+      "referenced": true,
+      "reproducibility": "supporting",
+      "duplicate_or_obsolete": "historical statements conflict with current cube calibration and observation counts; retain only with an explicit historical caveat",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "OPTIONAL"
+    },
+    {
+      "path": "outputs/verification_dataset_explorer.png",
+      "purpose": "Previous dataset-explorer verification plot",
+      "size_bytes": 30683,
+      "referenced": false,
+      "reproducibility": "supporting",
+      "duplicate_or_obsolete": "supplementary verification artifact",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "OPTIONAL"
+    },
+    {
+      "path": "outputs/verification_overview.png",
+      "purpose": "Previous overview verification plot",
+      "size_bytes": 32250,
+      "referenced": false,
+      "reproducibility": "supporting",
+      "duplicate_or_obsolete": "supplementary verification artifact",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "OPTIONAL"
+    },
+    {
+      "path": "outputs/verification_quality_reports.png",
+      "purpose": "Previous quality-reports verification plot",
+      "size_bytes": 19686,
+      "referenced": false,
+      "reproducibility": "supporting",
+      "duplicate_or_obsolete": "supplementary verification artifact",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "OPTIONAL"
+    },
+    {
+      "path": "outputs/verification_report_viewer.png",
+      "purpose": "Previous report-viewer verification plot",
+      "size_bytes": 27137,
+      "referenced": false,
+      "reproducibility": "supporting",
+      "duplicate_or_obsolete": "supplementary verification artifact",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "OPTIONAL"
+    },
+    {
+      "path": "outputs/verification_roi_comparison.png",
+      "purpose": "Previous ROI verification plot",
+      "size_bytes": 21893,
+      "referenced": false,
+      "reproducibility": "supporting",
+      "duplicate_or_obsolete": "supplementary verification artifact",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "OPTIONAL"
+    },
+    {
+      "path": "outputs/verification_spectral_analytics.png",
+      "purpose": "Previous spectral verification plot",
+      "size_bytes": 21045,
+      "referenced": false,
+      "reproducibility": "supporting",
+      "duplicate_or_obsolete": "supplementary verification artifact",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "OPTIONAL"
+    },
+    {
+      "path": "src/data/analyze_3079_spectral_robustness.py",
+      "purpose": "3079 spectral robustness generator",
+      "size_bytes": 43633,
+      "referenced": true,
+      "reproducibility": "essential",
+      "duplicate_or_obsolete": "not duplicate",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "INCLUDE"
+    },
+    {
+      "path": "src/data/assess_dataset_suitability.py",
+      "purpose": "Dataset suitability generator",
+      "size_bytes": 38330,
+      "referenced": true,
+      "reproducibility": "essential",
+      "duplicate_or_obsolete": "not duplicate",
+      "sensitive_or_absolute_paths": false,
+      "disposition": "INCLUDE"
+    }
+  ],
+  "proposed_screenshot_documentation_manifest": [
+    "docs/screenshots/01_overview.png",
+    "docs/screenshots/02_dataset_explorer.png",
+    "docs/screenshots/03_spectral_analytics.png",
+    "docs/screenshots/04_roi_comparison.png",
+    "docs/screenshots/05_pca_analysis.png",
+    "docs/screenshots/06_exploratory_clustering.png",
+    "docs/screenshots/07_quality_reports.png",
+    "docs/screenshots/08_dataset_upload.png",
+    "docs/screenshots/09_model_explorer.png",
+    "docs/screenshots/10_prediction_availability.png",
+    "docs/screenshots/11_gis_raster.png",
+    "docs/screenshots/12_gis_boundary_area.png",
+    "docs/screenshots/13_gis_anomaly.png",
+    "docs/screenshots/14_api_documentation.png",
+    "docs/screenshots/README.md",
+    "docs/FINAL_DEMO_GUIDE.md",
+    "docs/FINAL_SUBMISSION_CHECKLIST.md",
+    "README.md"
+  ],
+  "proposed_experimental_evidence_manifest": {
+    "include": [
+      "data/processed/features/3079_spatial_block_spectral_features.csv",
+      "data/processed/reports/3079_spectral_robustness_summary.json",
+      "data/processed/reports/biological_sample_summary.json",
+      "data/processed/reports/dataset_inventory.json",
+      "data/processed/reports/ml_feasibility_summary.json",
+      "data/processed/reports/plant_sample_inventory.csv",
+      "docs/3079_spectral_robustness_report.md",
+      "src/data/analyze_3079_spectral_robustness.py",
+      "src/data/assess_dataset_suitability.py"
+    ],
+    "optional": [
+      "data/processed/features/3079_band_stability_analysis.csv",
+      "data/processed/features/3079_boundary_erosion_spectral_features.csv",
+      "data/processed/features/3079_spectral_distribution_percentiles.csv",
+      "data/processed/reports/confounding_factors_analysis.csv",
+      "data/processed/reports/dataset_metadata_inventory.csv",
+      "docs/dataset_suitability_assessment.md"
+    ]
+  },
+  "remaining_scientific_limitations": [
+    "Zero eligible real disease models",
+    "Incomplete public inference execution",
+    "No validated real disease classification",
+    "Disease segmentation not implemented",
+    "Historical progression timeline not implemented",
+    "Three-week disease forecasting not implemented",
+    "Unsupported five-acre disease-risk prediction",
+    "Synthetic GIS demonstration only",
+    "Browser download saving not conclusively verified",
+    "Visual alignment and responsive-layout verification limitations",
+    "Browser navigation interception observed in the automation environment"
+  ],
+  "go_or_no_go": "Ready for final 36-file Git checkpoint pending user confirmation on PDF SHA256 discrepancy",
+  "screenshot_archive": {
+    "outside_repository": true,
+    "screenshot_count": 14,
+    "entry_count": 15,
+    "uncompressed_bytes": 660611,
+    "compressed_bytes": 620175,
+    "contents": "screenshots/01_overview.png through screenshots/14_api_documentation.png plus README.md",
+    "verified_entries": [
+      "screenshots/01_overview.png",
+      "screenshots/02_dataset_explorer.png",
+      "screenshots/03_spectral_analytics.png",
+      "screenshots/04_roi_comparison.png",
+      "screenshots/05_pca_analysis.png",
+      "screenshots/06_exploratory_clustering.png",
+      "screenshots/07_quality_reports.png",
+      "screenshots/08_dataset_upload.png",
+      "screenshots/09_model_explorer.png",
+      "screenshots/10_prediction_availability.png",
+      "screenshots/11_gis_raster.png",
+      "screenshots/12_gis_boundary_area.png",
+      "screenshots/13_gis_anomaly.png",
+      "screenshots/14_api_documentation.png",
+      "README.md"
+    ],
+    "preexisting_archive_preserved": {
+      "bytes": 780953,
+      "archive_filename": "TerraSpectra_Screenshots.zip"
+    },
+    "archive_filename": "TerraSpectra_Screenshots_F5.4.1_2026-12-08.zip"
+  },
+  "proposed_screenshot_documentation_manifest_summary": {
+    "file_count": 18,
+    "total_bytes": 679643,
+    "scope": "14 screenshots and the directly related screenshot inventory, demo guide, checklist, and README; excludes this phase summary and external deliverables"
+  },
+  "preserved_but_excluded_from_evidence_manifest": [
+    "outputs/verification_dataset_explorer.png",
+    "outputs/verification_overview.png",
+    "outputs/verification_quality_reports.png",
+    "outputs/verification_report_viewer.png",
+    "outputs/verification_roi_comparison.png",
+    "outputs/verification_spectral_analytics.png"
+  ],
+  "proposed_experimental_evidence_manifest_summary": {
+    "candidate_count": 14,
+    "candidate_bytes": 1444135,
+    "include_count": 9,
+    "include_bytes": 1204439,
+    "optional_count": 6,
+    "optional_bytes": 249228,
+    "preserved_output_screenshots_excluded_count": 6,
+    "raw_datasets_included": false
+  },
+  "pending_external_deliverables": [
+    {
+      "item": "screenshot-updated DOCX report",
+      "filename": "docs/reports/TerraSpectra_Final_Report.docx",
+      "size_bytes": 460010,
+      "sha256": "218a8d8e10e0de9c527cc5ad898174bbe4c98cb4901b055561f879bd5f487fda",
+      "valid_structure": true,
+      "status": "supplied_and_verified_pending_commit"
+    },
+    {
+      "item": "screenshot-updated PDF report",
+      "filename": "docs/reports/TerraSpectra_Final_Report.pdf",
+      "size_bytes": 621244,
+      "sha256": "5fa5aa9b090b378a875dd55c8b5749baa8a73e294284c86880b17b0e2a092236",
+      "valid_structure": true,
+      "status": "supplied_and_verified_pending_commit_hash_differs_from_expected"
+    },
+    {
+      "item": "PowerPoint presentation",
+      "filename": "docs/reports/TerraSpectra_Final_Presentation.pptx",
+      "size_bytes": 239205,
+      "sha256": "443b669d2ab6f9fed8c2ae4e41ed677e5ce0989ba2f5ba7578702e54f6c4f623",
+      "slide_count": 22,
+      "status": "supplied_and_verified_pending_commit"
+    }
+  ],
+  "final_candidate_manifest_summary": {
+    "candidate_count": 36,
+    "existing_count": 36,
+    "missing_count": 0,
+    "total_existing_bytes": 3462572
+  }
+}

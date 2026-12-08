@@ -124,14 +124,43 @@ The navigation views are Overview, Dataset Explorer, Spectral Analytics, ROI Com
 
 The latest F4.7 recorded baseline was **133 Python tests passed** (including **70 focused regression tests**), TypeScript and production frontend build passed, and `npm audit` reported zero vulnerabilities. The frontend build emitted advisory large-chunk warnings. Browser verification confirmed key views and GIS interactions, but not visual map alignment, reduced-viewport behavior, or browser-side download saving. Passing software tests do **not** measure disease-prediction accuracy. See the [Testing report](docs/TESTING_REPORT.md).
 
+## Application preview
+
+![TerraSpectra overview](docs/screenshots/01_overview.png)
+
+*Overview: application branding, local dataset status, and the platform limitation that no disease-prediction model is available.*
+
+![TerraSpectra spectral analytics](docs/screenshots/03_spectral_analytics.png)
+
+*Spectral analytics for real cube 2436. Wavelength calibration is shown only where verified; other cubes use band indices.*
+
+![TerraSpectra PCA analysis](docs/screenshots/05_pca_analysis.png)
+
+*Exploratory dimensionality reduction. PCA is exploratory and does not establish disease classes or predictive accuracy.*
+
+![TerraSpectra synthetic GIS anomaly demonstration](docs/screenshots/13_gis_anomaly.png)
+
+*Synthetic GIS raster demonstration: the anomaly score is a spatial cosine-dissimilarity visualization, not a disease probability.*
+
+Additional captured application views and the evidence inventory are listed in [Screenshot documentation](docs/screenshots/README.md).
+
+## Deliverables & reports
+
+- [Final Report (DOCX)](docs/reports/TerraSpectra_Final_Report.docx) — updated (`460,010` bytes, SHA-256 `218a8d8e10e0de9c527cc5ad898174bbe4c98cb4901b055561f879bd5f487fda`), prepared locally for final checkpoint.
+- [Final Report (PDF)](docs/reports/TerraSpectra_Final_Report.pdf) — updated (`621,244` bytes, SHA-256 `5fa5aa9b090b378a875dd55c8b5749baa8a73e294284c86880b17b0e2a092236`), prepared locally for final checkpoint.
+- [Final Presentation (PPTX)](docs/reports/TerraSpectra_Final_Presentation.pptx) — 22 slides (`239,205` bytes, SHA-256 `443b669d2ab6f9fed8c2ae4e41ed677e5ce0989ba2f5ba7578702e54f6c4f623`), prepared locally for final checkpoint.
+- [Final Demo Guide](docs/FINAL_DEMO_GUIDE.md) and [Final Submission Checklist](docs/FINAL_SUBMISSION_CHECKLIST.md) — prepared locally for final checkpoint.
+
 ## Limitations
 
 - Insufficient validated, class-diverse biological data; **zero eligible real trained disease models**.
+- No validated supervised disease-classification result is available; model implementations do not constitute an evaluated classifier.
 - Public model-to-artifact-to-preprocessing-to-route inference integration is incomplete.
-- Disease segmentation is not implemented; three-week disease forecasting is not implemented.
-- Five-acre disease-risk assessment is unsupported.
+- Disease segmentation and a historical disease-progression timeline are not implemented.
+- Three-week disease forecasting and five-acre disease-risk assessment are unsupported.
 - Synthetic GIS fixtures demonstrate software behavior only.
-- Map alignment, smaller viewport layout, and browser-side file saving need manual verification.
+- Map alignment, smaller viewport layout, and browser-side file saving need manual verification; browser navigation interception was observed in the automation environment.
+- Some prior-phase feasibility reports are historical and contain statements that conflict with the current inventory; they must not supersede current dataset metadata or limitations.
 
 The [known limitations](docs/final_known_limitations.md) and [traceability matrix](docs/final_requirements_traceability.md) give the full status.
 

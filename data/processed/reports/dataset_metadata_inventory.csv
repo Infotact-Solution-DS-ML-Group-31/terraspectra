@@ -1,0 +1,905 @@
+image_id,replicate,pathogen,sample,part,date,imaging_distance,integration_time,weather,plant_id,part_id,local_cube_available
+2325,1,B. cin.,1,4/3,2025-12-10,22.0,240,cloudy 100%,1_B. cin._S1,1_B. cin._S1_4/3,False
+2326,1,B. cin.,1,6/3,2025-12-10,20.0,180,cloudy 100%,1_B. cin._S1,1_B. cin._S1_6/3,False
+2327,1,B. cin.,1,6/4,2025-12-10,18.0,170,cloudy 100%,1_B. cin._S1,1_B. cin._S1_6/4,False
+2328,1,B. cin.,1,7/4,2025-12-10,15.0,140,cloudy 100%,1_B. cin._S1,1_B. cin._S1_7/4,False
+2329,1,B. cin.,1,7/3,2025-12-10,17.0,90,cloudy 100%,1_B. cin._S1,1_B. cin._S1_7/3,False
+2330,1,B. cin.,2,7/6,2025-12-10,18.0,75,cloudy 100%,1_B. cin._S2,1_B. cin._S2_7/6,False
+2331,1,B. cin.,2,6/5,2025-12-10,14.0,70,cloudy 100%,1_B. cin._S2,1_B. cin._S2_6/5,False
+2332,1,B. cin.,2,5/3,2025-12-10,18.0,80,cloudy 100%,1_B. cin._S2,1_B. cin._S2_5/3,False
+2333,1,B. cin.,2,5/4,2025-12-10,15.0,130,cloudy 100%,1_B. cin._S2,1_B. cin._S2_5/4,False
+2334,1,B. cin.,3,3/4,2025-12-10,15.0,120,cloudy 100%,1_B. cin._S3,1_B. cin._S3_3/4,False
+2335,1,B. cin.,3,4/4,2025-12-10,20.0,140,cloudy 100%,1_B. cin._S3,1_B. cin._S3_4/4,False
+2336,1,B. cin.,3,5/5,2025-12-10,18.0,160,cloudy 100%,1_B. cin._S3,1_B. cin._S3_5/5,False
+2337,1,B. cin.,3,6/6,2025-12-10,18.0,120,cloudy 100%,1_B. cin._S3,1_B. cin._S3_6/6,False
+2338,1,B. cin.,3,7/5,2025-12-10,17.0,110,cloudy 100%,1_B. cin._S3,1_B. cin._S3_7/5,False
+2339,1,B. cin.,4,7/4,2025-12-10,18.0,110,cloudy 100%,1_B. cin._S4,1_B. cin._S4_7/4,False
+2340,1,B. cin.,4,7/5,2025-12-10,17.0,105,cloudy 100%,1_B. cin._S4,1_B. cin._S4_7/5,False
+2341,1,B. cin.,4,6/3,2025-12-10,19.0,105,cloudy 100%,1_B. cin._S4,1_B. cin._S4_6/3,False
+2342,1,B. cin.,4,5/4,2025-12-10,20.0,80,cloudy 100%,1_B. cin._S4,1_B. cin._S4_5/4,False
+2343,1,B. cin.,4,5/3,2025-12-10,18.0,100,cloudy 100%,1_B. cin._S4,1_B. cin._S4_5/3,False
+2344,1,B. pseudo,1,5/3,2025-12-10,21.0,120,cloudy 100%,1_B. pseudo_S1,1_B. pseudo_S1_5/3,False
+2345,1,B. pseudo,1,7/8,2025-12-10,19.0,105,cloudy 100%,1_B. pseudo_S1,1_B. pseudo_S1_7/8,False
+2346,1,B. pseudo,1,7/7,2025-12-10,19.0,110,cloudy 100%,1_B. pseudo_S1,1_B. pseudo_S1_7/7,False
+2347,1,B. pseudo,1,6/5,2025-12-10,15.0,100,cloudy 100%,1_B. pseudo_S1,1_B. pseudo_S1_6/5,False
+2348,1,B. pseudo,1,6/4,2025-12-10,18.0,110,cloudy 100%,1_B. pseudo_S1,1_B. pseudo_S1_6/4,False
+2349,1,B. pseudo,3,5/3,2025-12-10,18.0,100,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_5/3,False
+2350,1,B. pseudo,3,5/4,2025-12-10,19.0,105,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_5/4,False
+2351,1,B. pseudo,3,7/3,2025-12-10,19.0,120,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_7/3,False
+2352,1,B. pseudo,3,8/5,2025-12-10,19.0,170,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_8/5,False
+2353,1,B. pseudo,3,8/10,2025-12-10,18.0,190,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_8/10,False
+2354,1,B. pseudo,2,4/3,2025-12-10,20.0,300,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_4/3,False
+2355,1,B. pseudo,2,6/4,2025-12-10,16.0,240,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_6/4,False
+2356,1,B. pseudo,2,7/4,2025-12-10,17.0,300,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_7/4,False
+2357,1,B. pseudo,2,7/3,2025-12-10,18.0,270,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_7/3,False
+2358,1,B. pseudo,4,3/2,2025-12-10,21.0,310,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_3/2,False
+2359,1,B. pseudo,4,5/3,2025-12-10,20.0,270,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_5/3,False
+2360,1,B. pseudo,4,5/4,2025-12-10,23.0,310,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_5/4,False
+2361,1,B. pseudo,4,6/6,2025-12-10,19.0,290,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_6/6,False
+2362,1,B. pseudo,4,6/5,2025-12-10,25.0,205,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_6/5,False
+2363,1,B. cin.,1,4/3,2025-12-12,21.0,300,cloudy 100%,1_B. cin._S1,1_B. cin._S1_4/3,False
+2364,1,B. cin.,1,6/4,2025-12-12,20.0,155,cloudy 100%,1_B. cin._S1,1_B. cin._S1_6/4,False
+2365,1,B. cin.,1,6/3,2025-12-12,24.0,240,cloudy 100%,1_B. cin._S1,1_B. cin._S1_6/3,False
+2366,1,B. cin.,1,7/4,2025-12-12,19.0,170,cloudy 100%,1_B. cin._S1,1_B. cin._S1_7/4,False
+2367,1,B. cin.,1,7/3,2025-12-12,20.0,230,cloudy 100%,1_B. cin._S1,1_B. cin._S1_7/3,False
+2368,1,B. cin.,3,7/5,2025-12-12,19.0,205,cloudy 100%,1_B. cin._S3,1_B. cin._S3_7/5,False
+2369,1,B. cin.,3,6/6,2025-12-12,16.0,190,cloudy 100%,1_B. cin._S3,1_B. cin._S3_6/6,False
+2370,1,B. cin.,3,5/5,2025-12-12,20.0,175,cloudy 100%,1_B. cin._S3,1_B. cin._S3_5/5,False
+2371,1,B. cin.,3,4/4,2025-12-12,21.0,300,cloudy 100%,1_B. cin._S3,1_B. cin._S3_4/4,False
+2372,1,B. cin.,3,3/4,2025-12-12,21.0,170,cloudy 100%,1_B. cin._S3,1_B. cin._S3_3/4,False
+2373,1,B. cin.,4,7/5,2025-12-12,18.0,245,cloudy 100%,1_B. cin._S4,1_B. cin._S4_7/5,False
+2374,1,B. cin.,4,7/4,2025-12-12,20.0,240,cloudy 100%,1_B. cin._S4,1_B. cin._S4_7/4,False
+2375,1,B. cin.,4,6/3,2025-12-12,19.0,60,cloudy 100%,1_B. cin._S4,1_B. cin._S4_6/3,False
+2376,1,B. cin.,4,5/4,2025-12-12,21.0,70,cloudy 100%,1_B. cin._S4,1_B. cin._S4_5/4,False
+2377,1,B. cin.,4,5/3,2025-12-12,19.0,95,cloudy 100%,1_B. cin._S4,1_B. cin._S4_5/3,False
+2378,1,B. cin.,2,5/3,2025-12-12,20.0,200,cloudy 100%,1_B. cin._S2,1_B. cin._S2_5/3,False
+2379,1,B. cin.,2,5/4,2025-12-12,20.0,90,cloudy 100%,1_B. cin._S2,1_B. cin._S2_5/4,False
+2380,1,B. cin.,2,6/5,2025-12-12,19.0,85,cloudy 100%,1_B. cin._S2,1_B. cin._S2_6/5,False
+2382,1,B. cin.,2,7/6,2025-12-12,21.0,157,cloudy 100%,1_B. cin._S2,1_B. cin._S2_7/6,False
+2383,1,B. pseudo,1,6/5,2025-12-12,23.0,160,cloudy 100%,1_B. pseudo_S1,1_B. pseudo_S1_6/5,False
+2384,1,B. pseudo,1,6/4,2025-12-12,22.0,108,cloudy 100%,1_B. pseudo_S1,1_B. pseudo_S1_6/4,False
+2385,1,B. pseudo,1,5/3,2025-12-12,24.0,130,cloudy 100%,1_B. pseudo_S1,1_B. pseudo_S1_5/3,False
+2386,1,B. pseudo,3,5/4,2025-12-12,22.0,100,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_5/4,False
+2387,1,B. pseudo,3,5/3,2025-12-12,19.0,135,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_5/3,False
+2388,1,B. pseudo,3,7/3,2025-12-12,18.0,90,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_7/3,False
+2389,1,B. pseudo,3,8/5,2025-12-12,21.0,135,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_8/5,False
+2390,1,B. pseudo,3,8/10,2025-12-12,18.0,180,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_8/10,False
+2391,1,B. pseudo,4,6/5,2025-12-12,24.0,230,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_6/5,False
+2392,1,B. pseudo,4,6/6,2025-12-12,20.0,150,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_6/6,False
+2393,1,B. pseudo,4,5/3,2025-12-12,18.0,195,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_5/3,False
+2394,1,B. pseudo,4,5/4,2025-12-12,23.0,270,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_5/4,False
+2395,1,B. pseudo,4,3/2,2025-12-12,17.0,300,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_3/2,False
+2396,1,B. pseudo,2,6/4,2025-12-12,20.0,300,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_6/4,False
+2397,1,B. pseudo,2,7/4,2025-12-12,20.0,300,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_7/4,False
+2398,1,B. pseudo,2,7/3,2025-12-12,18.0,300,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_7/3,False
+2399,1,B. pseudo,2,4/3,2025-12-12,23.0,300,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_4/3,False
+2400,1,B. pseudo,1,6/5,2025-12-15,22.0,315,cloudy 100%,1_B. pseudo_S1,1_B. pseudo_S1_6/5,False
+2401,1,B. pseudo,1,6/4,2025-12-15,22.0,315,cloudy 100%,1_B. pseudo_S1,1_B. pseudo_S1_6/4,False
+2402,1,B. pseudo,1,5/3,2025-12-15,22.0,315,cloudy 100%,1_B. pseudo_S1,1_B. pseudo_S1_5/3,False
+2403,1,B. pseudo,2,7/3,2025-12-15,24.0,315,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_7/3,False
+2404,1,B. pseudo,2,7/4,2025-12-15,28.0,315,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_7/4,False
+2405,1,B. pseudo,2,6/4,2025-12-15,21.0,315,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_6/4,False
+2406,1,B. pseudo,2,4/3,2025-12-15,20.0,315,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_4/3,False
+2407,1,B. pseudo,3,5/4,2025-12-15,23.0,315,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_5/4,False
+2408,1,B. pseudo,3,5/3,2025-12-15,18.0,315,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_5/3,False
+2409,1,B. pseudo,3,7/3,2025-12-15,18.0,315,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_7/3,False
+2410,1,B. pseudo,3,8/10,2025-12-15,21.0,315,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_8/10,False
+2411,1,B. pseudo,3,8/5,2025-12-15,23.0,315,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_8/5,False
+2412,1,B. pseudo,4,3/2,2025-12-15,17.0,315,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_3/2,False
+2413,1,B. pseudo,4,5/3,2025-12-15,18.0,300,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_5/3,False
+2414,1,B. pseudo,4,5/4,2025-12-15,24.0,315,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_5/4,False
+2415,1,B. pseudo,4,6/6,2025-12-15,20.0,300,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_6/6,False
+2416,1,B. pseudo,4,6/5,2025-12-15,28.0,315,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_6/5,False
+2417,1,B. cin.,2,5/3,2025-12-15,21.0,315,cloudy 100%,1_B. cin._S2,1_B. cin._S2_5/3,False
+2418,1,B. cin.,2,5/4,2025-12-15,21.0,315,cloudy 100%,1_B. cin._S2,1_B. cin._S2_5/4,False
+2419,1,B. cin.,2,6/5,2025-12-15,17.0,315,cloudy 100%,1_B. cin._S2,1_B. cin._S2_6/5,False
+2420,1,B. cin.,2,7/6,2025-12-15,19.0,315,cloudy 100%,1_B. cin._S2,1_B. cin._S2_7/6,False
+2421,1,B. cin.,3,7/5,2025-12-15,23.0,315,cloudy 100%,1_B. cin._S3,1_B. cin._S3_7/5,False
+2422,1,B. cin.,3,6/6,2025-12-15,18.0,315,cloudy 100%,1_B. cin._S3,1_B. cin._S3_6/6,False
+2423,1,B. cin.,3,5/5,2025-12-15,24.0,315,cloudy 100%,1_B. cin._S3,1_B. cin._S3_5/5,False
+2424,1,B. cin.,3,4/4,2025-12-15,23.0,315,cloudy 100%,1_B. cin._S3,1_B. cin._S3_4/4,False
+2425,1,B. cin.,3,3/4,2025-12-15,23.0,315,cloudy 100%,1_B. cin._S3,1_B. cin._S3_3/4,False
+2426,1,B. cin.,4,5/4,2025-12-15,21.0,315,cloudy 100%,1_B. cin._S4,1_B. cin._S4_5/4,False
+2427,1,B. cin.,4,5/3,2025-12-15,20.0,210,cloudy 100%,1_B. cin._S4,1_B. cin._S4_5/3,False
+2428,1,B. cin.,4,6/3,2025-12-15,22.0,315,cloudy 100%,1_B. cin._S4,1_B. cin._S4_6/3,False
+2429,1,B. cin.,4,7/5,2025-12-15,17.0,315,cloudy 100%,1_B. cin._S4,1_B. cin._S4_7/5,False
+2430,1,B. cin.,4,7/4,2025-12-15,19.0,245,cloudy 100%,1_B. cin._S4,1_B. cin._S4_7/4,False
+2431,1,B. cin.,1,4/3,2025-12-15,21.0,315,cloudy 100%,1_B. cin._S1,1_B. cin._S1_4/3,False
+2432,1,B. cin.,1,6/4,2025-12-15,19.0,315,cloudy 100%,1_B. cin._S1,1_B. cin._S1_6/4,False
+2433,1,B. cin.,1,6/3,2025-12-15,20.0,315,cloudy 100%,1_B. cin._S1,1_B. cin._S1_6/3,False
+2434,1,B. cin.,1,7/4,2025-12-15,17.0,315,cloudy 100%,1_B. cin._S1,1_B. cin._S1_7/4,False
+2435,1,B. cin.,1,7/3,2025-12-15,19.0,315,cloudy 100%,1_B. cin._S1,1_B. cin._S1_7/3,False
+2436,1,B. pseudo,4,3/2,2025-12-18,17.0,315,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_3/2,True
+2437,1,B. pseudo,4,5/3,2025-12-18,20.0,315,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_5/3,False
+2438,1,B. pseudo,4,5/4,2025-12-18,25.0,315,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_5/4,False
+2439,1,B. pseudo,4,6/6,2025-12-18,22.0,315,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_6/6,False
+2440,1,B. pseudo,4,6/5,2025-12-18,28.0,315,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_6/5,False
+2441,1,B. pseudo,3,8/5,2025-12-18,27.0,315,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_8/5,False
+2442,1,B. pseudo,3,8/10,2025-12-18,21.0,315,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_8/10,False
+2443,1,B. pseudo,3,7/3,2025-12-18,18.0,315,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_7/3,False
+2444,1,B. pseudo,3,5/3,2025-12-18,21.0,315,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_5/3,False
+2445,1,B. pseudo,3,5/4,2025-12-18,22.0,315,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_5/4,False
+2446,1,B. pseudo,2,7/4,2025-12-18,22.0,315,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_7/4,False
+2447,1,B. pseudo,2,7/3,2025-12-18,18.0,315,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_7/3,False
+2448,1,B. pseudo,2,6/4,2025-12-18,20.0,315,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_6/4,False
+2449,1,B. pseudo,2,4/3,2025-12-18,20.0,315,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_4/3,False
+2450,1,B. pseudo,1,5/3,2025-12-18,18.0,315,cloudy 100%,1_B. pseudo_S1,1_B. pseudo_S1_5/3,False
+2451,1,B. pseudo,1,6/5,2025-12-18,22.0,315,cloudy 100%,1_B. pseudo_S1,1_B. pseudo_S1_6/5,False
+2452,1,B. pseudo,1,6/4,2025-12-18,24.0,315,cloudy 100%,1_B. pseudo_S1,1_B. pseudo_S1_6/4,False
+2453,1,B. cin.,2,7/6,2025-12-18,21.0,315,cloudy 100%,1_B. cin._S2,1_B. cin._S2_7/6,False
+2454,1,B. cin.,2,6/5,2025-12-18,20.0,270,cloudy 100%,1_B. cin._S2,1_B. cin._S2_6/5,False
+2455,1,B. cin.,2,5/4,2025-12-18,22.0,315,cloudy 100%,1_B. cin._S2,1_B. cin._S2_5/4,False
+2456,1,B. cin.,2,5/3,2025-12-18,21.0,315,cloudy 100%,1_B. cin._S2,1_B. cin._S2_5/3,False
+2457,1,B. cin.,3,7/5,2025-12-18,18.0,220,cloudy 100%,1_B. cin._S3,1_B. cin._S3_7/5,False
+2458,1,B. cin.,3,6/6,2025-12-18,18.0,240,cloudy 100%,1_B. cin._S3,1_B. cin._S3_6/6,False
+2459,1,B. cin.,3,5/5,2025-12-18,27.0,230,cloudy 100%,1_B. cin._S3,1_B. cin._S3_5/5,False
+2460,1,B. cin.,3,4/4,2025-12-18,23.0,260,cloudy 100%,1_B. cin._S3,1_B. cin._S3_4/4,False
+2461,1,B. cin.,3,4/4,2025-12-18,23.0,260,cloudy 100%,1_B. cin._S3,1_B. cin._S3_4/4,False
+2462,1,B. cin.,3,3/4,2025-12-18,21.0,230,cloudy 100%,1_B. cin._S3,1_B. cin._S3_3/4,False
+2463,1,B. cin.,4,5/4,2025-12-18,23.0,285,cloudy 100%,1_B. cin._S4,1_B. cin._S4_5/4,False
+2464,1,B. cin.,4,5/3,2025-12-18,20.0,315,cloudy 100%,1_B. cin._S4,1_B. cin._S4_5/3,False
+2465,1,B. cin.,4,6/3,2025-12-18,19.0,315,cloudy 100%,1_B. cin._S4,1_B. cin._S4_6/3,False
+2466,1,B. cin.,4,7/5,2025-12-18,19.0,315,cloudy 100%,1_B. cin._S4,1_B. cin._S4_7/5,False
+2467,1,B. cin.,4,7/4,2025-12-18,21.0,275,cloudy 100%,1_B. cin._S4,1_B. cin._S4_7/4,False
+2468,1,B. cin.,1,4/3,2025-12-18,20.0,315,cloudy 100%,1_B. cin._S1,1_B. cin._S1_4/3,False
+2469,1,B. cin.,1,6/3,2025-12-18,22.0,305,cloudy 100%,1_B. cin._S1,1_B. cin._S1_6/3,False
+2470,1,B. cin.,1,6/4,2025-12-18,21.0,315,cloudy 100%,1_B. cin._S1,1_B. cin._S1_6/4,False
+2471,1,B. cin.,1,7/4,2025-12-18,19.0,315,cloudy 100%,1_B. cin._S1,1_B. cin._S1_7/4,False
+2472,1,B. cin.,1,7/3,2025-12-18,20.0,315,cloudy 100%,1_B. cin._S1,1_B. cin._S1_7/3,False
+2473,1,B. pseudo,4,3/2,2025-12-22,18.0,315,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_3/2,False
+2474,1,B. pseudo,4,5/4,2025-12-22,22.0,315,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_5/4,False
+2475,1,B. pseudo,4,5/3,2025-12-22,23.0,285,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_5/3,False
+2476,1,B. pseudo,4,6/6,2025-12-22,20.0,315,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_6/6,False
+2477,1,B. pseudo,4,6/5,2025-12-22,28.0,230,cloudy 100%,1_B. pseudo_S4,1_B. pseudo_S4_6/5,False
+2478,1,B. pseudo,3,5/4,2025-12-22,24.0,140,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_5/4,False
+2479,1,B. pseudo,3,5/3,2025-12-22,23.0,140,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_5/3,False
+2480,1,B. pseudo,3,7/3,2025-12-22,19.0,120,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_7/3,False
+2481,1,B. pseudo,3,8/5,2025-12-22,25.0,135,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_8/5,False
+2482,1,B. pseudo,3,8/10,2025-12-22,21.0,170,cloudy 100%,1_B. pseudo_S3,1_B. pseudo_S3_8/10,False
+2483,1,B. pseudo,2,6/4,2025-12-22,22.0,160,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_6/4,False
+2484,1,B. pseudo,2,4/3,2025-12-22,21.0,170,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_4/3,False
+2485,1,B. pseudo,2,7/4,2025-12-22,23.0,130,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_7/4,False
+2486,1,B. pseudo,2,7/3,2025-12-22,20.0,125,cloudy 100%,1_B. pseudo_S2,1_B. pseudo_S2_7/3,False
+2487,1,B. pseudo,1,5/3,2025-12-22,19.0,100,Partly cloudy (90%),1_B. pseudo_S1,1_B. pseudo_S1_5/3,False
+2488,1,B. pseudo,1,6/4,2025-12-22,19.0,100,Partly cloudy (90%),1_B. pseudo_S1,1_B. pseudo_S1_6/4,False
+2489,1,B. pseudo,1,6/5,2025-12-22,23.0,70,Partly cloudy (90%),1_B. pseudo_S1,1_B. pseudo_S1_6/5,False
+2490,1,B. cin.,2,5/4,2025-12-22,21.0,130,Partly cloudy (90%),1_B. cin._S2,1_B. cin._S2_5/4,False
+2491,1,B. cin.,2,5/3,2025-12-22,22.0,90,Partly cloudy (90%),1_B. cin._S2,1_B. cin._S2_5/3,False
+2492,1,B. cin.,2,6/5,2025-12-22,19.0,70,Partly cloudy (90%),1_B. cin._S2,1_B. cin._S2_6/5,False
+2493,1,B. cin.,2,7/6,2025-12-22,23.0,65,Partly cloudy (90%),1_B. cin._S2,1_B. cin._S2_7/6,False
+2494,1,B. cin.,3,4/4,2025-12-22,24.0,60,Partly cloudy (90%),1_B. cin._S3,1_B. cin._S3_4/4,False
+2495,1,B. cin.,3,5/5,2025-12-22,23.0,70,Partly cloudy (90%),1_B. cin._S3,1_B. cin._S3_5/5,False
+2496,1,B. cin.,3,3/4,2025-12-22,21.0,65,Partly cloudy (90%),1_B. cin._S3,1_B. cin._S3_3/4,False
+2497,1,B. cin.,3,6/6,2025-12-22,18.0,90,Partly cloudy (90%),1_B. cin._S3,1_B. cin._S3_6/6,False
+2498,1,B. cin.,3,7/5,2025-12-22,18.0,140,Partly cloudy (90%),1_B. cin._S3,1_B. cin._S3_7/5,False
+2499,1,B. cin.,1,4/3,2025-12-22,23.0,125,Partly cloudy (90%),1_B. cin._S1,1_B. cin._S1_4/3,False
+2500,1,B. cin.,1,6/3,2025-12-22,25.0,190,Partly cloudy (90%),1_B. cin._S1,1_B. cin._S1_6/3,False
+2501,1,B. cin.,1,6/4,2025-12-22,19.0,150,Partly cloudy (90%),1_B. cin._S1,1_B. cin._S1_6/4,False
+2502,1,B. cin.,1,7/4,2025-12-22,18.0,100,Partly cloudy (90%),1_B. cin._S1,1_B. cin._S1_7/4,False
+2503,1,B. cin.,1,7/3,2025-12-22,20.0,115,Partly cloudy (90%),1_B. cin._S1,1_B. cin._S1_7/3,False
+2504,1,B. cin.,4,7/5,2025-12-22,21.0,130,Partly cloudy (90%),1_B. cin._S4,1_B. cin._S4_7/5,False
+2505,1,B. cin.,4,7/4,2025-12-22,22.0,170,Partly cloudy (90%),1_B. cin._S4,1_B. cin._S4_7/4,False
+2507,1,B. cin.,4,6/3,2025-12-22,23.0,150,Partly cloudy (90%),1_B. cin._S4,1_B. cin._S4_6/3,False
+2508,1,B. cin.,4,5/4,2025-12-22,20.0,165,Partly cloudy (90%),1_B. cin._S4,1_B. cin._S4_5/4,False
+2509,1,B. cin.,4,5/3,2025-12-22,21.0,160,Partly cloudy (90%),1_B. cin._S4,1_B. cin._S4_5/3,False
+2510,1,K,1,4/4,2025-12-22,27.0,300,cloudy 100%,1_K_S1,1_K_S1_4/4,False
+2511,1,K,1,6/1,2025-12-22,22.0,300,cloudy 100%,1_K_S1,1_K_S1_6/1,False
+2512,1,K,1,5/3,2025-12-22,22.0,300,cloudy 100%,1_K_S1,1_K_S1_5/3,False
+2513,1,K,2,5/3,2025-12-22,24.0,290,cloudy 100%,1_K_S2,1_K_S2_5/3,False
+2514,1,K,2,6/4,2025-12-22,22.0,300,cloudy 100%,1_K_S2,1_K_S2_6/4,False
+2515,1,K,2,6/3,2025-12-22,21.0,320,cloudy 100%,1_K_S2,1_K_S2_6/3,False
+2516,1,K,1,4/4,2025-12-23,20.0,22,Partly cloudy (10-20%),1_K_S1,1_K_S1_4/4,False
+2517,1,K,1,6/1,2025-12-23,20.0,90,Partly cloudy (10-20%),1_K_S1,1_K_S1_6/1,False
+2518,1,K,1,5/3,2025-12-23,21.0,100,Partly cloudy (10-20%),1_K_S1,1_K_S1_5/3,False
+2519,1,K,2,6/3,2025-12-23,23.0,100,Partly cloudy (10-20%),1_K_S2,1_K_S2_6/3,False
+2520,1,K,2,6/4,2025-12-23,22.0,80,Partly cloudy (10-20%),1_K_S2,1_K_S2_6/4,False
+2521,1,K,2,5/3,2025-12-23,20.0,80,Partly cloudy (10-20%),1_K_S2,1_K_S2_5/3,False
+2522,1,B. pseudo,4,3/2,2025-12-26,19.0,140,Partly cloudy (1%),1_B. pseudo_S4,1_B. pseudo_S4_3/2,False
+2523,1,B. pseudo,4,5/3,2025-12-26,21.0,105,Partly cloudy (1%),1_B. pseudo_S4,1_B. pseudo_S4_5/3,False
+2524,1,B. pseudo,4,5/4,2025-12-26,22.0,60,Partly cloudy (1%),1_B. pseudo_S4,1_B. pseudo_S4_5/4,False
+2525,1,B. pseudo,4,6/5,2025-12-26,29.0,100,Partly cloudy (1%),1_B. pseudo_S4,1_B. pseudo_S4_6/5,False
+2526,1,B. pseudo,4,6/6,2025-12-26,26.0,120,Partly cloudy (1%),1_B. pseudo_S4,1_B. pseudo_S4_6/6,False
+2527,1,B. pseudo,1,5/3,2025-12-26,24.0,120,Partly cloudy (1%),1_B. pseudo_S1,1_B. pseudo_S1_5/3,False
+2528,1,B. pseudo,1,6/4,2025-12-26,25.0,120,Partly cloudy (1%),1_B. pseudo_S1,1_B. pseudo_S1_6/4,False
+2529,1,B. pseudo,1,6/5,2025-12-26,22.0,155,Partly cloudy (1%),1_B. pseudo_S1,1_B. pseudo_S1_6/5,False
+2530,2,B. pseudo,4,3/1,2025-12-26,20.0,250,Partly cloudy (1%),2_B. pseudo_S4,2_B. pseudo_S4_3/1,False
+2531,2,B. pseudo,4,4/3,2025-12-26,20.0,200,Partly cloudy (1%),2_B. pseudo_S4,2_B. pseudo_S4_4/3,False
+2532,2,B. pseudo,4,4/4,2025-12-26,20.0,165,Partly cloudy (1%),2_B. pseudo_S4,2_B. pseudo_S4_4/4,False
+2533,2,B. pseudo,2,3/1,2025-12-26,18.0,230,Partly cloudy (1%),2_B. pseudo_S2,2_B. pseudo_S2_3/1,False
+2534,2,B. pseudo,2,5/4,2025-12-26,23.0,150,Partly cloudy (1%),2_B. pseudo_S2,2_B. pseudo_S2_5/4,False
+2535,2,B. pseudo,1,5/2,2025-12-26,18.0,220,Partly cloudy (1%),2_B. pseudo_S1,2_B. pseudo_S1_5/2,False
+2536,2,B. pseudo,1,5/1,2025-12-26,18.0,155,Partly cloudy (1%),2_B. pseudo_S1,2_B. pseudo_S1_5/1,False
+2537,2,B. pseudo,1,7/2,2025-12-26,21.0,70,Partly cloudy (1%),2_B. pseudo_S1,2_B. pseudo_S1_7/2,False
+2538,2,B. pseudo,3,6/6,2025-12-26,18.0,60,Partly cloudy (1%),2_B. pseudo_S3,2_B. pseudo_S3_6/6,False
+2539,2,B. pseudo,3,5/2,2025-12-26,17.0,100,Partly cloudy (1%),2_B. pseudo_S3,2_B. pseudo_S3_5/2,False
+2540,2,B. pseudo,3,5/1,2025-12-26,19.0,100,Partly cloudy (1%),2_B. pseudo_S3,2_B. pseudo_S3_5/1,False
+2541,2,B. pseudo,3,4/4,2025-12-26,24.0,70,Partly cloudy (1%),2_B. pseudo_S3,2_B. pseudo_S3_4/4,False
+2542,2,B. pseudo,3,3/1,2025-12-26,17.0,70,Partly cloudy (1%),2_B. pseudo_S3,2_B. pseudo_S3_3/1,False
+2543,2,B. cin.,1,6/4,2025-12-26,18.0,50,Partly cloudy (1%),2_B. cin._S1,2_B. cin._S1_6/4,False
+2544,2,B. cin.,1,6/3,2025-12-26,23.0,75,Partly cloudy (1%),2_B. cin._S1,2_B. cin._S1_6/3,False
+2545,2,B. cin.,1,7/6,2025-12-26,21.0,60,Partly cloudy (1%),2_B. cin._S1,2_B. cin._S1_7/6,False
+2546,2,B. cin.,3,7/3,2025-12-26,24.0,50,Partly cloudy (1%),2_B. cin._S3,2_B. cin._S3_7/3,False
+2547,2,B. cin.,3,6/3,2025-12-26,21.0,55,Partly cloudy (1%),2_B. cin._S3,2_B. cin._S3_6/3,False
+2548,2,B. cin.,3,5/1,2025-12-26,21.0,70,Partly cloudy (1%),2_B. cin._S3,2_B. cin._S3_5/1,False
+2549,2,B. cin.,3,5/6,2025-12-26,22.0,105,Partly cloudy (1%),2_B. cin._S3,2_B. cin._S3_5/6,False
+2550,2,B. cin.,3,4/1,2025-12-26,18.0,125,Partly cloudy (1%),2_B. cin._S3,2_B. cin._S3_4/1,False
+2551,2,B. cin.,3,2/2,2025-12-26,15.0,110,Partly cloudy (1%),2_B. cin._S3,2_B. cin._S3_2/2,False
+2552,2,B. cin.,4,6/8,2025-12-26,17.0,80,Partly cloudy (1%),2_B. cin._S4,2_B. cin._S4_6/8,False
+2553,2,B. cin.,4,6/9,2025-12-26,21.0,70,Partly cloudy (1%),2_B. cin._S4,2_B. cin._S4_6/9,False
+2554,2,B. cin.,4,4/2,2025-12-26,17.0,110,Partly cloudy (1%),2_B. cin._S4,2_B. cin._S4_4/2,False
+2555,2,B. cin.,4,3/4,2025-12-26,20.0,110,Partly cloudy (1%),2_B. cin._S4,2_B. cin._S4_3/4,False
+2556,2,B. cin.,2,5/3,2025-12-26,22.0,140,Partly cloudy (1%),2_B. cin._S2,2_B. cin._S2_5/3,False
+2557,2,B. cin.,2,5/8,2025-12-26,15.0,80,Partly cloudy (1%),2_B. cin._S2,2_B. cin._S2_5/8,False
+2558,1,B. cin.,4,5/3,2025-12-26,21.0,100,Partly cloudy (1%),1_B. cin._S4,1_B. cin._S4_5/3,False
+2559,1,B. cin.,4,5/4,2025-12-26,19.0,110,Partly cloudy (1%),1_B. cin._S4,1_B. cin._S4_5/4,False
+2560,1,B. cin.,4,6/3,2025-12-26,23.0,100,Partly cloudy (1%),1_B. cin._S4,1_B. cin._S4_6/3,False
+2561,1,B. cin.,4,7/5,2025-12-26,17.0,100,Partly cloudy (1%),1_B. cin._S4,1_B. cin._S4_7/5,False
+2562,1,B. cin.,4,7/4,2025-12-26,20.0,90,Partly cloudy (1%),1_B. cin._S4,1_B. cin._S4_7/4,False
+2563,2,B. cin.,2,5/3,2025-12-29,19.0,185,Partly cloudy (1%),2_B. cin._S2,2_B. cin._S2_5/3,False
+2564,2,B. cin.,3,7/3,2025-12-29,19.0,145,Partly cloudy (1%),2_B. cin._S3,2_B. cin._S3_7/3,False
+2565,2,B. cin.,3,6/3,2025-12-29,17.0,160,Partly cloudy (1%),2_B. cin._S3,2_B. cin._S3_6/3,False
+2566,2,B. cin.,3,5/6,2025-12-29,24.0,230,Partly cloudy (1%),2_B. cin._S3,2_B. cin._S3_5/6,False
+2567,2,B. cin.,3,5/1,2025-12-29,18.0,315,cloudy 100%,2_B. cin._S3,2_B. cin._S3_5/1,False
+2568,2,B. cin.,3,4/1,2025-12-29,19.0,315,cloudy 100%,2_B. cin._S3,2_B. cin._S3_4/1,False
+2569,2,B. cin.,3,2/2,2025-12-29,16.0,160,cloudy 100%,2_B. cin._S3,2_B. cin._S3_2/2,False
+2570,2,B. cin.,4,3/4,2025-12-29,22.0,110,cloudy 100%,2_B. cin._S4,2_B. cin._S4_3/4,False
+2571,2,B. cin.,4,6/8,2025-12-29,16.0,150,cloudy 100%,2_B. cin._S4,2_B. cin._S4_6/8,False
+2572,2,B. cin.,4,6/9,2025-12-29,24.0,90,cloudy 100%,2_B. cin._S4,2_B. cin._S4_6/9,False
+2573,2,B. cin.,1,6/4,2025-12-29,21.0,130,cloudy 100%,2_B. cin._S1,2_B. cin._S1_6/4,False
+2574,2,B. cin.,1,6/3,2025-12-29,22.0,80,cloudy 100%,2_B. cin._S1,2_B. cin._S1_6/3,False
+2575,2,B. cin.,1,7/6,2025-12-29,18.0,90,cloudy 100%,2_B. cin._S1,2_B. cin._S1_7/6,False
+2576,2,B. pseudo,1,5/1,2025-12-29,15.0,180,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_5/1,False
+2577,2,B. pseudo,1,5/2,2025-12-29,16.0,60,Sunny 100%,2_B. pseudo_S1,2_B. pseudo_S1_5/2,False
+2578,2,B. pseudo,1,7/2,2025-12-29,18.0,60,Sunny 100%,2_B. pseudo_S1,2_B. pseudo_S1_7/2,False
+2579,2,B. pseudo,1,7/1,2025-12-29,20.0,115,Sunny 100%,2_B. pseudo_S1,2_B. pseudo_S1_7/1,False
+2580,2,B. pseudo,3,3/1,2025-12-29,15.0,80,Partly cloudy (10%),2_B. pseudo_S3,2_B. pseudo_S3_3/1,False
+2581,2,B. pseudo,3,4/4,2025-12-29,24.0,110,Partly cloudy (10%),2_B. pseudo_S3,2_B. pseudo_S3_4/4,False
+2582,2,B. pseudo,3,5/2,2025-12-29,12.0,140,Partly cloudy (10%),2_B. pseudo_S3,2_B. pseudo_S3_5/2,False
+2583,2,B. pseudo,3,5/1,2025-12-29,17.0,145,Partly cloudy (10%),2_B. pseudo_S3,2_B. pseudo_S3_5/1,False
+2584,2,B. pseudo,3,6/6,2025-12-29,18.0,120,Partly cloudy (10%),2_B. pseudo_S3,2_B. pseudo_S3_6/6,False
+2585,2,B. pseudo,4,3/1,2025-12-29,13.0,140,Partly cloudy (10%),2_B. pseudo_S4,2_B. pseudo_S4_3/1,False
+2586,2,B. pseudo,4,4/3,2025-12-29,18.0,135,Partly cloudy (10%),2_B. pseudo_S4,2_B. pseudo_S4_4/3,False
+2587,2,B. pseudo,4,4/4,2025-12-29,19.0,105,Partly cloudy (10%),2_B. pseudo_S4,2_B. pseudo_S4_4/4,False
+2588,2,B. pseudo,2,3/1,2025-12-29,17.0,135,Partly cloudy (10%),2_B. pseudo_S2,2_B. pseudo_S2_3/1,False
+2589,2,B. pseudo,2,5/4,2025-12-29,22.0,130,Partly cloudy (10%),2_B. pseudo_S2,2_B. pseudo_S2_5/4,False
+2590,2,K,1,5/3,2025-12-29,20.0,110,Partly cloudy (30%),2_K_S1,2_K_S1_5/3,False
+2591,2,K,1,4/4,2025-12-29,22.0,110,Partly cloudy (30%),2_K_S1,2_K_S1_4/4,False
+2592,2,K,1,6/1,2025-12-29,19.0,110,Partly cloudy (30%),2_K_S1,2_K_S1_6/1,False
+2593,2,K,2,6/4,2025-12-29,17.0,150,Partly cloudy (30%),2_K_S2,2_K_S2_6/4,False
+2594,2,K,2,6/3,2025-12-29,23.0,230,Partly cloudy (30%),2_K_S2,2_K_S2_6/3,False
+2595,2,K,2,5/3,2025-12-29,19.0,220,Partly cloudy (30%),2_K_S2,2_K_S2_5/3,False
+2596,2,K,3,5/4,2025-12-29,17.0,220,Partly cloudy (30%),2_K_S3,2_K_S3_5/4,False
+2597,2,K,3,4/4,2025-12-29,15.0,170,Partly cloudy (30%),2_K_S3,2_K_S3_4/4,False
+2598,2,K,3,4/7,2025-12-29,15.0,280,Partly cloudy (30%),2_K_S3,2_K_S3_4/7,False
+2599,2,B. pseudo,2,3/1,2026-01-02,16.0,300,cloudy 100%,2_B. pseudo_S2,2_B. pseudo_S2_3/1,False
+2600,2,B. pseudo,2,5/4,2026-01-02,22.0,185,cloudy 100%,2_B. pseudo_S2,2_B. pseudo_S2_5/4,False
+2601,2,B. pseudo,4,4/4,2026-01-02,17.0,140,cloudy 100%,2_B. pseudo_S4,2_B. pseudo_S4_4/4,False
+2602,2,B. pseudo,4,4/3,2026-01-02,18.0,105,cloudy 100%,2_B. pseudo_S4,2_B. pseudo_S4_4/3,False
+2603,2,B. pseudo,4,3/1,2026-01-02,17.0,195,cloudy 100%,2_B. pseudo_S4,2_B. pseudo_S4_3/1,False
+2604,2,B. pseudo,3,6/6,2026-01-02,20.0,115,cloudy 100%,2_B. pseudo_S3,2_B. pseudo_S3_6/6,False
+2605,2,B. pseudo,3,5/1,2026-01-02,12.0,110,cloudy 100%,2_B. pseudo_S3,2_B. pseudo_S3_5/1,False
+2606,2,B. pseudo,3,4/4,2026-01-02,24.0,140,cloudy 100%,2_B. pseudo_S3,2_B. pseudo_S3_4/4,False
+2607,2,B. pseudo,3,3/1,2026-01-02,19.0,270,cloudy 100%,2_B. pseudo_S3,2_B. pseudo_S3_3/1,False
+2608,2,B. pseudo,1,5/2,2026-01-02,15.0,195,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_5/2,False
+2609,2,B. pseudo,1,5/1,2026-01-02,13.0,220,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_5/1,False
+2610,2,B. pseudo,1,7/2,2026-01-02,19.0,130,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_7/2,False
+2611,2,B. pseudo,1,7/1,2026-01-02,20.0,245,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_7/1,False
+2612,2,B. pseudo,1,ST-2,2026-01-02,12.0,110,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_ST-2,False
+2613,2,B. pseudo,1,ST-2,2026-01-02,12.0,130,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_ST-2,False
+2614,2,B. pseudo,1,ST-1,2026-01-02,13.0,170,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_ST-1,False
+2615,2,B. pseudo,1,ST-1,2026-01-02,12.0,180,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_ST-1,False
+2616,2,B. pseudo,1,ST-1,2026-01-02,12.0,150,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_ST-1,False
+2617,2,B. pseudo,1,ST-1,2026-01-02,12.0,155,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_ST-1,False
+2618,2,B. pseudo,1,ST-1,2026-01-02,12.0,165,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_ST-1,False
+2619,2,B. cin.,3,2/2,2026-01-02,14.0,260,cloudy 100%,2_B. cin._S3,2_B. cin._S3_2/2,False
+2620,2,B. cin.,3,5/6,2026-01-02,23.0,165,cloudy 100%,2_B. cin._S3,2_B. cin._S3_5/6,False
+2621,2,B. cin.,3,6/3,2026-01-02,17.0,170,cloudy 100%,2_B. cin._S3,2_B. cin._S3_6/3,False
+2622,2,B. cin.,3,7/3,2026-01-02,22.0,130,cloudy 100%,2_B. cin._S3,2_B. cin._S3_7/3,False
+2623,2,B. cin.,2,5/3,2026-01-02,17.0,175,cloudy 100%,2_B. cin._S2,2_B. cin._S2_5/3,False
+2624,2,B. cin.,4,3/4,2026-01-02,23.0,175,cloudy 100%,2_B. cin._S4,2_B. cin._S4_3/4,False
+2625,2,B. cin.,4,6/8,2026-01-02,23.0,160,cloudy 100%,2_B. cin._S4,2_B. cin._S4_6/8,False
+2626,2,B. cin.,4,6/9,2026-01-02,21.0,165,cloudy 100%,2_B. cin._S4,2_B. cin._S4_6/9,False
+2627,2,B. cin.,1,6/4,2026-01-02,16.0,240,cloudy 100%,2_B. cin._S1,2_B. cin._S1_6/4,False
+2628,2,B. cin.,1,6/3,2026-01-02,19.0,185,cloudy 100%,2_B. cin._S1,2_B. cin._S1_6/3,False
+2629,2,B. cin.,1,7/6,2026-01-02,18.0,200,cloudy 100%,2_B. cin._S1,2_B. cin._S1_7/6,False
+2630,2,B. cin.,1,ST-2,2026-01-02,17.0,105,cloudy 100%,2_B. cin._S1,2_B. cin._S1_ST-2,False
+2631,2,B. cin.,1,ST-2,2026-01-02,21.0,95,cloudy 100%,2_B. cin._S1,2_B. cin._S1_ST-2,False
+2632,2,B. cin.,1,ST-2,2026-01-02,25.0,90,cloudy 100%,2_B. cin._S1,2_B. cin._S1_ST-2,False
+2633,2,B. cin.,1,ST-1,2026-01-02,19.0,160,cloudy 100%,2_B. cin._S1,2_B. cin._S1_ST-1,False
+2634,2,B. cin.,1,ST-1,2026-01-02,18.0,85,cloudy 100%,2_B. cin._S1,2_B. cin._S1_ST-1,False
+2635,2,B. cin.,1,ST-1,2026-01-02,15.0,185,cloudy 100%,2_B. cin._S1,2_B. cin._S1_ST-1,False
+2636,2,B. cin.,1,ST-1,2026-01-02,12.0,135,cloudy 100%,2_B. cin._S1,2_B. cin._S1_ST-1,False
+2637,2,K,1,5/4,2026-01-02,21.0,300,cloudy 100%,2_K_S1,2_K_S1_5/4,False
+2638,2,K,1,6/1,2026-01-02,20.0,300,cloudy 100%,2_K_S1,2_K_S1_6/1,False
+2639,2,K,1,5/3,2026-01-02,22.0,300,cloudy 100%,2_K_S1,2_K_S1_5/3,False
+2640,2,K,2,6/3,2026-01-02,21.0,300,cloudy 100%,2_K_S2,2_K_S2_6/3,False
+2641,2,K,2,6/4,2026-01-02,22.0,300,cloudy 100%,2_K_S2,2_K_S2_6/4,False
+2642,2,K,2,5/3,2026-01-02,22.0,300,cloudy 100%,2_K_S2,2_K_S2_5/3,False
+2643,2,K,3,4/7,2026-01-02,16.0,320,cloudy 100%,2_K_S3,2_K_S3_4/7,False
+2644,2,K,3,4/4,2026-01-02,,325,cloudy 100%,2_K_S3,2_K_S3_4/4,False
+2645,2,B. pseudo,2,3/1,2026-01-06,12.0,240,cloudy 100%,2_B. pseudo_S2,2_B. pseudo_S2_3/1,False
+2646,2,B. pseudo,2,5/4,2026-01-06,19.0,170,cloudy 100%,2_B. pseudo_S2,2_B. pseudo_S2_5/4,False
+2647,2,B. pseudo,4,4/4,2026-01-06,20.0,85,cloudy 100%,2_B. pseudo_S4,2_B. pseudo_S4_4/4,False
+2648,2,B. pseudo,4,4/3,2026-01-06,17.0,110,cloudy 100%,2_B. pseudo_S4,2_B. pseudo_S4_4/3,False
+2649,2,B. pseudo,4,3/1,2026-01-06,13.0,195,cloudy 100%,2_B. pseudo_S4,2_B. pseudo_S4_3/1,False
+2650,2,B. pseudo,3,3/1,2026-01-06,14.0,120,cloudy 100%,2_B. pseudo_S3,2_B. pseudo_S3_3/1,False
+2651,2,B. pseudo,3,4/4,2026-01-06,23.0,85,cloudy 100%,2_B. pseudo_S3,2_B. pseudo_S3_4/4,False
+2652,2,B. pseudo,3,5/1,2026-01-06,12.0,80,cloudy 100%,2_B. pseudo_S3,2_B. pseudo_S3_5/1,False
+2653,2,B. pseudo,3,6/6,2026-01-06,17.0,80,cloudy 100%,2_B. pseudo_S3,2_B. pseudo_S3_6/6,False
+2654,2,B. pseudo,1,4/2,2026-01-06,13.0,135,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_4/2,False
+2655,2,B. pseudo,1,5/2,2026-01-06,16.0,85,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_5/2,False
+2656,2,B. pseudo,1,5/1,2026-01-06,15.0,85,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_5/1,False
+2657,2,B. pseudo,1,7/2,2026-01-06,21.0,105,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_7/2,False
+2658,2,B. pseudo,1,7/1,2026-01-06,21.0,80,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_7/1,False
+2659,2,B. pseudo,1,ST-2,2026-01-06,12.0,100,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_ST-2,False
+2660,2,B. pseudo,1,ST-1,2026-01-06,12.0,70,Sunny 100%,2_B. pseudo_S1,2_B. pseudo_S1_ST-1,False
+2661,2,B. pseudo,1,ST-1,2026-01-06,12.0,70,Sunny 100%,2_B. pseudo_S1,2_B. pseudo_S1_ST-1,False
+2662,2,B. pseudo,1,ST-1,2026-01-06,14.0,50,Sunny 100%,2_B. pseudo_S1,2_B. pseudo_S1_ST-1,False
+2663,2,B. cin.,4,6/9,2026-01-06,20.0,65,Sunny 100%,2_B. cin._S4,2_B. cin._S4_6/9,False
+2664,2,B. cin.,4,3/4,2026-01-06,20.0,60,Sunny 100%,2_B. cin._S4,2_B. cin._S4_3/4,False
+2665,2,B. cin.,2,5/3,2026-01-06,14.0,50,Sunny 100%,2_B. cin._S2,2_B. cin._S2_5/3,False
+2666,2,B. cin.,3,6/3,2026-01-06,18.0,45,Sunny 100%,2_B. cin._S3,2_B. cin._S3_6/3,False
+2667,2,B. cin.,3,5/6,2026-01-06,22.0,50,Sunny 100%,2_B. cin._S3,2_B. cin._S3_5/6,False
+2668,2,B. cin.,3,7/3,2026-01-06,19.0,100,Sunny 100%,2_B. cin._S3,2_B. cin._S3_7/3,False
+2669,2,B. cin.,1,7/6,2026-01-06,20.0,60,Sunny 100%,2_B. cin._S1,2_B. cin._S1_7/6,False
+2670,2,B. cin.,1,6/4,2026-01-06,15.0,55,Sunny 100%,2_B. cin._S1,2_B. cin._S1_6/4,False
+2671,2,B. cin.,1,6/3,2026-01-06,19.0,85,Sunny 100%,2_B. cin._S1,2_B. cin._S1_6/3,False
+2672,2,B. cin.,1,ST-2,2026-01-06,23.0,55,Sunny 100%,2_B. cin._S1,2_B. cin._S1_ST-2,False
+2673,2,B. cin.,1,ST-2,2026-01-06,19.0,100,Sunny 100%,2_B. cin._S1,2_B. cin._S1_ST-2,False
+2674,2,B. cin.,1,ST-1,2026-01-06,14.0,95,Sunny 100%,2_B. cin._S1,2_B. cin._S1_ST-1,False
+2675,2,B. cin.,1,ST-1,2026-01-06,16.0,105,Sunny 100%,2_B. cin._S1,2_B. cin._S1_ST-1,False
+2676,2,B. cin.,1,ST-1,2026-01-06,19.0,130,Sunny 100%,2_B. cin._S1,2_B. cin._S1_ST-1,False
+2677,2,K,1,4/4,2026-01-06,20.0,90,cloudy 100%,2_K_S1,2_K_S1_4/4,False
+2678,2,K,1,6/1,2026-01-06,19.0,100,cloudy 100%,2_K_S1,2_K_S1_6/1,False
+2679,2,K,1,5/3,2026-01-06,19.0,150,cloudy 100%,2_K_S1,2_K_S1_5/3,False
+2680,2,K,2,6/4,2026-01-06,17.0,150,cloudy 100%,2_K_S2,2_K_S2_6/4,False
+2681,2,K,2,6/3,2026-01-06,17.0,150,cloudy 100%,2_K_S2,2_K_S2_6/3,False
+2682,2,K,2,5/3,2026-01-06,19.0,180,cloudy 100%,2_K_S2,2_K_S2_5/3,False
+2683,2,K,3,4/7,2026-01-06,16.0,230,cloudy 100%,2_K_S3,2_K_S3_4/7,False
+2684,2,K,3,4/4,2026-01-06,17.0,240,cloudy 100%,2_K_S3,2_K_S3_4/4,False
+2685,2,K,3,5/4,2026-01-06,17.0,250,cloudy 100%,2_K_S3,2_K_S3_5/4,False
+2686,2,B. pseudo,4,3/1,2026-01-09,14.0,315,cloudy 100%,2_B. pseudo_S4,2_B. pseudo_S4_3/1,False
+2687,2,B. pseudo,4,4/4,2026-01-09,18.0,185,cloudy 100%,2_B. pseudo_S4,2_B. pseudo_S4_4/4,False
+2688,2,B. pseudo,4,4/3,2026-01-09,13.0,205,cloudy 100%,2_B. pseudo_S4,2_B. pseudo_S4_4/3,False
+2689,2,B. pseudo,2,3/1,2026-01-09,13.0,200,cloudy 100%,2_B. pseudo_S2,2_B. pseudo_S2_3/1,False
+2690,2,B. pseudo,2,5/4,2026-01-09,15.0,140,cloudy 100%,2_B. pseudo_S2,2_B. pseudo_S2_5/4,False
+2691,2,B. pseudo,3,3/1,2026-01-09,18.0,130,cloudy 100%,2_B. pseudo_S3,2_B. pseudo_S3_3/1,False
+2692,2,B. pseudo,3,4/4,2026-01-09,23.0,110,cloudy 100%,2_B. pseudo_S3,2_B. pseudo_S3_4/4,False
+2693,2,B. pseudo,3,5/1,2026-01-09,13.0,140,cloudy 100%,2_B. pseudo_S3,2_B. pseudo_S3_5/1,False
+2694,2,B. pseudo,3,6/6,2026-01-09,16.0,110,cloudy 100%,2_B. pseudo_S3,2_B. pseudo_S3_6/6,False
+2695,2,B. pseudo,1,4/2,2026-01-09,14.0,90,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_4/2,False
+2696,2,B. pseudo,1,5/2,2026-01-09,16.0,85,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_5/2,False
+2697,2,B. pseudo,1,5/1,2026-01-09,12.0,150,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_5/1,False
+2698,2,B. pseudo,1,7/2,2026-01-09,23.0,85,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_7/2,False
+2699,2,B. pseudo,1,7/1,2026-01-09,19.0,85,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_7/1,False
+2700,2,B. cin.,1,7/6,2026-01-09,18.0,95,cloudy 100%,2_B. cin._S1,2_B. cin._S1_7/6,False
+2701,2,B. cin.,1,6/3,2026-01-09,20.0,125,cloudy 100%,2_B. cin._S1,2_B. cin._S1_6/3,False
+2702,2,B. cin.,1,6/4,2026-01-09,16.0,115,cloudy 100%,2_B. cin._S1,2_B. cin._S1_6/4,False
+2703,2,B. cin.,4,3/4,2026-01-09,17.0,110,cloudy 100%,2_B. cin._S4,2_B. cin._S4_3/4,False
+2704,2,B. cin.,4,6/9,2026-01-09,19.0,75,cloudy 100%,2_B. cin._S4,2_B. cin._S4_6/9,False
+2705,2,B. cin.,3,5/6,2026-01-09,23.0,110,cloudy 100%,2_B. cin._S3,2_B. cin._S3_5/6,False
+2706,2,B. cin.,3,7/3,2026-01-09,18.0,85,cloudy 100%,2_B. cin._S3,2_B. cin._S3_7/3,False
+2707,2,B. cin.,1,ST-2,2026-01-09,28.0,55,cloudy 100%,2_B. cin._S1,2_B. cin._S1_ST-2,False
+2708,2,B. cin.,1,ST-2,2026-01-09,28.0,60,cloudy 100%,2_B. cin._S1,2_B. cin._S1_ST-2,False
+2709,2,B. cin.,1,ST-2,2026-01-09,19.0,40,cloudy 100%,2_B. cin._S1,2_B. cin._S1_ST-2,False
+2710,2,B. cin.,1,ST-1,2026-01-09,15.0,35,cloudy 100%,2_B. cin._S1,2_B. cin._S1_ST-1,False
+2711,2,B. cin.,1,ST-1,2026-01-09,15.0,45,cloudy 100%,2_B. cin._S1,2_B. cin._S1_ST-1,False
+2712,2,B. cin.,1,ST-1,2026-01-09,18.0,50,cloudy 100%,2_B. cin._S1,2_B. cin._S1_ST-1,False
+2713,2,B. pseudo,1,ST-2,2026-01-09,15.0,70,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_ST-2,False
+2714,2,B. pseudo,1,ST-1,2026-01-09,12.0,60,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_ST-1,False
+2715,2,B. pseudo,1,ST-1,2026-01-09,12.0,70,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_ST-1,False
+2716,2,B. pseudo,1,ST-1,2026-01-09,12.0,65,cloudy 100%,2_B. pseudo_S1,2_B. pseudo_S1_ST-1,False
+2717,3,B. pseudo,1,5/3,2026-02-13,13.0,120,cloudy 100%,3_B. pseudo_S1,3_B. pseudo_S1_5/3,False
+2718,3,B. pseudo,1,5/4,2026-02-13,15.0,120,cloudy 100%,3_B. pseudo_S1,3_B. pseudo_S1_5/4,False
+2719,3,B. pseudo,1,3/2,2026-02-13,16.0,110,cloudy 100%,3_B. pseudo_S1,3_B. pseudo_S1_3/2,False
+2720,3,B. pseudo,1,4/4,2026-02-13,15.0,90,cloudy 100%,3_B. pseudo_S1,3_B. pseudo_S1_4/4,False
+2721,3,B. pseudo,2,5/5,2026-02-13,17.0,140,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_5/5,False
+2722,3,B. pseudo,2,5/6,2026-02-13,18.0,130,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_5/6,False
+2723,3,B. pseudo,2,4/5,2026-02-13,17.0,130,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_4/5,False
+2724,3,B. pseudo,2,6/9,2026-02-13,15.0,80,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_6/9,False
+2725,3,B. pseudo,3,5/4,2026-02-13,13.0,120,cloudy 100%,3_B. pseudo_S3,3_B. pseudo_S3_5/4,False
+2726,3,B. pseudo,3,4/4,2026-02-13,16.0,100,cloudy 100%,3_B. pseudo_S3,3_B. pseudo_S3_4/4,False
+2727,3,B. pseudo,3,4/3,2026-02-13,15.0,90,cloudy 100%,3_B. pseudo_S3,3_B. pseudo_S3_4/3,False
+2728,3,B. pseudo,4,5/4,2026-02-13,15.0,80,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_5/4,False
+2729,3,B. pseudo,4,5/10,2026-02-13,15.0,50,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_5/10,False
+2730,3,B. pseudo,4,4/3,2026-02-13,15.0,50,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_4/3,False
+2731,3,B. pseudo,4,4/4,2026-02-13,14.0,40,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_4/4,False
+2732,3,B. cin.,1,4/3,2026-02-13,15.0,50,cloudy 100%,3_B. cin._S1,3_B. cin._S1_4/3,False
+2733,3,B. cin.,1,5/7,2026-02-13,15.0,50,cloudy 100%,3_B. cin._S1,3_B. cin._S1_5/7,False
+2734,3,B. cin.,1,5/4,2026-02-13,13.0,60,cloudy 100%,3_B. cin._S1,3_B. cin._S1_5/4,False
+2735,3,B. cin.,1,3/3,2026-02-13,14.0,50,cloudy 100%,3_B. cin._S1,3_B. cin._S1_3/3,False
+2736,3,B. cin.,2,4/6,2026-02-13,17.0,70,cloudy 100%,3_B. cin._S2,3_B. cin._S2_4/6,False
+2737,3,B. cin.,2,4/5,2026-02-13,18.0,50,cloudy 100%,3_B. cin._S2,3_B. cin._S2_4/5,False
+2738,3,B. cin.,2,5/5,2026-02-13,16.0,100,cloudy 100%,3_B. cin._S2,3_B. cin._S2_5/5,False
+2739,3,B. cin.,2,3/6,2026-02-13,15.0,70,cloudy 100%,3_B. cin._S2,3_B. cin._S2_3/6,False
+2740,3,B. cin.,3,4/3,2026-02-13,14.0,100,cloudy 100%,3_B. cin._S3,3_B. cin._S3_4/3,False
+2741,3,B. cin.,3,5/6,2026-02-13,17.0,120,cloudy 100%,3_B. cin._S3,3_B. cin._S3_5/6,False
+2742,3,B. cin.,3,5/10,2026-02-13,16.0,90,cloudy 100%,3_B. cin._S3,3_B. cin._S3_5/10,False
+2743,3,B. cin.,3,6/8,2026-02-13,13.0,150,cloudy 100%,3_B. cin._S3,3_B. cin._S3_6/8,False
+2744,3,B. cin.,4,5/8,2026-02-13,15.0,100,cloudy 100%,3_B. cin._S4,3_B. cin._S4_5/8,False
+2745,3,B. cin.,4,5/4,2026-02-13,14.0,120,cloudy 100%,3_B. cin._S4,3_B. cin._S4_5/4,False
+2746,3,B. cin.,4,3/4,2026-02-13,16.0,260,cloudy 100%,3_B. cin._S4,3_B. cin._S4_3/4,False
+2747,3,B. cin.,3,6/8,2026-02-16,15.0,60,cloudy 100%,3_B. cin._S3,3_B. cin._S3_6/8,False
+2748,3,B. cin.,3,5/6,2026-02-16,17.0,60,cloudy 100%,3_B. cin._S3,3_B. cin._S3_5/6,False
+2749,3,B. cin.,3,5/10,2026-02-16,13.0,57,cloudy 100%,3_B. cin._S3,3_B. cin._S3_5/10,False
+2750,3,B. cin.,3,4/3,2026-02-16,16.0,56,cloudy 100%,3_B. cin._S3,3_B. cin._S3_4/3,False
+2751,3,B. cin.,4,5/4,2026-02-16,16.0,57,cloudy 100%,3_B. cin._S4,3_B. cin._S4_5/4,False
+2752,3,B. cin.,4,5/8,2026-02-16,16.0,52,cloudy 100%,3_B. cin._S4,3_B. cin._S4_5/8,False
+2753,3,B. cin.,4,3/4,2026-02-16,14.0,55,cloudy 100%,3_B. cin._S4,3_B. cin._S4_3/4,False
+2754,3,B. cin.,2,3/6,2026-02-16,18.0,45,cloudy 100%,3_B. cin._S2,3_B. cin._S2_3/6,False
+2755,3,B. cin.,2,3/5,2026-02-16,16.0,40,cloudy 100%,3_B. cin._S2,3_B. cin._S2_3/5,False
+2756,3,B. cin.,2,4/6,2026-02-16,14.0,45,cloudy 100%,3_B. cin._S2,3_B. cin._S2_4/6,False
+2757,3,B. cin.,2,4/5,2026-02-16,17.0,50,cloudy 100%,3_B. cin._S2,3_B. cin._S2_4/5,False
+2758,3,B. cin.,2,5/5,2026-02-16,18.0,40,cloudy 100%,3_B. cin._S2,3_B. cin._S2_5/5,False
+2759,3,B. cin.,1,5/4,2026-02-16,17.0,45,cloudy 100%,3_B. cin._S1,3_B. cin._S1_5/4,False
+2760,3,B. cin.,1,5/7,2026-02-16,16.0,33,cloudy 100%,3_B. cin._S1,3_B. cin._S1_5/7,False
+2761,3,B. cin.,1,4/3,2026-02-16,14.0,50,cloudy 100%,3_B. cin._S1,3_B. cin._S1_4/3,False
+2762,3,B. cin.,1,3/3,2026-02-16,18.0,40,cloudy 100%,3_B. cin._S1,3_B. cin._S1_3/3,False
+2763,3,B. pseudo,3,4/3,2026-02-16,12.0,35,cloudy 100%,3_B. pseudo_S3,3_B. pseudo_S3_4/3,False
+2764,3,B. pseudo,3,4/4,2026-02-16,17.0,40,cloudy 100%,3_B. pseudo_S3,3_B. pseudo_S3_4/4,False
+2765,3,B. pseudo,3,5/4,2026-02-16,16.0,35,cloudy 100%,3_B. pseudo_S3,3_B. pseudo_S3_5/4,False
+2766,3,B. pseudo,1,5/4,2026-02-16,14.0,40,cloudy 100%,3_B. pseudo_S1,3_B. pseudo_S1_5/4,False
+2767,3,B. pseudo,1,4/4,2026-02-16,17.0,45,cloudy 100%,3_B. pseudo_S1,3_B. pseudo_S1_4/4,False
+2768,3,B. pseudo,1,3/2,2026-02-16,16.0,40,cloudy 100%,3_B. pseudo_S1,3_B. pseudo_S1_3/2,False
+2769,3,B. pseudo,2,4/5,2026-02-16,22.0,40,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_4/5,False
+2770,3,B. pseudo,2,5/6,2026-02-16,16.0,40,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_5/6,False
+2771,3,B. pseudo,2,5/5,2026-02-16,15.0,35,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_5/5,False
+2772,3,B. pseudo,2,6/9,2026-02-16,12.0,45,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_6/9,False
+2773,3,B. pseudo,4,5/4,2026-02-16,14.0,45,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_5/4,False
+2774,3,B. pseudo,4,5/10,2026-02-16,12.0,40,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_5/10,False
+2775,3,B. pseudo,4,4/3,2026-02-16,16.0,40,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_4/3,False
+2776,3,B. pseudo,4,4/4,2026-02-16,19.0,40,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_4/4,False
+2777,3,B. cin.,3,4/3,2026-02-18,17.0,195,cloudy 100%,3_B. cin._S3,3_B. cin._S3_4/3,False
+2778,3,B. cin.,3,5/10,2026-02-18,12.0,170,cloudy 100%,3_B. cin._S3,3_B. cin._S3_5/10,False
+2779,3,B. cin.,3,5/6,2026-02-18,18.0,130,cloudy 100%,3_B. cin._S3,3_B. cin._S3_5/6,False
+2780,3,B. cin.,3,6/8,2026-02-18,15.0,150,cloudy 100%,3_B. cin._S3,3_B. cin._S3_6/8,False
+2781,3,B. cin.,4,3/4,2026-02-18,12.0,120,cloudy 100%,3_B. cin._S4,3_B. cin._S4_3/4,False
+2782,3,B. cin.,4,5/8,2026-02-18,15.0,140,cloudy 100%,3_B. cin._S4,3_B. cin._S4_5/8,False
+2783,3,B. cin.,4,5/4,2026-02-18,15.0,180,cloudy 100%,3_B. cin._S4,3_B. cin._S4_5/4,False
+2784,3,B. cin.,2,3/6,2026-02-18,18.0,75,cloudy 100%,3_B. cin._S2,3_B. cin._S2_3/6,False
+2785,3,B. cin.,2,3/5,2026-02-18,17.0,75,cloudy 100%,3_B. cin._S2,3_B. cin._S2_3/5,False
+2786,3,B. cin.,2,4/6,2026-02-18,14.0,70,cloudy 100%,3_B. cin._S2,3_B. cin._S2_4/6,False
+2787,3,B. cin.,2,4/5,2026-02-18,18.0,100,cloudy 100%,3_B. cin._S2,3_B. cin._S2_4/5,False
+2788,3,B. cin.,2,5/5,2026-02-18,20.0,100,cloudy 100%,3_B. cin._S2,3_B. cin._S2_5/5,False
+2789,3,B. cin.,1,3/3,2026-02-18,18.0,80,cloudy 100%,3_B. cin._S1,3_B. cin._S1_3/3,False
+2790,3,B. cin.,1,4/3,2026-02-18,14.0,55,cloudy 100%,3_B. cin._S1,3_B. cin._S1_4/3,False
+2791,3,B. cin.,1,5/7,2026-02-18,14.0,75,cloudy 100%,3_B. cin._S1,3_B. cin._S1_5/7,False
+2792,3,B. cin.,1,5/4,2026-02-18,16.0,115,cloudy 100%,3_B. cin._S1,3_B. cin._S1_5/4,False
+2793,3,B. pseudo,3,5/4,2026-02-18,14.0,105,cloudy 100%,3_B. pseudo_S3,3_B. pseudo_S3_5/4,False
+2794,3,B. pseudo,3,4/3,2026-02-18,13.0,110,cloudy 100%,3_B. pseudo_S3,3_B. pseudo_S3_4/3,False
+2795,3,B. pseudo,3,4/4,2026-02-18,18.0,130,cloudy 100%,3_B. pseudo_S3,3_B. pseudo_S3_4/4,False
+2796,3,B. pseudo,2,4/5,2026-02-18,21.0,120,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_4/5,False
+2797,3,B. pseudo,2,5/6,2026-02-18,16.0,115,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_5/6,False
+2798,3,B. pseudo,2,5/5,2026-02-18,15.0,120,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_5/5,False
+2799,3,B. pseudo,2,6/9,2026-02-18,14.0,165,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_6/9,False
+2800,3,B. pseudo,4,5/4,2026-02-18,14.0,110,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_5/4,False
+2801,3,B. pseudo,4,5/10,2026-02-18,14.0,140,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_5/10,False
+2802,3,B. pseudo,4,4/3,2026-02-18,16.0,100,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_4/3,False
+2803,3,B. pseudo,4,4/4,2026-02-18,17.0,140,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_4/4,False
+2804,3,B. pseudo,1,3/2,2026-02-18,16.0,120,cloudy 100%,3_B. pseudo_S1,3_B. pseudo_S1_3/2,False
+2805,3,B. pseudo,1,4/4,2026-02-18,18.0,150,cloudy 100%,3_B. pseudo_S1,3_B. pseudo_S1_4/4,False
+2806,3,B. pseudo,1,5/4,2026-02-18,17.0,130,cloudy 100%,3_B. pseudo_S1,3_B. pseudo_S1_5/4,False
+2807,3,K,2,3/3,2026-02-19,13.0,20,cloudy 50%,3_K_S2,3_K_S2_3/3,False
+2808,3,K,2,5/8,2026-02-19,14.0,30,cloudy 50%,3_K_S2,3_K_S2_5/8,False
+2809,3,K,2,4/3,2026-02-19,19.0,25,cloudy 50%,3_K_S2,3_K_S2_4/3,False
+2810,3,K,1,5/3,2026-02-19,17.0,25,cloudy 50%,3_K_S1,3_K_S1_5/3,False
+2811,3,K,1,4/3,2026-02-19,19.0,25,cloudy 50%,3_K_S1,3_K_S1_4/3,False
+2812,3,K,1,4/4,2026-02-19,17.0,30,cloudy 50%,3_K_S1,3_K_S1_4/4,False
+2813,3,K,1,4/4,2026-02-20,15.0,35,cloudy 80-90%,3_K_S1,3_K_S1_4/4,False
+2814,3,K,1,4/3,2026-02-20,15.0,50,cloudy 80-90%,3_K_S1,3_K_S1_4/3,False
+2815,3,K,1,5/3,2026-02-20,16.0,60,cloudy 80-90%,3_K_S1,3_K_S1_5/3,False
+2816,3,K,2,5/8,2026-02-20,14.0,60,cloudy 80-90%,3_K_S2,3_K_S2_5/8,False
+2817,3,K,2,4/3,2026-02-20,19.0,60,cloudy 80-90%,3_K_S2,3_K_S2_4/3,False
+2818,3,K,2,3/3,2026-02-20,17.0,50,cloudy 80-90%,3_K_S2,3_K_S2_3/3,False
+2819,3,B. cin.,3,4/3,2026-02-20,16.0,55,cloudy 100%,3_B. cin._S3,3_B. cin._S3_4/3,False
+2820,3,B. cin.,3,5/10,2026-02-20,12.0,55,cloudy 100%,3_B. cin._S3,3_B. cin._S3_5/10,False
+2821,3,B. cin.,3,5/6,2026-02-20,15.0,65,cloudy 100%,3_B. cin._S3,3_B. cin._S3_5/6,False
+2822,3,B. cin.,3,6/8,2026-02-20,12.0,70,cloudy 100%,3_B. cin._S3,3_B. cin._S3_6/8,False
+2823,3,B. cin.,4,3/4,2026-02-20,12.0,50,cloudy 100%,3_B. cin._S4,3_B. cin._S4_3/4,False
+2824,3,B. cin.,4,5/8,2026-02-20,17.0,55,cloudy 100%,3_B. cin._S4,3_B. cin._S4_5/8,False
+2825,3,B. cin.,4,5/4,2026-02-20,14.0,60,cloudy 100%,3_B. cin._S4,3_B. cin._S4_5/4,False
+2826,3,B. cin.,2,5/5,2026-02-20,19.0,55,cloudy 100%,3_B. cin._S2,3_B. cin._S2_5/5,False
+2827,3,B. cin.,2,4/6,2026-02-20,14.0,50,cloudy 100%,3_B. cin._S2,3_B. cin._S2_4/6,False
+2828,3,B. cin.,2,4/5,2026-02-20,17.0,60,cloudy 100%,3_B. cin._S2,3_B. cin._S2_4/5,False
+2829,3,B. cin.,2,3/6,2026-02-20,18.0,40,cloudy 100%,3_B. cin._S2,3_B. cin._S2_3/6,False
+2830,3,B. cin.,2,3/5,2026-02-20,16.0,60,cloudy 100%,3_B. cin._S2,3_B. cin._S2_3/5,False
+2831,3,B. cin.,1,3/3,2026-02-20,20.0,90,cloudy 100%,3_B. cin._S1,3_B. cin._S1_3/3,False
+2832,3,B. cin.,1,4/3,2026-02-20,14.0,90,cloudy 100%,3_B. cin._S1,3_B. cin._S1_4/3,False
+2833,3,B. cin.,1,5/7,2026-02-20,14.0,60,cloudy 100%,3_B. cin._S1,3_B. cin._S1_5/7,False
+2834,3,B. cin.,1,5/4,2026-02-20,16.0,70,cloudy 100%,3_B. cin._S1,3_B. cin._S1_5/4,False
+2835,3,B. pseudo,3,5/4,2026-02-20,15.0,65,cloudy 100%,3_B. pseudo_S3,3_B. pseudo_S3_5/4,False
+2836,3,B. pseudo,3,4/3,2026-02-20,12.0,65,cloudy 100%,3_B. pseudo_S3,3_B. pseudo_S3_4/3,False
+2837,3,B. pseudo,3,4/4,2026-02-20,19.0,65,cloudy 100%,3_B. pseudo_S3,3_B. pseudo_S3_4/4,False
+2838,3,B. pseudo,2,4/5,2026-02-20,24.0,65,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_4/5,False
+2839,3,B. pseudo,2,5/6,2026-02-20,16.0,65,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_5/6,False
+2840,3,B. pseudo,2,5/5,2026-02-20,16.0,55,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_5/5,False
+2841,3,B. pseudo,2,6/9,2026-02-20,13.0,50,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_6/9,False
+2842,3,B. pseudo,4,5/4,2026-02-20,16.0,65,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_5/4,False
+2843,3,B. pseudo,4,5/10,2026-02-20,14.0,45,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_5/10,False
+2844,3,B. pseudo,4,4/3,2026-02-20,14.0,50,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_4/3,False
+2845,3,B. pseudo,4,4/4,2026-02-20,17.0,40,cloudy 80%,3_B. pseudo_S4,3_B. pseudo_S4_4/4,False
+2846,3,B. pseudo,1,3/2,2026-02-20,14.0,55,cloudy 80%,3_B. pseudo_S1,3_B. pseudo_S1_3/2,False
+2847,3,B. pseudo,1,4/4,2026-02-20,21.0,40,cloudy 80%,3_B. pseudo_S1,3_B. pseudo_S1_4/4,False
+2848,3,B. pseudo,1,5/4,2026-02-20,14.0,20,cloudy 80%,3_B. pseudo_S1,3_B. pseudo_S1_5/4,False
+2849,3,B. cin.,3,6/8,2026-02-23,13.0,55,cloudy 100%,3_B. cin._S3,3_B. cin._S3_6/8,False
+2850,3,B. cin.,3,5/6,2026-02-23,16.0,65,cloudy 100%,3_B. cin._S3,3_B. cin._S3_5/6,False
+2851,3,B. cin.,3,5/10,2026-02-23,11.0,50,cloudy 100%,3_B. cin._S3,3_B. cin._S3_5/10,False
+2852,3,B. cin.,3,4/3,2026-02-23,17.0,70,cloudy 100%,3_B. cin._S3,3_B. cin._S3_4/3,False
+2853,3,B. cin.,4,5/8,2026-02-23,16.0,60,cloudy 100%,3_B. cin._S4,3_B. cin._S4_5/8,False
+2854,3,B. cin.,4,5/4,2026-02-23,12.0,50,cloudy 100%,3_B. cin._S4,3_B. cin._S4_5/4,False
+2855,3,B. cin.,2,3/6,2026-02-23,17.0,55,cloudy 100%,3_B. cin._S2,3_B. cin._S2_3/6,False
+2856,3,B. cin.,2,3/5,2026-02-23,13.0,75,cloudy 100%,3_B. cin._S2,3_B. cin._S2_3/5,False
+2857,3,B. cin.,2,4/6,2026-02-23,14.0,65,cloudy 100%,3_B. cin._S2,3_B. cin._S2_4/6,False
+2858,3,B. cin.,2,4/5,2026-02-23,18.0,50,cloudy 100%,3_B. cin._S2,3_B. cin._S2_4/5,False
+2859,3,B. cin.,2,5/5,2026-02-23,19.0,45,cloudy 100%,3_B. cin._S2,3_B. cin._S2_5/5,False
+2860,3,B. cin.,1,5/7,2026-02-23,15.0,40,cloudy 100%,3_B. cin._S1,3_B. cin._S1_5/7,False
+2861,3,B. cin.,1,5/4,2026-02-23,19.0,35,cloudy 100%,3_B. cin._S1,3_B. cin._S1_5/4,False
+2862,3,B. cin.,1,4/3,2026-02-23,12.0,40,cloudy 100%,3_B. cin._S1,3_B. cin._S1_4/3,False
+2863,3,B. cin.,1,3/3,2026-02-23,17.0,40,cloudy 100%,3_B. cin._S1,3_B. cin._S1_3/3,False
+2864,3,B. pseudo,3,4/3,2026-02-23,13.0,45,cloudy 100%,3_B. pseudo_S3,3_B. pseudo_S3_4/3,False
+2865,3,B. pseudo,3,4/4,2026-02-23,17.0,45,cloudy 100%,3_B. pseudo_S3,3_B. pseudo_S3_4/4,False
+2866,3,B. pseudo,3,5/4,2026-02-23,16.0,40,cloudy 100%,3_B. pseudo_S3,3_B. pseudo_S3_5/4,False
+2867,3,B. pseudo,2,4/5,2026-02-23,21.0,40,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_4/5,False
+2868,3,B. pseudo,2,5/6,2026-02-23,16.0,40,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_5/6,False
+2869,3,B. pseudo,2,5/5,2026-02-23,14.0,45,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_5/5,False
+2870,3,B. pseudo,2,6/9,2026-02-23,12.0,40,cloudy 100%,3_B. pseudo_S2,3_B. pseudo_S2_6/9,False
+2871,3,B. pseudo,4,5/4,2026-02-23,16.0,40,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_5/4,False
+2872,3,B. pseudo,4,5/10,2026-02-23,12.0,45,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_5/10,False
+2873,3,B. pseudo,4,4/3,2026-02-23,14.0,50,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_4/3,False
+2874,3,B. pseudo,4,4/4,2026-02-23,16.0,50,cloudy 100%,3_B. pseudo_S4,3_B. pseudo_S4_4/4,False
+2875,3,B. pseudo,1,3/2,2026-02-23,15.0,40,cloudy 100%,3_B. pseudo_S1,3_B. pseudo_S1_3/2,False
+2876,3,B. pseudo,1,4/4,2026-02-23,17.0,45,cloudy 100%,3_B. pseudo_S1,3_B. pseudo_S1_4/4,False
+2877,3,B. pseudo,1,5/4,2026-02-23,15.0,55,cloudy 100%,3_B. pseudo_S1,3_B. pseudo_S1_5/4,False
+2878,3,K,1,5/3,2026-02-24,17.0,130,cloudy 100%,3_K_S1,3_K_S1_5/3,False
+2879,3,K,1,4/3,2026-02-24,14.0,130,cloudy 100%,3_K_S1,3_K_S1_4/3,False
+2880,3,K,1,4/4,2026-02-24,15.0,210,cloudy 100%,3_K_S1,3_K_S1_4/4,False
+2881,3,K,2,3/3,2026-02-24,14.0,130,cloudy 100%,3_K_S2,3_K_S2_3/3,False
+2882,3,K,2,5/8,2026-02-24,14.0,150,cloudy 100%,3_K_S2,3_K_S2_5/8,False
+2883,3,K,2,5/3,2026-02-24,19.0,120,cloudy 100%,3_K_S2,3_K_S2_5/3,False
+2884,3,B. cin.,3,4/3,2026-02-26,18.0,35,cloudy 90%,3_B. cin._S3,3_B. cin._S3_4/3,False
+2885,3,B. cin.,3,5/6,2026-02-26,17.0,30,cloudy 90%,3_B. cin._S3,3_B. cin._S3_5/6,False
+2886,3,B. cin.,3,5/10,2026-02-26,15.0,35,cloudy 90%,3_B. cin._S3,3_B. cin._S3_5/10,False
+2887,3,B. cin.,3,6/8,2026-02-26,15.0,35,cloudy 90%,3_B. cin._S3,3_B. cin._S3_6/8,False
+2888,3,B. cin.,4,5/8,2026-02-26,14.0,40,cloudy 90%,3_B. cin._S4,3_B. cin._S4_5/8,False
+2889,3,B. cin.,4,5/4,2026-02-26,15.0,35,cloudy 90%,3_B. cin._S4,3_B. cin._S4_5/4,False
+2890,3,B. cin.,2,3/6,2026-02-26,17.0,25,cloudy 90%,3_B. cin._S2,3_B. cin._S2_3/6,False
+2891,3,B. cin.,2,3/5,2026-02-26,18.0,30,cloudy 90%,3_B. cin._S2,3_B. cin._S2_3/5,False
+2892,3,B. cin.,2,4/6,2026-02-26,14.0,40,cloudy 90%,3_B. cin._S2,3_B. cin._S2_4/6,False
+2893,3,B. cin.,2,4/5,2026-02-26,18.0,40,cloudy 90%,3_B. cin._S2,3_B. cin._S2_4/5,False
+2894,3,B. cin.,2,5/5,2026-02-26,18.0,40,cloudy 90%,3_B. cin._S2,3_B. cin._S2_5/5,False
+2895,3,B. cin.,1,5/7,2026-02-26,14.0,35,cloudy 90%,3_B. cin._S1,3_B. cin._S1_5/7,False
+2896,3,B. cin.,1,5/4,2026-02-26,17.0,40,cloudy 90%,3_B. cin._S1,3_B. cin._S1_5/4,False
+2897,3,B. cin.,1,4/3,2026-02-26,14.0,40,cloudy 90%,3_B. cin._S1,3_B. cin._S1_4/3,False
+2898,3,B. cin.,1,3/3,2026-02-26,18.0,35,cloudy 90%,3_B. cin._S1,3_B. cin._S1_3/3,False
+2899,3,B. pseudo,3,4/3,2026-02-26,14.0,30,cloudy 90%,3_B. pseudo_S3,3_B. pseudo_S3_4/3,False
+2900,3,B. pseudo,3,4/4,2026-02-26,18.0,35,cloudy 90%,3_B. pseudo_S3,3_B. pseudo_S3_4/4,False
+2901,3,B. pseudo,3,5/4,2026-02-26,17.0,35,cloudy 90%,3_B. pseudo_S3,3_B. pseudo_S3_5/4,False
+2902,3,B. pseudo,2,4/5,2026-02-26,25.0,25,cloudy 90%,3_B. pseudo_S2,3_B. pseudo_S2_4/5,False
+2903,3,B. pseudo,2,5/6,2026-02-26,18.0,30,cloudy 90%,3_B. pseudo_S2,3_B. pseudo_S2_5/6,False
+2904,3,B. pseudo,2,5/5,2026-02-26,16.0,20,cloudy 90%,3_B. pseudo_S2,3_B. pseudo_S2_5/5,False
+2905,3,B. pseudo,2,6/9,2026-02-26,16.0,15,cloudy 90%,3_B. pseudo_S2,3_B. pseudo_S2_6/9,False
+2906,3,B. pseudo,4,5/4,2026-02-26,13.0,25,cloudy 90%,3_B. pseudo_S4,3_B. pseudo_S4_5/4,False
+2907,3,B. pseudo,4,5/10,2026-02-26,13.0,25,cloudy 90%,3_B. pseudo_S4,3_B. pseudo_S4_5/10,False
+2908,3,B. pseudo,4,4/3,2026-02-26,16.0,15,cloudy 90%,3_B. pseudo_S4,3_B. pseudo_S4_4/3,False
+2909,3,B. pseudo,4,4/4,2026-02-26,16.0,20,cloudy 90%,3_B. pseudo_S4,3_B. pseudo_S4_4/4,False
+2910,3,B. pseudo,1,3/2,2026-02-26,16.0,30,cloudy 90%,3_B. pseudo_S1,3_B. pseudo_S1_3/2,False
+2911,3,B. pseudo,1,4/4,2026-02-26,19.0,30,cloudy 90%,3_B. pseudo_S1,3_B. pseudo_S1_4/4,False
+2912,3,B. pseudo,1,5/4,2026-02-26,15.0,50,cloudy 90%,3_B. pseudo_S1,3_B. pseudo_S1_5/4,False
+2913,3,B. cin.,3,4/3,2026-03-02,16.0,150,cloudy 100%,3_B. cin._S3,3_B. cin._S3_4/3,False
+2914,3,B. cin.,3,5/6,2026-03-02,16.0,145,cloudy 100%,3_B. cin._S3,3_B. cin._S3_5/6,False
+2915,3,B. cin.,3,5/10,2026-03-02,12.0,220,cloudy 100%,3_B. cin._S3,3_B. cin._S3_5/10,False
+2916,3,B. cin.,3,6/8,2026-03-02,13.0,55,cloudy 100%,3_B. cin._S3,3_B. cin._S3_6/8,False
+2917,3,B. cin.,4,5/8,2026-03-02,14.0,75,cloudy 100%,3_B. cin._S4,3_B. cin._S4_5/8,False
+2918,3,B. cin.,4,5/4,2026-03-02,12.0,80,cloudy 100%,3_B. cin._S4,3_B. cin._S4_5/4,False
+2919,3,B. cin.,2,3/6,2026-03-02,19.0,70,cloudy 100%,3_B. cin._S2,3_B. cin._S2_3/6,False
+2920,3,B. cin.,2,3/5,2026-03-02,15.0,50,cloudy 100%,3_B. cin._S2,3_B. cin._S2_3/5,False
+2921,3,B. cin.,2,4/6,2026-03-02,15.0,50,cloudy 100%,3_B. cin._S2,3_B. cin._S2_4/6,False
+2922,3,B. cin.,2,4/5,2026-03-02,18.0,85,cloudy 100%,3_B. cin._S2,3_B. cin._S2_4/5,False
+2923,3,B. cin.,2,5/5,2026-03-02,21.0,55,cloudy 100%,3_B. cin._S2,3_B. cin._S2_5/5,False
+2924,3,B. cin.,1,5/7,2026-03-02,14.0,65,cloudy 100%,3_B. cin._S1,3_B. cin._S1_5/7,False
+2925,3,B. cin.,1,5/4,2026-03-02,17.0,75,cloudy 100%,3_B. cin._S1,3_B. cin._S1_5/4,False
+2926,3,B. cin.,1,4/3,2026-03-02,15.0,65,cloudy 100%,3_B. cin._S1,3_B. cin._S1_4/3,False
+2927,3,B. cin.,1,3/3,2026-03-02,18.0,55,cloudy 100%,3_B. cin._S1,3_B. cin._S1_3/3,False
+2928,3,B. pseudo,3,4/3,2026-03-02,14.0,45,cloudy 20%,3_B. pseudo_S3,3_B. pseudo_S3_4/3,False
+2929,3,B. pseudo,3,4/4,2026-03-02,17.0,30,cloudy 20%,3_B. pseudo_S3,3_B. pseudo_S3_4/4,False
+2930,3,B. pseudo,3,5/4,2026-03-02,17.0,30,cloudy 20%,3_B. pseudo_S3,3_B. pseudo_S3_5/4,False
+2931,3,B. pseudo,2,4/5,2026-03-02,24.0,40,cloudy 20%,3_B. pseudo_S2,3_B. pseudo_S2_4/5,False
+2932,3,B. pseudo,2,5/6,2026-03-02,16.0,50,cloudy 20%,3_B. pseudo_S2,3_B. pseudo_S2_5/6,False
+2933,3,B. pseudo,2,5/5,2026-03-02,15.0,40,cloudy 20%,3_B. pseudo_S2,3_B. pseudo_S2_5/5,False
+2934,3,B. pseudo,2,6/9,2026-03-02,14.0,45,cloudy 20%,3_B. pseudo_S2,3_B. pseudo_S2_6/9,False
+2935,3,B. pseudo,4,5/4,2026-03-02,16.0,50,cloudy 20%,3_B. pseudo_S4,3_B. pseudo_S4_5/4,False
+2936,3,B. pseudo,4,5/10,2026-03-02,14.0,50,cloudy 20%,3_B. pseudo_S4,3_B. pseudo_S4_5/10,False
+2937,3,B. pseudo,4,4/3,2026-03-02,15.0,30,cloudy 20%,3_B. pseudo_S4,3_B. pseudo_S4_4/3,False
+2938,3,B. pseudo,4,4/4,2026-03-02,18.0,50,cloudy 20%,3_B. pseudo_S4,3_B. pseudo_S4_4/4,False
+2939,3,B. pseudo,1,3/2,2026-03-02,17.0,40,cloudy 20%,3_B. pseudo_S1,3_B. pseudo_S1_3/2,False
+2940,3,B. pseudo,1,4/4,2026-03-02,19.0,30,cloudy 20%,3_B. pseudo_S1,3_B. pseudo_S1_4/4,False
+2941,3,B. pseudo,1,5/4,2026-03-02,15.0,50,cloudy 20%,3_B. pseudo_S1,3_B. pseudo_S1_5/4,False
+2942,3,K,1,4/4,2026-03-02,18.0,35,cloudy 100%,3_K_S1,3_K_S1_4/4,False
+2943,3,K,1,4/3,2026-03-02,16.0,35,cloudy 100%,3_K_S1,3_K_S1_4/3,False
+2944,3,K,1,5/3,2026-03-02,16.0,50,cloudy 100%,3_K_S1,3_K_S1_5/3,False
+2945,3,K,2,4/3,2026-03-02,15.0,35,cloudy 100%,3_K_S2,3_K_S2_4/3,False
+2946,3,K,2,5/8,2026-03-02,15.0,50,cloudy 100%,3_K_S2,3_K_S2_5/8,False
+2947,3,K,2,3/3,2026-03-02,16.0,40,cloudy 100%,3_K_S2,3_K_S2_3/3,False
+2948,3,B. cin.,3,4/3,2026-03-05,19.0,60,sunny 100%,3_B. cin._S3,3_B. cin._S3_4/3,False
+2949,3,B. cin.,3,5/6,2026-03-05,18.0,70,sunny 100%,3_B. cin._S3,3_B. cin._S3_5/6,False
+2950,3,B. cin.,3,5/10,2026-03-05,14.0,65,sunny 100%,3_B. cin._S3,3_B. cin._S3_5/10,False
+2951,3,B. cin.,3,6/8,2026-03-05,15.0,35,sunny 100%,3_B. cin._S3,3_B. cin._S3_6/8,False
+2952,3,B. cin.,4,5/8,2026-03-05,16.0,45,sunny 100%,3_B. cin._S4,3_B. cin._S4_5/8,False
+2953,3,B. cin.,4,5/4,2026-03-05,16.0,45,sunny 100%,3_B. cin._S4,3_B. cin._S4_5/4,False
+2954,3,B. cin.,2,3/6,2026-03-05,21.0,40,sunny 100%,3_B. cin._S2,3_B. cin._S2_3/6,False
+2955,3,B. cin.,2,3/5,2026-03-05,16.0,45,sunny 100%,3_B. cin._S2,3_B. cin._S2_3/5,False
+2956,3,B. cin.,2,4/6,2026-03-05,15.0,45,sunny 100%,3_B. cin._S2,3_B. cin._S2_4/6,False
+2957,3,B. cin.,2,4/5,2026-03-05,18.0,35,sunny 100%,3_B. cin._S2,3_B. cin._S2_4/5,False
+2958,3,B. cin.,2,5/5,2026-03-05,19.0,45,sunny 100%,3_B. cin._S2,3_B. cin._S2_5/5,False
+2959,3,B. cin.,1,5/7,2026-03-05,14.0,40,sunny 100%,3_B. cin._S1,3_B. cin._S1_5/7,False
+2960,3,B. cin.,1,5/4,2026-03-05,19.0,45,sunny 100%,3_B. cin._S1,3_B. cin._S1_5/4,False
+2961,3,B. cin.,1,4/3,2026-03-05,16.0,45,sunny 100%,3_B. cin._S1,3_B. cin._S1_4/3,False
+2962,3,B. cin.,1,3/3,2026-03-05,17.0,40,sunny 100%,3_B. cin._S1,3_B. cin._S1_3/3,False
+2963,3,B. pseudo,3,4/3,2026-03-05,15.0,35,sunny 100%,3_B. pseudo_S3,3_B. pseudo_S3_4/3,False
+2964,3,B. pseudo,3,4/4,2026-03-05,20.0,40,sunny 100%,3_B. pseudo_S3,3_B. pseudo_S3_4/4,False
+2965,3,B. pseudo,3,5/4,2026-03-05,18.0,35,sunny 100%,3_B. pseudo_S3,3_B. pseudo_S3_5/4,False
+2966,3,B. pseudo,2,4/5,2026-03-05,23.0,40,sunny 100%,3_B. pseudo_S2,3_B. pseudo_S2_4/5,False
+2967,3,B. pseudo,2,5/6,2026-03-05,16.0,35,sunny 100%,3_B. pseudo_S2,3_B. pseudo_S2_5/6,False
+2968,3,B. pseudo,2,5/5,2026-03-05,16.0,30,sunny 100%,3_B. pseudo_S2,3_B. pseudo_S2_5/5,False
+2969,3,B. pseudo,2,6/9,2026-03-05,16.0,25,sunny 100%,3_B. pseudo_S2,3_B. pseudo_S2_6/9,False
+2970,3,B. pseudo,4,5/4,2026-03-05,15.0,50,sunny 100%,3_B. pseudo_S4,3_B. pseudo_S4_5/4,False
+2971,3,B. pseudo,4,5/10,2026-03-05,14.0,45,sunny 100%,3_B. pseudo_S4,3_B. pseudo_S4_5/10,False
+2972,3,B. pseudo,4,4/3,2026-03-05,15.0,50,sunny 100%,3_B. pseudo_S4,3_B. pseudo_S4_4/3,False
+2973,3,B. pseudo,4,4/4,2026-03-05,18.0,50,sunny 100%,3_B. pseudo_S4,3_B. pseudo_S4_4/4,True
+2974,3,B. pseudo,1,3/2,2026-03-05,17.0,45,sunny 100%,3_B. pseudo_S1,3_B. pseudo_S1_3/2,False
+2975,3,B. pseudo,1,4/4,2026-03-05,18.0,35,sunny 100%,3_B. pseudo_S1,3_B. pseudo_S1_4/4,False
+2976,3,B. pseudo,1,5/4,2026-03-05,15.0,35,sunny 100%,3_B. pseudo_S1,3_B. pseudo_S1_5/4,False
+2978,4,B. cin.,4,4,2026-03-24,35.0,55,sunny 100%,4_B. cin._S4,4_B. cin._S4_4,False
+2979,4,B. cin.,4,6,2026-03-24,29.0,55,sunny 100%,4_B. cin._S4,4_B. cin._S4_6,False
+2980,4,B. cin.,4,ST-2,2026-03-24,16.0,50,sunny 100%,4_B. cin._S4,4_B. cin._S4_ST-2,False
+2981,4,B. cin.,4,ST-1,2026-03-24,13.0,60,sunny 100%,4_B. cin._S4,4_B. cin._S4_ST-1,False
+2982,4,B. cin.,2,ST-1,2026-03-24,17.0,65,sunny 100%,4_B. cin._S2,4_B. cin._S2_ST-1,False
+2983,4,B. cin.,2,ST-2,2026-03-24,17.0,50,sunny 100%,4_B. cin._S2,4_B. cin._S2_ST-2,False
+2984,4,B. cin.,2,11,2026-03-24,35.0,40,sunny 100%,4_B. cin._S2,4_B. cin._S2_11,False
+2985,4,B. cin.,2,5,2026-03-24,28.0,40,sunny 100%,4_B. cin._S2,4_B. cin._S2_5,False
+2986,4,B. cin.,2,5,2026-03-24,24.0,45,sunny 100%,4_B. cin._S2,4_B. cin._S2_5,False
+2987,4,B. cin.,1,ST-2,2026-03-24,22.0,45,sunny 100%,4_B. cin._S1,4_B. cin._S1_ST-2,False
+2988,4,B. cin.,1,ST-1,2026-03-24,21.0,45,sunny 100%,4_B. cin._S1,4_B. cin._S1_ST-1,False
+2989,4,B. cin.,1,4,2026-03-24,27.0,30,sunny 100%,4_B. cin._S1,4_B. cin._S1_4,False
+2990,4,B. cin.,1,9,2026-03-24,30.0,45,sunny 100%,4_B. cin._S1,4_B. cin._S1_9,False
+2991,4,B. cin.,3,9,2026-03-24,31.0,20,sunny 100%,4_B. cin._S3,4_B. cin._S3_9,False
+2992,4,B. cin.,3,ST-2,2026-03-24,14.0,35,sunny 100%,4_B. cin._S3,4_B. cin._S3_ST-2,False
+2993,4,B. cin.,3,ST-1,2026-03-24,16.0,40,sunny 100%,4_B. cin._S3,4_B. cin._S3_ST-1,False
+2994,4,B. cin.,3,3,2026-03-24,26.0,35,sunny 100%,4_B. cin._S3,4_B. cin._S3_3,False
+2995,4,B. pseudo,4,3,2026-03-24,31.0,25,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_3,False
+2996,4,B. pseudo,4,8,2026-03-24,28.0,20,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_8,False
+2997,4,B. pseudo,4,ST-2,2026-03-24,24.0,40,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_ST-2,False
+2998,4,B. pseudo,4,ST-1,2026-03-24,22.0,60,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_ST-1,False
+2999,4,B. pseudo,3,ST-1,2026-03-24,14.0,70,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_ST-1,False
+3000,4,B. pseudo,3,ST-2,2026-03-24,23.0,60,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_ST-2,False
+3001,4,B. pseudo,3,2,2026-03-24,29.0,45,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_2,False
+3002,4,B. pseudo,3,6,2026-03-24,33.0,20,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_6,False
+3003,4,B. pseudo,1,6,2026-03-24,36.0,20,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_6,False
+3004,4,B. pseudo,1,2,2026-03-24,39.0,60,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_2,False
+3005,4,B. pseudo,1,ST-2,2026-03-24,23.0,40,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_ST-2,False
+3006,4,B. pseudo,1,ST-1,2026-03-24,20.0,45,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_ST-1,False
+3007,4,B. pseudo,2,ST-1,2026-03-24,15.0,55,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_ST-1,False
+3008,4,B. pseudo,2,ST-2,2026-03-24,21.0,45,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_ST-2,False
+3009,4,B. pseudo,2,9,2026-03-24,27.0,30,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_9,False
+3010,4,B. pseudo,2,4,2026-03-24,32.0,50,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_4,False
+3011,4,B. cin.,4,ST-2,2026-03-27,19.0,50,sunny 100%,4_B. cin._S4,4_B. cin._S4_ST-2,False
+3012,4,B. cin.,4,ST-1,2026-03-27,20.0,45,sunny 100%,4_B. cin._S4,4_B. cin._S4_ST-1,False
+3013,4,B. cin.,3,ST-2,2026-03-27,21.0,65,sunny 100%,4_B. cin._S3,4_B. cin._S3_ST-2,False
+3014,4,B. cin.,3,ST-1,2026-03-27,19.0,65,sunny 100%,4_B. cin._S3,4_B. cin._S3_ST-1,False
+3015,4,B. cin.,1,ST-1,2026-03-27,17.0,60,sunny 100%,4_B. cin._S1,4_B. cin._S1_ST-1,False
+3016,4,B. cin.,1,ST-2,2026-03-27,17.0,55,sunny 100%,4_B. cin._S1,4_B. cin._S1_ST-2,False
+3017,4,B. cin.,2,ST-2,2026-03-27,15.0,60,sunny 100%,4_B. cin._S2,4_B. cin._S2_ST-2,False
+3018,4,B. cin.,2,ST-1,2026-03-27,19.0,50,sunny 100%,4_B. cin._S2,4_B. cin._S2_ST-1,False
+3019,4,B. pseudo,4,ST-1,2026-03-27,23.0,55,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_ST-1,False
+3020,4,B. pseudo,4,ST-2,2026-03-27,13.0,45,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_ST-2,False
+3021,4,B. pseudo,3,ST-2,2026-03-27,13.0,45,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_ST-2,False
+3022,4,B. pseudo,3,ST-1,2026-03-27,12.0,50,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_ST-1,False
+3023,4,B. pseudo,1,ST-1,2026-03-27,16.0,45,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_ST-1,False
+3024,4,B. pseudo,1,ST-2,2026-03-27,18.0,45,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_ST-2,False
+3025,4,B. pseudo,2,ST-2,2026-03-27,19.0,45,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_ST-2,False
+3026,4,B. pseudo,2,ST-1,2026-03-27,15.0,45,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_ST-1,False
+3027,4,B. pseudo,2,4,2026-03-27,31.0,30,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_4,False
+3028,4,B. pseudo,2,9,2026-03-27,27.0,20,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_9,False
+3029,4,B. pseudo,1,6,2026-03-27,42.0,20,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_6,False
+3030,4,B. pseudo,1,2,2026-03-27,40.0,20,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_2,False
+3031,4,B. pseudo,3,6,2026-03-27,35.0,18,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_6,False
+3032,4,B. pseudo,3,2,2026-03-27,40.0,20,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_2,False
+3033,4,B. pseudo,4,8,2026-03-27,28.0,15,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_8,False
+3034,4,B. pseudo,4,3,2026-03-27,38.0,20,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_3,False
+3035,4,B. cin.,1,4,2026-03-27,30.0,20,sunny 100%,4_B. cin._S1,4_B. cin._S1_4,False
+3036,4,B. cin.,1,9,2026-03-27,33.0,15,sunny 100%,4_B. cin._S1,4_B. cin._S1_9,False
+3037,4,B. cin.,2,11,2026-03-27,38.0,20,sunny 100%,4_B. cin._S2,4_B. cin._S2_11,False
+3038,4,B. cin.,2,5,2026-03-27,30.0,15,sunny 100%,4_B. cin._S2,4_B. cin._S2_5,False
+3039,4,B. cin.,3,3,2026-03-27,33.0,20,sunny 100%,4_B. cin._S3,4_B. cin._S3_3,False
+3040,4,B. cin.,3,9,2026-03-27,34.0,15,sunny 100%,4_B. cin._S3,4_B. cin._S3_9,False
+3041,4,B. cin.,4,6,2026-03-27,30.0,15,sunny 100%,4_B. cin._S4,4_B. cin._S4_6,False
+3042,4,B. cin.,4,4,2026-03-27,35.0,15,sunny 100%,4_B. cin._S4,4_B. cin._S4_4,False
+3043,4,B. pseudo,2,ST-2,2026-03-30,18.0,60,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_ST-2,False
+3044,4,B. pseudo,2,ST-1,2026-03-30,15.0,115,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_ST-1,False
+3045,4,B. pseudo,4,ST-1,2026-03-30,19.0,120,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_ST-1,False
+3046,4,B. pseudo,4,ST-2,2026-03-30,21.0,90,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_ST-2,False
+3047,4,B. pseudo,3,ST-2,2026-03-30,14.0,90,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_ST-2,False
+3048,4,B. pseudo,3,ST-1,2026-03-30,19.0,80,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_ST-1,False
+3049,4,B. pseudo,1,ST-1,2026-03-30,15.0,70,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_ST-1,False
+3050,4,B. pseudo,1,ST-2,2026-03-30,19.0,85,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_ST-2,False
+3051,4,B. cin.,3,ST-2,2026-03-30,33.0,65,sunny 100%,4_B. cin._S3,4_B. cin._S3_ST-2,False
+3052,4,B. cin.,3,ST-1,2026-03-30,23.0,70,sunny 100%,4_B. cin._S3,4_B. cin._S3_ST-1,False
+3053,4,B. cin.,4,ST-1,2026-03-30,20.0,65,sunny 100%,4_B. cin._S4,4_B. cin._S4_ST-1,False
+3054,4,B. cin.,4,ST-2,2026-03-30,23.0,45,sunny 100%,4_B. cin._S4,4_B. cin._S4_ST-2,False
+3055,4,B. cin.,2,ST-2,2026-03-30,17.0,70,sunny 100%,4_B. cin._S2,4_B. cin._S2_ST-2,False
+3056,4,B. cin.,2,ST-1,2026-03-30,19.0,45,sunny 100%,4_B. cin._S2,4_B. cin._S2_ST-1,False
+3057,4,B. cin.,1,ST-1,2026-03-30,13.0,75,sunny 100%,4_B. cin._S1,4_B. cin._S1_ST-1,False
+3058,4,B. cin.,1,ST-2,2026-03-30,20.0,65,sunny 100%,4_B. cin._S1,4_B. cin._S1_ST-2,False
+3059,4,B. cin.,1,9,2026-03-30,29.0,35,sunny 100%,4_B. cin._S1,4_B. cin._S1_9,False
+3060,4,B. cin.,1,4,2026-03-30,31.0,20,sunny 100%,4_B. cin._S1,4_B. cin._S1_4,False
+3061,4,B. cin.,3,9,2026-03-30,26.0,35,sunny 100%,4_B. cin._S3,4_B. cin._S3_9,False
+3062,4,B. cin.,3,3,2026-03-30,30.0,45,sunny 100%,4_B. cin._S3,4_B. cin._S3_3,False
+3063,4,B. cin.,4,4,2026-03-30,35.0,40,sunny 100%,4_B. cin._S4,4_B. cin._S4_4,False
+3064,4,B. cin.,4,6,2026-03-30,24.0,40,sunny 100%,4_B. cin._S4,4_B. cin._S4_6,False
+3065,4,B. cin.,2,5,2026-03-30,23.0,55,sunny 100%,4_B. cin._S2,4_B. cin._S2_5,False
+3066,4,B. cin.,2,11,2026-03-30,27.0,40,sunny 100%,4_B. cin._S2,4_B. cin._S2_11,False
+3067,4,B. pseudo,1,6,2026-03-30,35.0,20,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_6,False
+3068,4,B. pseudo,1,2,2026-03-30,35.0,20,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_2,False
+3069,4,B. pseudo,3,6,2026-03-30,32.0,25,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_6,False
+3070,4,B. pseudo,3,2,2026-03-30,39.0,30,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_2,False
+3071,4,B. pseudo,2,4,2026-03-30,32.0,20,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_4,False
+3072,4,B. pseudo,2,9,2026-03-30,26.0,20,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_9,False
+3073,4,B. pseudo,1,6,2026-03-30,32.0,15,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_6,False
+3074,4,B. pseudo,1,2,2026-03-30,37.0,20,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_2,False
+3075,4,B. pseudo,4,ST-2,2026-04-02,16.0,65,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_ST-2,False
+3076,4,B. pseudo,4,ST-1,2026-04-02,20.0,100,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_ST-1,False
+3077,4,B. pseudo,1,ST-1,2026-04-02,18.0,85,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_ST-1,False
+3078,4,B. pseudo,1,ST-2,2026-04-02,19.0,70,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_ST-2,False
+3079,4,B. pseudo,3,ST-2,2026-04-02,16.0,80,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_ST-2,True
+3080,4,B. pseudo,3,ST-1,2026-04-02,13.0,80,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_ST-1,False
+3081,4,B. pseudo,2,ST-1,2026-04-02,14.0,60,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_ST-1,False
+3082,4,B. pseudo,2,ST-2,2026-04-02,18.0,65,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_ST-2,False
+3083,4,B. cin.,1,ST-2,2026-04-02,22.0,80,sunny 100%,4_B. cin._S1,4_B. cin._S1_ST-2,False
+3084,4,B. cin.,1,ST-1,2026-04-02,14.0,100,sunny 100%,4_B. cin._S1,4_B. cin._S1_ST-1,False
+3085,4,B. cin.,4,ST-1,2026-04-02,18.0,45,sunny 100%,4_B. cin._S4,4_B. cin._S4_ST-1,False
+3086,4,B. cin.,4,ST-2,2026-04-02,26.0,35,sunny 100%,4_B. cin._S4,4_B. cin._S4_ST-2,False
+3087,4,B. cin.,3,ST-2,2026-04-02,32.0,40,sunny 100%,4_B. cin._S3,4_B. cin._S3_ST-2,False
+3088,4,B. cin.,3,ST-1,2026-04-02,17.0,75,sunny 100%,4_B. cin._S3,4_B. cin._S3_ST-1,False
+3089,4,B. cin.,2,ST-1,2026-04-02,15.0,80,sunny 100%,4_B. cin._S2,4_B. cin._S2_ST-1,False
+3090,4,B. cin.,2,ST-2,2026-04-02,17.0,65,sunny 100%,4_B. cin._S2,4_B. cin._S2_ST-2,False
+3091,4,B. cin.,2,5,2026-04-02,21.0,45,sunny 100%,4_B. cin._S2,4_B. cin._S2_5,False
+3092,4,B. cin.,2,11,2026-04-02,28.0,35,sunny 100%,4_B. cin._S2,4_B. cin._S2_11,False
+3093,4,B. cin.,1,9,2026-04-02,30.0,35,sunny 100%,4_B. cin._S1,4_B. cin._S1_9,False
+3094,4,B. cin.,1,4,2026-04-02,31.0,35,sunny 100%,4_B. cin._S1,4_B. cin._S1_4,False
+3095,4,B. cin.,3,9,2026-04-02,25.0,35,sunny 100%,4_B. cin._S3,4_B. cin._S3_9,False
+3096,4,B. cin.,3,3,2026-04-02,29.0,35,sunny 100%,4_B. cin._S3,4_B. cin._S3_3,False
+3097,4,B. cin.,4,4,2026-04-02,28.0,30,sunny 100%,4_B. cin._S4,4_B. cin._S4_4,False
+3098,4,B. cin.,4,6,2026-04-02,18.0,30,sunny 100%,4_B. cin._S4,4_B. cin._S4_6,False
+3099,4,B. pseudo,2,4,2026-04-02,30.0,30,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_4,False
+3100,4,B. pseudo,2,9,2026-04-02,32.0,20,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_9,False
+3101,4,B. pseudo,3,6,2026-04-02,37.0,20,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_6,False
+3102,4,B. pseudo,3,2,2026-04-02,34.0,25,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_2,False
+3103,4,B. pseudo,4,8,2026-04-02,29.0,20,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_8,False
+3104,4,B. pseudo,4,3,2026-04-02,33.0,20,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_3,False
+3105,4,B. pseudo,1,2,2026-04-02,32.0,20,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_2,False
+3106,4,B. pseudo,1,6,2026-04-02,36.0,15,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_6,False
+3107,4,K,2,ST-2,2026-04-06,19.0,50,cloudy 100%,4_K_S2,4_K_S2_ST-2,False
+3108,4,K,2,ST-1,2026-04-06,19.0,15,cloudy 100%,4_K_S2,4_K_S2_ST-1,False
+3109,4,K,1,ST-2,2026-04-06,23.0,20,cloudy 100%,4_K_S1,4_K_S1_ST-2,False
+3110,4,K,1,ST-1,2026-04-06,27.0,15,cloudy 100%,4_K_S1,4_K_S1_ST-1,False
+3111,4,B. cin.,1,ST-1,2026-04-08,12.0,90,sunny 100%,4_B. cin._S1,4_B. cin._S1_ST-1,False
+3112,4,B. cin.,1,ST-2,2026-04-08,18.0,70,sunny 100%,4_B. cin._S1,4_B. cin._S1_ST-2,False
+3113,4,B. cin.,3,ST-2,2026-04-08,37.0,50,sunny 100%,4_B. cin._S3,4_B. cin._S3_ST-2,False
+3114,4,B. cin.,3,ST-1,2026-04-08,26.0,80,sunny 100%,4_B. cin._S3,4_B. cin._S3_ST-1,False
+3115,4,B. cin.,4,ST-1,2026-04-08,25.0,35,sunny 100%,4_B. cin._S4,4_B. cin._S4_ST-1,False
+3116,4,B. cin.,4,ST-2,2026-04-08,32.0,35,sunny 100%,4_B. cin._S4,4_B. cin._S4_ST-2,False
+3117,4,B. cin.,2,ST-2,2026-04-08,16.0,90,sunny 100%,4_B. cin._S2,4_B. cin._S2_ST-2,False
+3118,4,B. cin.,2,ST-1,2026-04-08,17.0,80,sunny 100%,4_B. cin._S2,4_B. cin._S2_ST-1,False
+3119,4,B. pseudo,3,ST-1,2026-04-08,12.0,75,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_ST-1,False
+3120,4,B. pseudo,3,ST-2,2026-04-08,15.0,80,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_ST-2,False
+3121,4,B. pseudo,2,ST-2,2026-04-08,17.0,55,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_ST-2,False
+3122,4,B. pseudo,2,ST-1,2026-04-08,16.0,55,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_ST-1,False
+3123,4,B. pseudo,1,ST-1,2026-04-08,23.0,60,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_ST-1,False
+3124,4,B. pseudo,1,ST-2,2026-04-08,16.0,80,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_ST-2,False
+3125,4,B. pseudo,4,ST-2,2026-04-08,18.0,55,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_ST-2,False
+3126,4,B. pseudo,4,ST-1,2026-04-08,20.0,75,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_ST-1,False
+3127,4,B. pseudo,4,3,2026-04-08,36.0,35,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_3,False
+3128,4,B. pseudo,4,8,2026-04-08,32.0,35,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_8,False
+3129,4,B. pseudo,1,6,2026-04-08,37.0,30,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_6,False
+3130,4,B. pseudo,1,2,2026-04-08,39.0,35,sunny 100%,4_B. pseudo_S1,4_B. pseudo_S1_2,False
+3131,4,B. pseudo,2,4,2026-04-08,36.0,30,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_4,False
+3132,4,B. pseudo,2,9,2026-04-08,30.0,20,sunny 100%,4_B. pseudo_S2,4_B. pseudo_S2_9,False
+3133,4,B. pseudo,3,6,2026-04-08,37.0,15,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_6,False
+3134,4,B. pseudo,3,2,2026-04-08,40.0,50,sunny 100%,4_B. pseudo_S3,4_B. pseudo_S3_2,False
+3135,4,B. cin.,2,5,2026-04-08,22.0,50,sunny 100%,4_B. cin._S2,4_B. cin._S2_5,False
+3136,4,B. cin.,2,11,2026-04-08,33.0,40,sunny 100%,4_B. cin._S2,4_B. cin._S2_11,False
+3137,4,B. cin.,3,9,2026-04-08,25.0,30,sunny 100%,4_B. cin._S3,4_B. cin._S3_9,False
+3138,4,B. cin.,3,3,2026-04-08,31.0,35,sunny 100%,4_B. cin._S3,4_B. cin._S3_3,False
+3139,4,B. cin.,1,4,2026-04-08,30.0,30,sunny 100%,4_B. cin._S1,4_B. cin._S1_4,False
+3140,4,B. cin.,1,9,2026-04-08,30.0,50,sunny 100%,4_B. cin._S1,4_B. cin._S1_9,False
+3141,4,K,1,ST-1,2026-04-08,22.0,20,cloudy 50%,4_K_S1,4_K_S1_ST-1,False
+3142,4,K,1,ST-2,2026-04-08,22.0,25,cloudy 50%,4_K_S1,4_K_S1_ST-2,False
+3143,4,K,2,ST-2,2026-04-08,23.0,25,cloudy 50%,4_K_S2,4_K_S2_ST-2,False
+3144,4,K,2,ST-1,2026-04-08,22.0,25,cloudy 50%,4_K_S2,4_K_S2_ST-1,False
+3145,4,K,2,ST-1,2026-04-09,20.0,25,cloudy 50%,4_K_S2,4_K_S2_ST-1,False
+3146,4,K,2,ST-2,2026-04-09,21.0,45,cloudy 50%,4_K_S2,4_K_S2_ST-2,False
+3147,4,K,1,ST-1,2026-04-09,25.0,35,cloudy 50%,4_K_S1,4_K_S1_ST-1,False
+3148,4,K,1,ST-2,2026-04-09,25.0,40,cloudy 50%,4_K_S1,4_K_S1_ST-2,False
+3149,4,B. pseudo,4,ST-2,2026-04-13,15.0,70,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_ST-2,False
+3150,4,B. pseudo,4,ST-1,2026-04-13,20.0,75,sunny 100%,4_B. pseudo_S4,4_B. pseudo_S4_ST-1,False
+3151,4,B. pseudo,3,ST-1,2026-04-13,15.0,100,cloudy 50%,4_B. pseudo_S3,4_B. pseudo_S3_ST-1,False
+3152,4,B. pseudo,3,ST-2,2026-04-13,17.0,90,cloudy 50%,4_B. pseudo_S3,4_B. pseudo_S3_ST-2,False
+3153,4,B. pseudo,2,ST-2,2026-04-13,18.0,60,cloudy 50%,4_B. pseudo_S2,4_B. pseudo_S2_ST-2,False
+3154,4,B. pseudo,2,ST-1,2026-04-13,15.0,70,cloudy 50%,4_B. pseudo_S2,4_B. pseudo_S2_ST-1,False
+3155,4,B. pseudo,1,ST-1,2026-04-13,16.0,70,cloudy 50%,4_B. pseudo_S1,4_B. pseudo_S1_ST-1,False
+3156,4,B. pseudo,1,ST-2,2026-04-13,21.0,90,cloudy 50%,4_B. pseudo_S1,4_B. pseudo_S1_ST-2,False
+3157,4,B. cin.,2,ST-2,2026-04-13,20.0,160,cloudy 50%,4_B. cin._S2,4_B. cin._S2_ST-2,False
+3158,4,B. cin.,2,ST-1,2026-04-13,22.0,140,cloudy 50%,4_B. cin._S2,4_B. cin._S2_ST-1,False
+3159,4,B. cin.,3,ST-1,2026-04-13,16.0,120,cloudy 50%,4_B. cin._S3,4_B. cin._S3_ST-1,False
+3160,4,B. cin.,3,ST-2,2026-04-13,42.0,60,cloudy 50%,4_B. cin._S3,4_B. cin._S3_ST-2,False
+3161,4,B. cin.,1,ST-2,2026-04-13,19.0,140,cloudy 50%,4_B. cin._S1,4_B. cin._S1_ST-2,False
+3162,4,B. cin.,1,ST-1,2026-04-13,13.0,95,cloudy 50%,4_B. cin._S1,4_B. cin._S1_ST-1,False
+3163,4,B. cin.,1,4,2026-04-13,26.0,50,cloudy 50%,4_B. cin._S1,4_B. cin._S1_4,False
+3164,4,B. cin.,1,9,2026-04-13,34.0,50,cloudy 50%,4_B. cin._S1,4_B. cin._S1_9,False
+3165,4,B. cin.,2,11,2026-04-13,32.0,40,cloudy 50%,4_B. cin._S2,4_B. cin._S2_11,False
+3166,4,B. cin.,2,5,2026-04-13,19.0,40,cloudy 50%,4_B. cin._S2,4_B. cin._S2_5,False
+3167,4,B. cin.,3,3,2026-04-13,27.0,50,cloudy 50%,4_B. cin._S3,4_B. cin._S3_3,False
+3168,4,B. pseudo,3,2,2026-04-13,37.0,35,cloudy 50%,4_B. pseudo_S3,4_B. pseudo_S3_2,False
+3169,4,B. pseudo,3,6,2026-04-13,37.0,20,cloudy 50%,4_B. pseudo_S3,4_B. pseudo_S3_6,False
+3170,4,B. pseudo,1,6,2026-04-13,33.0,50,cloudy 50%,4_B. pseudo_S1,4_B. pseudo_S1_6,False
+3171,4,B. pseudo,1,2,2026-04-13,36.0,25,cloudy 50%,4_B. pseudo_S1,4_B. pseudo_S1_2,False
+3172,4,B. pseudo,2,4,2026-04-13,38.0,40,cloudy 50%,4_B. pseudo_S2,4_B. pseudo_S2_4,False
+3173,4,B. pseudo,2,9,2026-04-13,30.0,30,cloudy 50%,4_B. pseudo_S2,4_B. pseudo_S2_9,False
+3174,4,B. pseudo,4,8,2026-04-13,32.0,15,cloudy 50%,4_B. pseudo_S4,4_B. pseudo_S4_8,False
+3175,4,B. pseudo,4,3,2026-04-13,33.0,30,cloudy 50%,4_B. pseudo_S4,4_B. pseudo_S4_3,False
+3176,4,K,1,ST-1,2026-04-13,21.0,35,cloudy 20%,4_K_S1,4_K_S1_ST-1,False
+3177,4,K,1,ST-2,2026-04-13,25.0,25,cloudy 20%,4_K_S1,4_K_S1_ST-2,False
+3178,4,K,2,ST-1,2026-04-13,22.0,30,cloudy 20%,4_K_S2,4_K_S2_ST-1,False
+3179,4,K,2,ST-2,2026-04-13,27.0,35,cloudy 20%,4_K_S2,4_K_S2_ST-2,False
+3180,4,K,2,ST-1,2026-04-17,27.0,100,cloudy 100%,4_K_S2,4_K_S2_ST-1,False
+3181,4,K,2,ST-2,2026-04-17,19.0,100,cloudy 100%,4_K_S2,4_K_S2_ST-2,False
+3182,4,K,1,ST-2,2026-04-17,26.0,50,cloudy 100%,4_K_S1,4_K_S1_ST-2,False
+3183,4,K,1,ST-1,2026-04-17,22.0,60,cloudy 100%,4_K_S1,4_K_S1_ST-1,False
+3190,4,K,1,ST-1,2026-04-21,20.0,25,sunny 100%,4_K_S1,4_K_S1_ST-1,False
+3191,4,K,1,ST-2,2026-04-21,21.0,45,sunny 100%,4_K_S1,4_K_S1_ST-2,False
+3192,4,K,2,ST-2,2026-04-21,23.0,40,sunny 100%,4_K_S2,4_K_S2_ST-2,False
+3193,4,K,2,ST-1,2026-04-21,21.0,25,sunny 100%,4_K_S2,4_K_S2_ST-1,False
+3203,4,K,2,ST-1,2026-04-22,20.0,20,cloudy 100%,4_K_S2,4_K_S2_ST-1,False
+3204,4,K,2,ST-2,2026-04-22,22.0,35,cloudy 100%,4_K_S2,4_K_S2_ST-2,False
+3205,4,K,1,ST-2,2026-04-22,21.0,35,cloudy 100%,4_K_S1,4_K_S1_ST-2,False
+3206,4,K,1,ST-1,2026-04-22,18.0,40,cloudy 100%,4_K_S1,4_K_S1_ST-1,False
+3455,5,B. pseudo,1,5/4,2026-06-05,17.0,45,cloudy 100%,5_B. pseudo_S1,5_B. pseudo_S1_5/4,False
+3456,5,B. pseudo,1,8/5,2026-06-05,17.0,55,cloudy 100%,5_B. pseudo_S1,5_B. pseudo_S1_8/5,False
+3457,5,B. pseudo,2,6/4,2026-06-05,15.0,45,cloudy 100%,5_B. pseudo_S2,5_B. pseudo_S2_6/4,False
+3458,5,B. pseudo,2,5/8,2026-06-05,15.0,25,cloudy 100%,5_B. pseudo_S2,5_B. pseudo_S2_5/8,False
+3459,5,B. pseudo,2,4/6,2026-06-05,15.0,55,cloudy 100%,5_B. pseudo_S2,5_B. pseudo_S2_4/6,False
+3460,5,B. pseudo,3,4/3,2026-06-05,19.0,40,cloudy 100%,5_B. pseudo_S3,5_B. pseudo_S3_4/3,False
+3461,5,B. pseudo,3,6/5,2026-06-05,19.0,40,cloudy 100%,5_B. pseudo_S3,5_B. pseudo_S3_6/5,False
+3462,5,B. pseudo,3,7/2,2026-06-05,14.0,45,cloudy 100%,5_B. pseudo_S3,5_B. pseudo_S3_7/2,False
+3463,5,B. pseudo,4,7/5,2026-06-05,17.0,35,cloudy 100%,5_B. pseudo_S4,5_B. pseudo_S4_7/5,False
+3464,5,B. pseudo,4,6/6,2026-06-05,18.0,35,cloudy 100%,5_B. pseudo_S4,5_B. pseudo_S4_6/6,False
+3465,5,B. pseudo,4,4/5,2026-06-05,20.0,50,cloudy 100%,5_B. pseudo_S4,5_B. pseudo_S4_4/5,False
+3466,5,B. cin.,3,6/5,2026-06-05,24.0,55,cloudy 100%,5_B. cin._S3,5_B. cin._S3_6/5,False
+3467,5,B. cin.,3,7/5,2026-06-05,26.0,70,cloudy 100%,5_B. cin._S3,5_B. cin._S3_7/5,False
+3468,5,B. cin.,3,9/5,2026-06-05,15.0,45,cloudy 100%,5_B. cin._S3,5_B. cin._S3_9/5,False
+3469,5,B. cin.,2,7/4,2026-06-05,14.0,60,cloudy 100%,5_B. cin._S2,5_B. cin._S2_7/4,False
+3470,5,B. cin.,2,5/3,2026-06-05,16.0,65,cloudy 100%,5_B. cin._S2,5_B. cin._S2_5/3,False
+3471,5,B. cin.,2,9/5,2026-06-05,15.0,50,cloudy 100%,5_B. cin._S2,5_B. cin._S2_9/5,False
+3472,5,B. cin.,1,4/2,2026-06-05,20.0,50,cloudy 100%,5_B. cin._S1,5_B. cin._S1_4/2,False
+3473,5,B. cin.,1,6/4,2026-06-05,19.0,45,cloudy 100%,5_B. cin._S1,5_B. cin._S1_6/4,False
+3474,5,B. cin.,1,5/4,2026-06-05,15.0,50,cloudy 100%,5_B. cin._S1,5_B. cin._S1_5/4,False
+3475,5,B. cin.,4,5/3,2026-06-05,18.0,45,cloudy 100%,5_B. cin._S4,5_B. cin._S4_5/3,False
+3476,5,B. cin.,4,4/3,2026-06-05,20.0,45,cloudy 100%,5_B. cin._S4,5_B. cin._S4_4/3,False
+3477,5,B. cin.,4,4/8,2026-06-05,18.0,40,cloudy 100%,5_B. cin._S4,5_B. cin._S4_4/8,False
+3478,5,B. cin.,4,ST,2026-06-05,16.0,45,cloudy 100%,5_B. cin._S4,5_B. cin._S4_ST,False
+3479,5,B. cin.,2,ST,2026-06-05,23.0,50,cloudy 100%,5_B. cin._S2,5_B. cin._S2_ST,False
+3480,5,B. cin.,3,ST,2026-06-05,17.0,60,cloudy 100%,5_B. cin._S3,5_B. cin._S3_ST,False
+3481,5,B. cin.,1,ST,2026-06-05,17.0,55,cloudy 100%,5_B. cin._S1,5_B. cin._S1_ST,False
+3482,5,B. pseudo,1,ST,2026-06-05,13.0,75,cloudy 100%,5_B. pseudo_S1,5_B. pseudo_S1_ST,False
+3483,5,B. pseudo,3,ST,2026-06-05,16.0,55,cloudy 100%,5_B. pseudo_S3,5_B. pseudo_S3_ST,False
+3484,5,B. pseudo,4,ST,2026-06-05,17.0,60,cloudy 100%,5_B. pseudo_S4,5_B. pseudo_S4_ST,False
+3485,5,B. pseudo,2,ST,2026-06-05,15.0,50,cloudy 100%,5_B. pseudo_S2,5_B. pseudo_S2_ST,False
+3486,5,B. pseudo,3,4/3,2026-06-08,18.0,40,cloudy 100%,5_B. pseudo_S3,5_B. pseudo_S3_4/3,False
+3487,5,B. pseudo,3,6/5,2026-06-08,17.0,50,cloudy 100%,5_B. pseudo_S3,5_B. pseudo_S3_6/5,False
+3488,5,B. pseudo,3,7/2,2026-06-08,15.0,45,cloudy 100%,5_B. pseudo_S3,5_B. pseudo_S3_7/2,False
+3489,5,B. pseudo,1,8/5,2026-06-08,19.0,45,cloudy 100%,5_B. pseudo_S1,5_B. pseudo_S1_8/5,False
+3490,5,B. pseudo,1,5/4,2026-06-08,19.0,45,cloudy 100%,5_B. pseudo_S1,5_B. pseudo_S1_5/4,False
+3491,5,B. pseudo,4,7/5,2026-06-08,18.0,35,cloudy 100%,5_B. pseudo_S4,5_B. pseudo_S4_7/5,False
+3492,5,B. pseudo,4,6/6,2026-06-08,16.0,35,cloudy 100%,5_B. pseudo_S4,5_B. pseudo_S4_6/6,False
+3493,5,B. pseudo,4,4/5,2026-06-08,19.0,35,cloudy 100%,5_B. pseudo_S4,5_B. pseudo_S4_4/5,False
+3494,5,B. pseudo,2,4/6,2026-06-08,17.0,35,cloudy 100%,5_B. pseudo_S2,5_B. pseudo_S2_4/6,False

@@ -1,0 +1,88 @@
+{
+    "metadata_records_total": 904,
+    "unique_image_ids": 904,
+    "duplicate_image_ids_count": 0,
+    "locally_available_cubes_count": 3,
+    "missing_cubes_count": 901,
+    "available_cubes": [
+        {
+            "image_id": "2436",
+            "filename": "2436.npz",
+            "file_size_bytes": 62573947,
+            "shape": [
+                512,
+                512,
+                204
+            ],
+            "dtype": "float16",
+            "spectral_bands": 204,
+            "has_nan": false,
+            "has_inf": false,
+            "min_value": 0.0,
+            "max_value": 7280.0,
+            "envi_raw_header_available": true,
+            "dark_reference_available": true,
+            "white_reference_available": true,
+            "calibration_classification": "Wavelength-calibrated (documented ENVI headers: 397.32 - 1003.58 nm)"
+        },
+        {
+            "image_id": "2973",
+            "filename": "2973.npz",
+            "file_size_bytes": 67688775,
+            "shape": [
+                512,
+                512,
+                204
+            ],
+            "dtype": "float16",
+            "spectral_bands": 204,
+            "has_nan": false,
+            "has_inf": false,
+            "min_value": 0.0,
+            "max_value": 1.2822265625,
+            "envi_raw_header_available": false,
+            "dark_reference_available": false,
+            "white_reference_available": false,
+            "calibration_classification": "Spectral-band indexed only (no wavelength metadata)"
+        },
+        {
+            "image_id": "3079",
+            "filename": "3079.npz",
+            "file_size_bytes": 75314786,
+            "shape": [
+                512,
+                512,
+                204
+            ],
+            "dtype": "float16",
+            "spectral_bands": 204,
+            "has_nan": false,
+            "has_inf": false,
+            "min_value": 0.0172119140625,
+            "max_value": 1.2470703125,
+            "envi_raw_header_available": false,
+            "dark_reference_available": false,
+            "white_reference_available": false,
+            "calibration_classification": "Spectral-band indexed only (no wavelength metadata)"
+        }
+    ],
+    "metadata_missing_values": {
+        "image_id": 0,
+        "replicate": 0,
+        "pathogen": 0,
+        "sample": 0,
+        "part": 0,
+        "date": 0,
+        "imaging_distance": 1,
+        "integration_time": 0,
+        "weather": 0,
+        "plant_id": 0,
+        "part_id": 0,
+        "local_cube_available": 0
+    },
+    "available_dates_range": [
+        "2025-12-10",
+        "2026-06-08"
+    ],
+    "available_dates_count": 34
+}

@@ -1,0 +1,764 @@
+{
+    "image_id": "3079",
+    "experiment": "spectral_robustness_and_reproducibility",
+    "spectral_axis": "zero_based_band_indices",
+    "wavelength_calibration": "Unavailable for image 3079. No wavelength values assigned.",
+    "task_1_boundary_sensitivity": {
+        "erosion_0px": {
+            "lesion": {
+                "remaining_pixels": 4137,
+                "percentage_retained": 100.0,
+                "is_empty": false
+            },
+            "unaffected": {
+                "remaining_pixels": 18661,
+                "percentage_retained": 100.0,
+                "is_empty": false
+            },
+            "comparison": {
+                "remaining_pixels": 30532,
+                "percentage_retained": 100.0,
+                "is_empty": false
+            }
+        },
+        "erosion_1px": {
+            "lesion": {
+                "remaining_pixels": 3791,
+                "percentage_retained": 91.63645153492868,
+                "is_empty": false
+            },
+            "unaffected": {
+                "remaining_pixels": 17697,
+                "percentage_retained": 94.83414608006002,
+                "is_empty": false
+            },
+            "comparison": {
+                "remaining_pixels": 29236,
+                "percentage_retained": 95.75527315603301,
+                "is_empty": false
+            }
+        },
+        "erosion_2px": {
+            "lesion": {
+                "remaining_pixels": 3458,
+                "percentage_retained": 83.58714043993231,
+                "is_empty": false
+            },
+            "unaffected": {
+                "remaining_pixels": 16755,
+                "percentage_retained": 89.78618509190291,
+                "is_empty": false
+            },
+            "comparison": {
+                "remaining_pixels": 27953,
+                "percentage_retained": 91.55312459059347,
+                "is_empty": false
+            }
+        },
+        "erosion_3px": {
+            "lesion": {
+                "remaining_pixels": 3138,
+                "percentage_retained": 75.85206671501088,
+                "is_empty": false
+            },
+            "unaffected": {
+                "remaining_pixels": 15837,
+                "percentage_retained": 84.86683457478163,
+                "is_empty": false
+            },
+            "comparison": {
+                "remaining_pixels": 26680,
+                "percentage_retained": 87.38372854709813,
+                "is_empty": false
+            }
+        }
+    },
+    "task_2_spectral_distribution": {
+        "focal_bands_119_125": {
+            "band_119": {
+                "lesion": {
+                    "p10": 0.335205078125,
+                    "p25": 0.418212890625,
+                    "median": 0.4736328125,
+                    "p75": 0.5234375,
+                    "p90": 0.5615234375,
+                    "iqr": 0.105224609375
+                },
+                "unaffected": {
+                    "p10": 0.6044921875,
+                    "p25": 0.65283203125,
+                    "median": 0.72216796875,
+                    "p75": 0.7666015625,
+                    "p90": 0.830078125,
+                    "iqr": 0.11376953125
+                },
+                "comparison": {
+                    "p10": 0.6123046875,
+                    "p25": 0.72314453125,
+                    "median": 0.7958984375,
+                    "p75": 0.8349609375,
+                    "p90": 0.8876953125,
+                    "iqr": 0.11181640625
+                },
+                "overlap_lesion_vs_unaffected": 0.1044862279944431,
+                "overlap_lesion_vs_comparison": 0.08794276192382598,
+                "overlap_unaffected_vs_comparison": 0.5982505839166861
+            },
+            "band_120": {
+                "lesion": {
+                    "p10": 0.340576171875,
+                    "p25": 0.423828125,
+                    "median": 0.47900390625,
+                    "p75": 0.5283203125,
+                    "p90": 0.56689453125,
+                    "iqr": 0.1044921875
+                },
+                "unaffected": {
+                    "p10": 0.61181640625,
+                    "p25": 0.65966796875,
+                    "median": 0.728515625,
+                    "p75": 0.7734375,
+                    "p90": 0.837890625,
+                    "iqr": 0.11376953125
+                },
+                "comparison": {
+                    "p10": 0.6172851562500004,
+                    "p25": 0.728515625,
+                    "median": 0.80224609375,
+                    "p75": 0.8408203125,
+                    "p90": 0.8935546875,
+                    "iqr": 0.1123046875
+                },
+                "overlap_lesion_vs_unaffected": 0.10052189131226087,
+                "overlap_lesion_vs_comparison": 0.0873296793647648,
+                "overlap_unaffected_vs_comparison": 0.5971461582055242
+            },
+            "band_121": {
+                "lesion": {
+                    "p10": 0.345458984375,
+                    "p25": 0.429443359375,
+                    "median": 0.484619140625,
+                    "p75": 0.53271484375,
+                    "p90": 0.5712890625,
+                    "iqr": 0.103271484375
+                },
+                "unaffected": {
+                    "p10": 0.61767578125,
+                    "p25": 0.6669921875,
+                    "median": 0.734375,
+                    "p75": 0.77978515625,
+                    "p90": 0.8447265625,
+                    "iqr": 0.11279296875
+                },
+                "comparison": {
+                    "p10": 0.62255859375,
+                    "p25": 0.7353515625,
+                    "median": 0.80908203125,
+                    "p75": 0.84765625,
+                    "p90": 0.8994140625,
+                    "iqr": 0.1123046875
+                },
+                "overlap_lesion_vs_unaffected": 0.09722336588840932,
+                "overlap_lesion_vs_comparison": 0.08758622099422564,
+                "overlap_unaffected_vs_comparison": 0.5989210479265314
+            },
+            "band_122": {
+                "lesion": {
+                    "p10": 0.35205078125,
+                    "p25": 0.433837890625,
+                    "median": 0.4892578125,
+                    "p75": 0.5380859375,
+                    "p90": 0.57763671875,
+                    "iqr": 0.104248046875
+                },
+                "unaffected": {
+                    "p10": 0.62353515625,
+                    "p25": 0.6748046875,
+                    "median": 0.734375,
+                    "p75": 0.78662109375,
+                    "p90": 0.8349609375,
+                    "iqr": 0.11181640625
+                },
+                "comparison": {
+                    "p10": 0.62255859375,
+                    "p25": 0.73876953125,
+                    "median": 0.8125,
+                    "p75": 0.85107421875,
+                    "p90": 0.890625,
+                    "iqr": 0.1123046875
+                },
+                "overlap_lesion_vs_unaffected": 0.10255190257241278,
+                "overlap_lesion_vs_comparison": 0.09144454249880794,
+                "overlap_unaffected_vs_comparison": 0.5942208688405645
+            },
+            "band_123": {
+                "lesion": {
+                    "p10": 0.357177734375,
+                    "p25": 0.440185546875,
+                    "median": 0.4951171875,
+                    "p75": 0.54541015625,
+                    "p90": 0.5859375,
+                    "iqr": 0.105224609375
+                },
+                "unaffected": {
+                    "p10": 0.62451171875,
+                    "p25": 0.67236328125,
+                    "median": 0.7333984375,
+                    "p75": 0.7861328125,
+                    "p90": 0.82861328125,
+                    "iqr": 0.11376953125
+                },
+                "comparison": {
+                    "p10": 0.62255859375,
+                    "p25": 0.7392578125,
+                    "median": 0.81103515625,
+                    "p75": 0.849609375,
+                    "p90": 0.88427734375,
+                    "iqr": 0.1103515625
+                },
+                "overlap_lesion_vs_unaffected": 0.1197806254169902,
+                "overlap_lesion_vs_comparison": 0.10045098726409041,
+                "overlap_unaffected_vs_comparison": 0.5996359711900807
+            },
+            "band_124": {
+                "lesion": {
+                    "p10": 0.369384765625,
+                    "p25": 0.4482421875,
+                    "median": 0.50244140625,
+                    "p75": 0.55078125,
+                    "p90": 0.5888671875,
+                    "iqr": 0.1025390625
+                },
+                "unaffected": {
+                    "p10": 0.6181640625,
+                    "p25": 0.66259765625,
+                    "median": 0.73876953125,
+                    "p75": 0.80517578125,
+                    "p90": 0.86962890625,
+                    "iqr": 0.142578125
+                },
+                "comparison": {
+                    "p10": 0.6328125,
+                    "p25": 0.73876953125,
+                    "median": 0.810546875,
+                    "p75": 0.8544921875,
+                    "p90": 0.92626953125,
+                    "iqr": 0.11572265625
+                },
+                "overlap_lesion_vs_unaffected": 0.1268046680025897,
+                "overlap_lesion_vs_comparison": 0.09167928869850994,
+                "overlap_unaffected_vs_comparison": 0.5926566283308118
+            },
+            "band_125": {
+                "lesion": {
+                    "p10": 0.3701171875,
+                    "p25": 0.450439453125,
+                    "median": 0.50634765625,
+                    "p75": 0.552734375,
+                    "p90": 0.58984375,
+                    "iqr": 0.102294921875
+                },
+                "unaffected": {
+                    "p10": 0.62841796875,
+                    "p25": 0.67626953125,
+                    "median": 0.75,
+                    "p75": 0.8076171875,
+                    "p90": 0.875,
+                    "iqr": 0.13134765625
+                },
+                "comparison": {
+                    "p10": 0.6396484375,
+                    "p25": 0.748046875,
+                    "median": 0.8203125,
+                    "p75": 0.8623046875,
+                    "p90": 0.9326171875,
+                    "iqr": 0.1142578125
+                },
+                "overlap_lesion_vs_unaffected": 0.10867789464265135,
+                "overlap_lesion_vs_comparison": 0.0852437308569545,
+                "overlap_unaffected_vs_comparison": 0.5832959835351189
+            }
+        }
+    },
+    "task_3_spatial_blocks": {
+        "block_size_pixels": [
+            16,
+            16
+        ],
+        "min_pixels_threshold": 32,
+        "valid_blocks_count": {
+            "visible_necrotic_lesion": 22,
+            "visually_unaffected_adjacent_stem": 95,
+            "preserved_comparison_stem": 148
+        },
+        "pixels_represented_in_blocks": {
+            "visible_necrotic_lesion": 4010,
+            "visually_unaffected_adjacent_stem": 18506,
+            "preserved_comparison_stem": 30410
+        },
+        "focal_bands_block_differences": {
+            "band_119": {
+                "lesion_block_mean": 0.44245022535324097,
+                "lesion_block_std": 0.06598164886236191,
+                "lesion_block_min": 0.3110421299934387,
+                "lesion_block_max": 0.5587406158447266,
+                "unaffected_block_mean": 0.6936537027359009,
+                "unaffected_block_std": 0.08504214137792587,
+                "unaffected_block_min": 0.3354593813419342,
+                "unaffected_block_max": 0.83538818359375,
+                "comparison_block_mean": 0.730072021484375,
+                "comparison_block_std": 0.13377180695533752,
+                "comparison_block_min": 0.13034602999687195,
+                "comparison_block_max": 0.9308528900146484,
+                "diff_block_mean_lesion_minus_unaffected": -0.2512034773826599,
+                "diff_block_mean_lesion_minus_comparison": -0.28762179613113403,
+                "diff_block_mean_unaffected_minus_comparison": -0.03641831874847412
+            },
+            "band_120": {
+                "lesion_block_mean": 0.4475579261779785,
+                "lesion_block_std": 0.0658271312713623,
+                "lesion_block_min": 0.3157435953617096,
+                "lesion_block_max": 0.5635204315185547,
+                "unaffected_block_mean": 0.7000884413719177,
+                "unaffected_block_std": 0.08396881818771362,
+                "unaffected_block_min": 0.3647308349609375,
+                "unaffected_block_max": 0.8420391082763672,
+                "comparison_block_mean": 0.7356303334236145,
+                "comparison_block_std": 0.13462497293949127,
+                "comparison_block_min": 0.13120706379413605,
+                "comparison_block_max": 0.9374771118164062,
+                "diff_block_mean_lesion_minus_unaffected": -0.2525305151939392,
+                "diff_block_mean_lesion_minus_comparison": -0.288072407245636,
+                "diff_block_mean_unaffected_minus_comparison": -0.03554189205169678
+            },
+            "band_121": {
+                "lesion_block_mean": 0.45261886715888977,
+                "lesion_block_std": 0.06571540981531143,
+                "lesion_block_min": 0.31967076659202576,
+                "lesion_block_max": 0.5683965682983398,
+                "unaffected_block_mean": 0.7073549032211304,
+                "unaffected_block_std": 0.08297470211982727,
+                "unaffected_block_min": 0.39826202392578125,
+                "unaffected_block_max": 0.8494815826416016,
+                "comparison_block_mean": 0.7416504621505737,
+                "comparison_block_std": 0.1356503963470459,
+                "comparison_block_min": 0.13262613117694855,
+                "comparison_block_max": 0.9451084136962891,
+                "diff_block_mean_lesion_minus_unaffected": -0.2547360360622406,
+                "diff_block_mean_lesion_minus_comparison": -0.28903159499168396,
+                "diff_block_mean_unaffected_minus_comparison": -0.03429555892944336
+            },
+            "band_122": {
+                "lesion_block_mean": 0.45826780796051025,
+                "lesion_block_std": 0.06574049592018127,
+                "lesion_block_min": 0.3259207606315613,
+                "lesion_block_max": 0.5751190185546875,
+                "unaffected_block_mean": 0.7088955640792847,
+                "unaffected_block_std": 0.08016051352024078,
+                "unaffected_block_min": 0.42032623291015625,
+                "unaffected_block_max": 0.842926025390625,
+                "comparison_block_mean": 0.7429043650627136,
+                "comparison_block_std": 0.13505898416042328,
+                "comparison_block_min": 0.1320364773273468,
+                "comparison_block_max": 0.9395122528076172,
+                "diff_block_mean_lesion_minus_unaffected": -0.2506277561187744,
+                "diff_block_mean_lesion_minus_comparison": -0.28463655710220337,
+                "diff_block_mean_unaffected_minus_comparison": -0.034008800983428955
+            },
+            "band_123": {
+                "lesion_block_mean": 0.46478697657585144,
+                "lesion_block_std": 0.06695269793272018,
+                "lesion_block_min": 0.3301757872104645,
+                "lesion_block_max": 0.5874233245849609,
+                "unaffected_block_mean": 0.707401692867279,
+                "unaffected_block_std": 0.07832156121730804,
+                "unaffected_block_min": 0.4463144838809967,
+                "unaffected_block_max": 0.8383769989013672,
+                "comparison_block_mean": 0.7411535978317261,
+                "comparison_block_std": 0.13336874544620514,
+                "comparison_block_min": 0.1367405503988266,
+                "comparison_block_max": 0.9335041046142578,
+                "diff_block_mean_lesion_minus_unaffected": -0.2426147162914276,
+                "diff_block_mean_lesion_minus_comparison": -0.27636662125587463,
+                "diff_block_mean_unaffected_minus_comparison": -0.03375190496444702
+            },
+            "band_124": {
+                "lesion_block_mean": 0.4724774658679962,
+                "lesion_block_std": 0.06469861418008804,
+                "lesion_block_min": 0.3367327153682709,
+                "lesion_block_max": 0.5846824645996094,
+                "unaffected_block_mean": 0.7185326218605042,
+                "unaffected_block_std": 0.08450032025575638,
+                "unaffected_block_min": 0.5130437016487122,
+                "unaffected_block_max": 0.8823661804199219,
+                "comparison_block_mean": 0.7505345940589905,
+                "comparison_block_std": 0.1371193528175354,
+                "comparison_block_min": 0.1490979939699173,
+                "comparison_block_max": 0.9729881286621094,
+                "diff_block_mean_lesion_minus_unaffected": -0.24605515599250793,
+                "diff_block_mean_lesion_minus_comparison": -0.27805712819099426,
+                "diff_block_mean_unaffected_minus_comparison": -0.03200197219848633
+            },
+            "band_125": {
+                "lesion_block_mean": 0.4745430648326874,
+                "lesion_block_std": 0.06440974771976471,
+                "lesion_block_min": 0.3394182622432709,
+                "lesion_block_max": 0.5849981307983398,
+                "unaffected_block_mean": 0.7272773385047913,
+                "unaffected_block_std": 0.0823964774608612,
+                "unaffected_block_min": 0.5372340083122253,
+                "unaffected_block_max": 0.8838710784912109,
+                "comparison_block_mean": 0.7581208348274231,
+                "comparison_block_std": 0.13895687460899353,
+                "comparison_block_min": 0.14391544461250305,
+                "comparison_block_max": 0.9711818695068359,
+                "diff_block_mean_lesion_minus_unaffected": -0.2527342736721039,
+                "diff_block_mean_lesion_minus_comparison": -0.2835777699947357,
+                "diff_block_mean_unaffected_minus_comparison": -0.030843496322631836
+            }
+        }
+    },
+    "task_4_band_stability": {
+        "band_119": {
+            "band_index_0based": 119,
+            "erosion_progression": {
+                "erosion_0px": {
+                    "abs_diff_lesion_vs_unaffected": 0.24738988280296326,
+                    "rank_lesion_vs_unaffected": 4,
+                    "abs_diff_lesion_vs_comparison": 0.2961580455303192,
+                    "rank_lesion_vs_comparison": 3
+                },
+                "erosion_1px": {
+                    "abs_diff_lesion_vs_unaffected": 0.24436739087104797,
+                    "rank_lesion_vs_unaffected": 5,
+                    "abs_diff_lesion_vs_comparison": 0.29627934098243713,
+                    "rank_lesion_vs_comparison": 3
+                },
+                "erosion_2px": {
+                    "abs_diff_lesion_vs_unaffected": 0.2397678792476654,
+                    "rank_lesion_vs_unaffected": 5,
+                    "abs_diff_lesion_vs_comparison": 0.29489120841026306,
+                    "rank_lesion_vs_comparison": 3
+                },
+                "erosion_3px": {
+                    "abs_diff_lesion_vs_unaffected": 0.23579418659210205,
+                    "rank_lesion_vs_unaffected": 5,
+                    "abs_diff_lesion_vs_comparison": 0.2940196394920349,
+                    "rank_lesion_vs_comparison": 3
+                }
+            },
+            "spatial_blocks": {
+                "block_level_abs_diff_lesion_vs_unaffected": 0.2512034773826599,
+                "block_level_abs_diff_lesion_vs_comparison": 0.28762179613113403,
+                "rank_lesion_vs_unaffected": 4,
+                "rank_lesion_vs_comparison": 3
+            }
+        },
+        "band_120": {
+            "band_index_0based": 120,
+            "erosion_progression": {
+                "erosion_0px": {
+                    "abs_diff_lesion_vs_unaffected": 0.24881991744041443,
+                    "rank_lesion_vs_unaffected": 2,
+                    "abs_diff_lesion_vs_comparison": 0.29691579937934875,
+                    "rank_lesion_vs_comparison": 2
+                },
+                "erosion_1px": {
+                    "abs_diff_lesion_vs_unaffected": 0.2458520233631134,
+                    "rank_lesion_vs_unaffected": 2,
+                    "abs_diff_lesion_vs_comparison": 0.2971109449863434,
+                    "rank_lesion_vs_comparison": 2
+                },
+                "erosion_2px": {
+                    "abs_diff_lesion_vs_unaffected": 0.2413078248500824,
+                    "rank_lesion_vs_unaffected": 2,
+                    "abs_diff_lesion_vs_comparison": 0.29578569531440735,
+                    "rank_lesion_vs_comparison": 2
+                },
+                "erosion_3px": {
+                    "abs_diff_lesion_vs_unaffected": 0.2373334765434265,
+                    "rank_lesion_vs_unaffected": 3,
+                    "abs_diff_lesion_vs_comparison": 0.2949404716491699,
+                    "rank_lesion_vs_comparison": 2
+                }
+            },
+            "spatial_blocks": {
+                "block_level_abs_diff_lesion_vs_unaffected": 0.2525305151939392,
+                "block_level_abs_diff_lesion_vs_comparison": 0.288072407245636,
+                "rank_lesion_vs_unaffected": 3,
+                "rank_lesion_vs_comparison": 2
+            }
+        },
+        "band_121": {
+            "band_index_0based": 121,
+            "erosion_progression": {
+                "erosion_0px": {
+                    "abs_diff_lesion_vs_unaffected": 0.2511477768421173,
+                    "rank_lesion_vs_unaffected": 1,
+                    "abs_diff_lesion_vs_comparison": 0.2982032597064972,
+                    "rank_lesion_vs_comparison": 1
+                },
+                "erosion_1px": {
+                    "abs_diff_lesion_vs_unaffected": 0.24827036261558533,
+                    "rank_lesion_vs_unaffected": 1,
+                    "abs_diff_lesion_vs_comparison": 0.2984888255596161,
+                    "rank_lesion_vs_comparison": 1
+                },
+                "erosion_2px": {
+                    "abs_diff_lesion_vs_unaffected": 0.2437981367111206,
+                    "rank_lesion_vs_unaffected": 1,
+                    "abs_diff_lesion_vs_comparison": 0.297237753868103,
+                    "rank_lesion_vs_comparison": 1
+                },
+                "erosion_3px": {
+                    "abs_diff_lesion_vs_unaffected": 0.23989969491958618,
+                    "rank_lesion_vs_unaffected": 1,
+                    "abs_diff_lesion_vs_comparison": 0.2964879274368286,
+                    "rank_lesion_vs_comparison": 1
+                }
+            },
+            "spatial_blocks": {
+                "block_level_abs_diff_lesion_vs_unaffected": 0.2547360360622406,
+                "block_level_abs_diff_lesion_vs_comparison": 0.28903159499168396,
+                "rank_lesion_vs_unaffected": 1,
+                "rank_lesion_vs_comparison": 1
+            }
+        },
+        "band_122": {
+            "band_index_0based": 122,
+            "erosion_progression": {
+                "erosion_0px": {
+                    "abs_diff_lesion_vs_unaffected": 0.24726465344429016,
+                    "rank_lesion_vs_unaffected": 5,
+                    "abs_diff_lesion_vs_comparison": 0.29380807280540466,
+                    "rank_lesion_vs_comparison": 4
+                },
+                "erosion_1px": {
+                    "abs_diff_lesion_vs_unaffected": 0.24443745613098145,
+                    "rank_lesion_vs_unaffected": 4,
+                    "abs_diff_lesion_vs_comparison": 0.2941010594367981,
+                    "rank_lesion_vs_comparison": 4
+                },
+                "erosion_2px": {
+                    "abs_diff_lesion_vs_unaffected": 0.23998799920082092,
+                    "rank_lesion_vs_unaffected": 4,
+                    "abs_diff_lesion_vs_comparison": 0.29283127188682556,
+                    "rank_lesion_vs_comparison": 4
+                },
+                "erosion_3px": {
+                    "abs_diff_lesion_vs_unaffected": 0.236064612865448,
+                    "rank_lesion_vs_unaffected": 4,
+                    "abs_diff_lesion_vs_comparison": 0.2920362949371338,
+                    "rank_lesion_vs_comparison": 5
+                }
+            },
+            "spatial_blocks": {
+                "block_level_abs_diff_lesion_vs_unaffected": 0.2506277561187744,
+                "block_level_abs_diff_lesion_vs_comparison": 0.28463655710220337,
+                "rank_lesion_vs_unaffected": 6,
+                "rank_lesion_vs_comparison": 4
+            }
+        },
+        "band_123": {
+            "band_index_0based": 123,
+            "erosion_progression": {
+                "erosion_0px": {
+                    "abs_diff_lesion_vs_unaffected": 0.23906654119491577,
+                    "rank_lesion_vs_unaffected": 13,
+                    "abs_diff_lesion_vs_comparison": 0.28553587198257446,
+                    "rank_lesion_vs_comparison": 11
+                },
+                "erosion_1px": {
+                    "abs_diff_lesion_vs_unaffected": 0.2363494336605072,
+                    "rank_lesion_vs_unaffected": 14,
+                    "abs_diff_lesion_vs_comparison": 0.28582456707954407,
+                    "rank_lesion_vs_comparison": 11
+                },
+                "erosion_2px": {
+                    "abs_diff_lesion_vs_unaffected": 0.23192715644836426,
+                    "rank_lesion_vs_unaffected": 14,
+                    "abs_diff_lesion_vs_comparison": 0.2845051884651184,
+                    "rank_lesion_vs_comparison": 10
+                },
+                "erosion_3px": {
+                    "abs_diff_lesion_vs_unaffected": 0.2280423641204834,
+                    "rank_lesion_vs_unaffected": 14,
+                    "abs_diff_lesion_vs_comparison": 0.2837352752685547,
+                    "rank_lesion_vs_comparison": 10
+                }
+            },
+            "spatial_blocks": {
+                "block_level_abs_diff_lesion_vs_unaffected": 0.2426147162914276,
+                "block_level_abs_diff_lesion_vs_comparison": 0.27636662125587463,
+                "rank_lesion_vs_unaffected": 13,
+                "rank_lesion_vs_comparison": 10
+            }
+        },
+        "band_124": {
+            "band_index_0based": 124,
+            "erosion_progression": {
+                "erosion_0px": {
+                    "abs_diff_lesion_vs_unaffected": 0.24157044291496277,
+                    "rank_lesion_vs_unaffected": 10,
+                    "abs_diff_lesion_vs_comparison": 0.28790178894996643,
+                    "rank_lesion_vs_comparison": 8
+                },
+                "erosion_1px": {
+                    "abs_diff_lesion_vs_unaffected": 0.2386479377746582,
+                    "rank_lesion_vs_unaffected": 10,
+                    "abs_diff_lesion_vs_comparison": 0.2882034182548523,
+                    "rank_lesion_vs_comparison": 8
+                },
+                "erosion_2px": {
+                    "abs_diff_lesion_vs_unaffected": 0.2341727614402771,
+                    "rank_lesion_vs_unaffected": 11,
+                    "abs_diff_lesion_vs_comparison": 0.28703129291534424,
+                    "rank_lesion_vs_comparison": 8
+                },
+                "erosion_3px": {
+                    "abs_diff_lesion_vs_unaffected": 0.23033207654953003,
+                    "rank_lesion_vs_unaffected": 10,
+                    "abs_diff_lesion_vs_comparison": 0.2864335775375366,
+                    "rank_lesion_vs_comparison": 8
+                }
+            },
+            "spatial_blocks": {
+                "block_level_abs_diff_lesion_vs_unaffected": 0.24605515599250793,
+                "block_level_abs_diff_lesion_vs_comparison": 0.27805712819099426,
+                "rank_lesion_vs_unaffected": 9,
+                "rank_lesion_vs_comparison": 9
+            }
+        },
+        "band_125": {
+            "band_index_0based": 125,
+            "erosion_progression": {
+                "erosion_0px": {
+                    "abs_diff_lesion_vs_unaffected": 0.2485734224319458,
+                    "rank_lesion_vs_unaffected": 3,
+                    "abs_diff_lesion_vs_comparison": 0.29356062412261963,
+                    "rank_lesion_vs_comparison": 5
+                },
+                "erosion_1px": {
+                    "abs_diff_lesion_vs_unaffected": 0.24566489458084106,
+                    "rank_lesion_vs_unaffected": 3,
+                    "abs_diff_lesion_vs_comparison": 0.29389482736587524,
+                    "rank_lesion_vs_comparison": 5
+                },
+                "erosion_2px": {
+                    "abs_diff_lesion_vs_unaffected": 0.24123740196228027,
+                    "rank_lesion_vs_unaffected": 3,
+                    "abs_diff_lesion_vs_comparison": 0.29279154539108276,
+                    "rank_lesion_vs_comparison": 5
+                },
+                "erosion_3px": {
+                    "abs_diff_lesion_vs_unaffected": 0.23738974332809448,
+                    "rank_lesion_vs_unaffected": 2,
+                    "abs_diff_lesion_vs_comparison": 0.29217958450317383,
+                    "rank_lesion_vs_comparison": 4
+                }
+            },
+            "spatial_blocks": {
+                "block_level_abs_diff_lesion_vs_unaffected": 0.2527342736721039,
+                "block_level_abs_diff_lesion_vs_comparison": 0.2835777699947357,
+                "rank_lesion_vs_unaffected": 2,
+                "rank_lesion_vs_comparison": 6
+            }
+        }
+    },
+    "task_5_measurement_quality": {
+        "whole_cube": {
+            "total_measurements": 53477376,
+            "values_gt_1_count": 720591,
+            "values_gt_1_percentage": 1.3474688810460707
+        },
+        "regions": {
+            "lesion": {
+                "pixel_count": 4137,
+                "total_measurements": 843948,
+                "values_gt_1_count": 0,
+                "values_gt_1_percentage": 0.0,
+                "active_bands_gt_1_count": 0,
+                "active_bands_gt_1": [],
+                "max_value_in_region": 0.85693359375,
+                "min_value_in_region": 0.0367431640625
+            },
+            "unaffected": {
+                "pixel_count": 18661,
+                "total_measurements": 3806844,
+                "values_gt_1_count": 0,
+                "values_gt_1_percentage": 0.0,
+                "active_bands_gt_1_count": 0,
+                "active_bands_gt_1": [],
+                "max_value_in_region": 0.96728515625,
+                "min_value_in_region": 0.0229949951171875
+            },
+            "comparison": {
+                "pixel_count": 30532,
+                "total_measurements": 6228528,
+                "values_gt_1_count": 19262,
+                "values_gt_1_percentage": 0.3092544498475402,
+                "active_bands_gt_1_count": 48,
+                "active_bands_gt_1": [
+                    124,
+                    125,
+                    126,
+                    127,
+                    128,
+                    129,
+                    130,
+                    131,
+                    132,
+                    133,
+                    134,
+                    135,
+                    136,
+                    137,
+                    138,
+                    139,
+                    140,
+                    141,
+                    142,
+                    143,
+                    144,
+                    145,
+                    146,
+                    147,
+                    148,
+                    149,
+                    150,
+                    151,
+                    152,
+                    153,
+                    154,
+                    155,
+                    156,
+                    157,
+                    158,
+                    159,
+                    160,
+                    161,
+                    162,
+                    163,
+                    164,
+                    165,
+                    166,
+                    167,
+                    168,
+                    169,
+                    170,
+                    171
+                ],
+                "max_value_in_region": 1.0498046875,
+                "min_value_in_region": 0.0298004150390625
+            }
+        }
+    },
+    "scientific_limitations_and_disclaimers": [
+        "Descriptive measurements derived from a single hyperspectral cube (image 3079).",
+        "Visual lesion annotation corresponds to necrotic lesion tissue; not laboratory-confirmed pathogen ground truth.",
+        "Visually unaffected adjacent stem tissue and comparison stem are not confirmed healthy.",
+        "Spatial correlation means pixels cannot be treated as independent biological samples.",
+        "No disease classification accuracy or forecasting capability has been demonstrated.",
+        "Cube measurements are not confirmed reflectance; values exceeding 1.0 occur in 48 bands of the comparison stem."
+    ]
+}

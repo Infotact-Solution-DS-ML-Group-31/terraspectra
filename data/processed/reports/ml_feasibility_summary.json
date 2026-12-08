@@ -1,0 +1,172 @@
+{
+    "assessment": "machine_learning_feasibility_and_data_leakage",
+    "independent_biological_units": 49,
+    "naive_random_split_leakage": [
+        {
+            "fold": 0,
+            "test_plants_total": 43,
+            "test_plants_leaked_from_train": 43,
+            "leakage_percentage": 100.0
+        },
+        {
+            "fold": 1,
+            "test_plants_total": 45,
+            "test_plants_leaked_from_train": 45,
+            "leakage_percentage": 100.0
+        },
+        {
+            "fold": 2,
+            "test_plants_total": 43,
+            "test_plants_leaked_from_train": 43,
+            "leakage_percentage": 100.0
+        },
+        {
+            "fold": 3,
+            "test_plants_total": 48,
+            "test_plants_leaked_from_train": 48,
+            "leakage_percentage": 100.0
+        },
+        {
+            "fold": 4,
+            "test_plants_total": 44,
+            "test_plants_leaked_from_train": 44,
+            "leakage_percentage": 100.0
+        }
+    ],
+    "group_kfold_split_leakage": [
+        {
+            "fold": 0,
+            "test_plants_total": 10,
+            "test_plants_leaked_from_train": 0,
+            "leakage_percentage": 0.0
+        },
+        {
+            "fold": 1,
+            "test_plants_total": 10,
+            "test_plants_leaked_from_train": 0,
+            "leakage_percentage": 0.0
+        },
+        {
+            "fold": 2,
+            "test_plants_total": 9,
+            "test_plants_leaked_from_train": 0,
+            "leakage_percentage": 0.0
+        },
+        {
+            "fold": 3,
+            "test_plants_total": 10,
+            "test_plants_leaked_from_train": 0,
+            "leakage_percentage": 0.0
+        },
+        {
+            "fold": 4,
+            "test_plants_total": 10,
+            "test_plants_leaked_from_train": 0,
+            "leakage_percentage": 0.0
+        }
+    ],
+    "tasks_evaluation": {
+        "binary_disease_classification": {
+            "task_name": "Binary Disease Classification (Healthy Control vs Inoculated)",
+            "local_feasibility": "INFEASIBLE with local cubes",
+            "full_dataset_feasibility": "FEASIBLE ONLY with strict biological GroupKFold; highly constrained by class imbalance",
+            "independent_biological_units": 49,
+            "plant_class_balance": {
+                "Inoculated": 40,
+                "Control": 9
+            },
+            "local_cubes_available": 3,
+            "local_classes_present": [
+                "B. pseudo"
+            ],
+            "major_confounders": [
+                "Control plants represent only 9 out of 49 total plants (18.4% plant prevalence).",
+                "Replicate 5 contains 0 control plants.",
+                "Lighting/weather differs: only 4.4% of control images were captured in 100% sunny weather vs 23.3% for diseased.",
+                "Stems represent 31.1% of control observations vs 16.3-16.9% of diseased observations."
+            ],
+            "overfitting_and_leakage_risks": [
+                "Naive image-level splitting leaks 100% of test plants into the training set.",
+                "Model can memorize plant morphology, pot geometry, or illumination rather than pathology."
+            ]
+        },
+        "multiclass_pathogen_classification": {
+            "task_name": "Multiclass Pathogen Discrimination (Control vs B. cinerea vs B. pseudocinerea)",
+            "local_feasibility": "INFEASIBLE with local cubes",
+            "full_dataset_feasibility": "POTENTIALLY FEASIBLE with full dataset but high risk of confounding",
+            "independent_biological_units": 49,
+            "plant_class_balance": {
+                "B. cin.": 20,
+                "B. pseudo": 20,
+                "K": 9
+            },
+            "local_cubes_available": 3,
+            "local_classes_present": [
+                "B. pseudo"
+            ],
+            "major_confounders": [
+                "100% of locally available cubes belong to B. pseudocinerea (zero Control, zero B. cinerea).",
+                "Replicates were conducted sequentially in different seasons (Dec 2025 to Jun 2026).",
+                "Specim IQ exposure and integration time varied (15 to 325 ms) based on natural greenhouse sunlight."
+            ],
+            "overfitting_and_leakage_risks": [
+                "Only 20 plants per pathogen and 9 control plants across the entire multi-month dataset.",
+                "High spectral variance driven by diurnal solar shifts rather than inter-pathogen spectral signatures."
+            ]
+        },
+        "plant_level_disease_classification": {
+            "task_name": "Plant-Level Aggregated Disease Classification",
+            "local_feasibility": "INFEASIBLE (only 3 plants locally, all B. pseudo)",
+            "full_dataset_feasibility": "STATISTICALLY UNDERPOWERED (N=49 total biological plants)",
+            "independent_biological_units": 49,
+            "plant_class_balance": {
+                "B. cin.": 20,
+                "B. pseudo": 20,
+                "K": 9
+            },
+            "local_cubes_available": 3,
+            "major_confounders": [
+                "Sample size of N=49 is insufficient for high-capacity models (ViT or 3D-CNN require thousands of samples).",
+                "Cross-validation with 5 folds tests only ~10 plants per fold."
+            ],
+            "overfitting_and_leakage_risks": [
+                "Parameter count of modern deep learning architectures vastly exceeds the number of independent biological plants."
+            ]
+        },
+        "disease_progression_modelling": {
+            "task_name": "Longitudinal Disease Progression Modelling",
+            "local_feasibility": "INFEASIBLE with local cubes (3 local cubes are distinct plants, not a time series)",
+            "full_dataset_feasibility": "POTENTIALLY FEASIBLE if full dataset cubes are retrieved",
+            "independent_biological_units": 49,
+            "local_cubes_available": 3,
+            "major_confounders": [
+                "Local cubes 2436, 2973, 3079 come from 3 different plants across replicates 1, 3, and 4.",
+                "In metadata, plants have 4 to 39 repeated observations, but observation intervals vary from 1 to 7 days.",
+                "Absence of quantitative ground-truth lesion severity scores in metadata (only categorical pathogen label)."
+            ],
+            "overfitting_and_leakage_risks": [
+                "Without continuous ground-truth severity, models easily fit temporal growth curves of the plant itself."
+            ]
+        },
+        "time_series_disease_risk_forecasting": {
+            "task_name": "Three-Week Epidemic Disease Risk Forecasting",
+            "local_feasibility": "SCIENTIFICALLY INVALID",
+            "full_dataset_feasibility": "SCIENTIFICALLY INVALID / UNSUPPORTED BY DATA",
+            "independent_biological_units": 49,
+            "local_cubes_available": 3,
+            "major_confounders": [
+                "Longitudinal trials within replicates lasted only 12 to 27 days total.",
+                "Inoculation occurred at Day 0; temporal sampling occurred on only 5 to 8 discrete dates per plant.",
+                "This greenhouse experiment monitored close-up leaflet and stem development under controlled inoculation, not macro-scale epidemiological disease transmission.",
+                "A 'three-week forecasting horizon' cannot be trained or validated on 12-day experimental runs."
+            ],
+            "overfitting_and_leakage_risks": [
+                "Any claimed 3-week predictive model would represent spurious extrapolation and fabricated performance."
+            ]
+        }
+    },
+    "recommended_validation_strategy": {
+        "primary": "GroupKFold grouped strictly on plant_id (replicate_pathogen_sample)",
+        "secondary": "Leave-One-Replicate-Out (LORO) across the 5 independent experimental trials"
+    }
+}

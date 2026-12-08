@@ -1,0 +1,156 @@
+{
+    "unique_biological_plants_count": 49,
+    "unique_plant_organs_count": 193,
+    "plant_observation_counts_summary": {
+        "mean": 18.448979591836736,
+        "std": 10.081049103164222,
+        "min": 4,
+        "p25": 9.0,
+        "median": 20.0,
+        "p75": 25.0,
+        "max": 39
+    },
+    "plants_with_ge_1_obs": 49,
+    "plants_with_ge_2_obs": 49,
+    "plants_with_ge_3_obs": 49,
+    "plants_with_ge_5_obs": 45,
+    "pathogen_plant_distribution": {
+        "B. cin.": 20,
+        "B. pseudo": 20,
+        "K": 9
+    },
+    "replicate_plant_distribution": {
+        "2": 11,
+        "1": 10,
+        "3": 10,
+        "4": 10,
+        "5": 8
+    },
+    "confounding_factors": {
+        "replicate_vs_pathogen": {
+            "B. cin.": {
+                "1": 101,
+                "2": 73,
+                "3": 123,
+                "4": 90,
+                "5": 16
+            },
+            "B. pseudo": {
+                "1": 95,
+                "2": 83,
+                "3": 113,
+                "4": 96,
+                "5": 24
+            },
+            "K": {
+                "1": 12,
+                "2": 26,
+                "3": 24,
+                "4": 28,
+                "5": 0
+            }
+        },
+        "weather_vs_pathogen": {
+            "B. cin.": {
+                "Partly cloudy (1%)": 24,
+                "Partly cloudy (10%)": 0,
+                "Partly cloudy (10-20%)": 0,
+                "Partly cloudy (30%)": 0,
+                "Partly cloudy (90%)": 19,
+                "Sunny 100%": 14,
+                "cloudy 100%": 226,
+                "cloudy 20%": 0,
+                "cloudy 50%": 11,
+                "cloudy 80%": 0,
+                "cloudy 80-90%": 0,
+                "cloudy 90%": 15,
+                "sunny 100%": 94
+            },
+            "B. pseudo": {
+                "Partly cloudy (1%)": 21,
+                "Partly cloudy (10%)": 10,
+                "Partly cloudy (10-20%)": 0,
+                "Partly cloudy (30%)": 0,
+                "Partly cloudy (90%)": 3,
+                "Sunny 100%": 6,
+                "cloudy 100%": 229,
+                "cloudy 20%": 14,
+                "cloudy 50%": 14,
+                "cloudy 80%": 4,
+                "cloudy 80-90%": 0,
+                "cloudy 90%": 14,
+                "sunny 100%": 96
+            },
+            "K": {
+                "Partly cloudy (1%)": 0,
+                "Partly cloudy (10%)": 0,
+                "Partly cloudy (10-20%)": 6,
+                "Partly cloudy (30%)": 9,
+                "Partly cloudy (90%)": 0,
+                "Sunny 100%": 0,
+                "cloudy 100%": 47,
+                "cloudy 20%": 4,
+                "cloudy 50%": 14,
+                "cloudy 80%": 0,
+                "cloudy 80-90%": 6,
+                "cloudy 90%": 0,
+                "sunny 100%": 4
+            }
+        },
+        "integration_time_stats": {
+            "B. cin.": {
+                "count": 403.0,
+                "mean": 104.74441687344913,
+                "std": 82.45614958463253,
+                "min": 15.0,
+                "25%": 50.0,
+                "50%": 70.0,
+                "75%": 132.5,
+                "max": 315.0
+            },
+            "B. pseudo": {
+                "count": 411.0,
+                "mean": 109.7956204379562,
+                "std": 91.54035271886714,
+                "min": 15.0,
+                "25%": 40.0,
+                "50%": 75.0,
+                "75%": 140.0,
+                "max": 315.0
+            },
+            "K": {
+                "count": 90.0,
+                "mean": 116.57777777777778,
+                "std": 102.39546357773071,
+                "min": 15.0,
+                "25%": 35.0,
+                "50%": 70.0,
+                "75%": 177.5,
+                "max": 325.0
+            }
+        },
+        "organ_distribution_stats": {
+            "B. cin.": {
+                "total_observations": 403,
+                "stem_observations": 68,
+                "leaflet_observations": 335,
+                "stem_percentage": 16.87344913151365,
+                "leaflet_percentage": 83.12655086848635
+            },
+            "B. pseudo": {
+                "total_observations": 411,
+                "stem_observations": 67,
+                "leaflet_observations": 344,
+                "stem_percentage": 16.30170316301703,
+                "leaflet_percentage": 83.69829683698296
+            },
+            "K": {
+                "total_observations": 90,
+                "stem_observations": 28,
+                "leaflet_observations": 62,
+                "stem_percentage": 31.11111111111111,
+                "leaflet_percentage": 68.88888888888889
+            }
+        }
+    }
+}
