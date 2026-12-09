@@ -1,0 +1,71 @@
+{
+  "phase": "F6.2",
+  "audit_timestamp_utc": "2026-12-09T21:29:32.520Z",
+  "files": [
+    {
+      "dataset_id": "usda_bacterial_leaf_spot",
+      "source_doi": "10.15482/USDA.ADC/26046328",
+      "official_source_url": "https://doi.org/10.15482/USDA.ADC/26046328",
+      "original_filename": "tomato_leaf.zip",
+      "repository_relative_local_path": "data/raw/external/usda_tomato_bacterial_leaf_spot/tomato_leaf.zip",
+      "file_size_bytes": 16531945854,
+      "downloaded_bytes": 2874097664,
+      "official_checksum": "77bbf35ab67b8893e66fd68c660905ea",
+      "official_checksum_type": "MD5",
+      "computed_sha256": null,
+      "download_status": "partial_download_resumable",
+      "integrity_status": "not_verified_archive_incomplete",
+      "license": "CC BY 4.0",
+      "format": "ZIP",
+      "known_limitations": "Archive contents, plant identifiers and sensor/file joins remain unverified."
+    },
+    {
+      "dataset_id": "mpctzc_botrytis",
+      "source_doi": "10.71782/DATA/MPCTZC",
+      "official_source_url": "https://doi.org/10.71782/DATA/MPCTZC",
+      "original_filename": "metadata.tab",
+      "repository_relative_local_path": "data/raw/tomato_botrytis/metadata.tsv",
+      "file_size_bytes": 46340,
+      "official_checksum": "8be12a4b6a8e73f095bde9d928032400",
+      "official_checksum_type": "MD5",
+      "computed_sha256": null,
+      "download_status": "acquired_prior_phase",
+      "integrity_status": "verified_in_prior_phase",
+      "license": "CC BY 4.0",
+      "format": "TSV",
+      "known_limitations": "Only three of 904 cube observations exist locally and all local cubes are B. pseudocinerea."
+    },
+    {
+      "dataset_id": "zenodo_tomato_disease_hsi",
+      "source_doi": "10.5281/zenodo.15800414",
+      "official_source_url": "https://zenodo.org/records/15800414",
+      "original_filename": "multiple MAT files",
+      "repository_relative_local_path": "data/raw/external/zenodo_15800414",
+      "file_size_bytes": 1980000000,
+      "official_checksum": "16 official MD5 values",
+      "official_checksum_type": "MD5",
+      "computed_sha256": "See phase_f2_1_external_dataset_inspection.json",
+      "download_status": "acquired_checksum_verified_prior_phase",
+      "integrity_status": "verified_prior_phase",
+      "license": "CC BY 4.0",
+      "format": "MAT",
+      "known_limitations": "Duplicate healthy arrays, missing plant IDs, unresolved wavelength and scale mismatch."
+    },
+    {
+      "dataset_id": "alternaria_protenta",
+      "source_doi": "10.71782/DATA/MODVMZ",
+      "official_source_url": "https://doi.org/10.71782/DATA/MODVMZ",
+      "original_filename": "1797.npz, 1827.npz, 1855.npz",
+      "repository_relative_local_path": "data/raw/external/alternaria",
+      "file_size_bytes": 201798652,
+      "official_checksum": "e385373eb2407eb1fdf0c7a7e80467e2,703ec0db82405afbd76b4271a1965931,c601acf8b0298916a100b99211fac8db",
+      "official_checksum_type": "MD5",
+      "computed_sha256": null,
+      "download_status": "acquired_prior_phase",
+      "integrity_status": "prior_phase_checked",
+      "license": "CC BY 4.0",
+      "format": "NPZ",
+      "known_limitations": "Public cube subset lacks healthy controls and unresolved full wavelength/calibration metadata."
+    }
+  ]
+}
