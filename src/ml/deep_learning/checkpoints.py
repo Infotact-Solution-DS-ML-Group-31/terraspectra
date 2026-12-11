@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 from pathlib import Path
 from typing import Any, Mapping
@@ -48,11 +49,17 @@ def load_checkpoint(
     path = Path(path)
     if not path.is_file():
         raise CheckpointError(f"Checkpoint does not exist: {path}")
-    actual_checksum = sha256_file(path)
+    if path.stat().st_size > 256 * 1024 * 1024:
+        raise CheckpointError("Checkpoint exceeds the 256 MiB loading limit.")
+    try:
+        checkpoint_bytes = path.read_bytes()
+    except OSError as exc:
+        raise CheckpointError("Checkpoint could not be read.") from exc
+    actual_checksum = hashlib.sha256(checkpoint_bytes).hexdigest()
     if actual_checksum.lower() != expected_checksum.lower():
         raise CheckpointError("Checkpoint SHA-256 does not match the trusted registry checksum.")
     try:
-        payload = torch.load(path, map_location="cpu", weights_only=True)
+        payload = torch.load(io.BytesIO(checkpoint_bytes), map_location="cpu", weights_only=True)
     except Exception as exc:
         raise CheckpointError(f"Checkpoint could not be loaded safely: {exc}") from exc
     if not isinstance(payload, dict) or "state_dict" not in payload or "metadata" not in payload:

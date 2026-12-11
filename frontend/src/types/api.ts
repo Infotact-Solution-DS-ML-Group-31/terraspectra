@@ -295,3 +295,90 @@ export interface ClusteringSpatialMapResponse {
   spectral_axis: ClusteringSpectralAxis;
   scientific_disclaimer: string;
 }
+
+export interface ModelMetrics {
+  accuracy: number | null;
+  balanced_accuracy: number | null;
+  precision: number | null;
+  recall: number | null;
+  f1: number | null;
+  macro_precision: number | null;
+  macro_recall: number | null;
+  macro_f1: number | null;
+  roc_auc: number | null;
+  per_class: Record<string, Record<string, number | null>>;
+}
+
+export interface ModelEvaluation {
+  model_id: string;
+  model_version: string | null;
+  evaluation_status: string;
+  metrics: ModelMetrics | null;
+  confusion_matrix: number[][] | null;
+  confusion_matrix_labels: string[] | null;
+  evaluation_sample_count: number | null;
+  independent_biological_group_count: number | null;
+  dataset_id: string | null;
+  dataset_domain: string | null;
+  protocol: string | null;
+  training_curves: Record<string, number[]> | null;
+  reason: string | null;
+  synthetic_metrics_are_not_reported: boolean;
+  comparison_compatible: boolean;
+}
+
+export interface ModelEntry {
+  model_id: string;
+  model_family: string | null;
+  display_name: string;
+  architecture_type: string;
+  model_version: string | null;
+  availability_status: string;
+  artifact_availability: string;
+  artifact_checksum_status: string;
+  artifact_checksum_sha256?: string | null;
+  training_status: string;
+  evaluation_status: string;
+  training_dataset_id: string | null;
+  dataset_provenance: string | null;
+  crop_species?: string | null;
+  task_definition?: string | null;
+  disease_classes: string[] | null;
+  class_mapping: Record<string, string> | null;
+  biological_group_counts?: Record<string, number> | null;
+  training_sample_count?: number | null;
+  evaluation_sample_count?: number | null;
+  evaluation_protocol?: string | null;
+  framework?: string | null;
+  framework_version?: string | null;
+  expected_spectral_dimensions: Array<string | number> | null;
+  input_dimensions?: Array<string | number> | null;
+  required_spectral_bands: number | null;
+  verified_wavelengths_required?: boolean | null;
+  measurement_units?: string | null;
+  calibration_requirements?: string[] | null;
+  required_preprocessing: string[];
+  preprocessing_config: Record<string, unknown>;
+  architecture_config: Record<string, unknown>;
+  evaluation: ModelEvaluation | null;
+  parameter_count: number | null;
+  synthetic_data: boolean;
+  validation_status: string;
+  inference_eligible: boolean;
+  eligibility_rejection_reasons: string[];
+  limitations: string[];
+}
+
+export interface ModelStatus {
+  eligible_trained_model_count: number;
+  eligible_model_ids: string[];
+  model_count: number;
+  model_family_count: number;
+  trained_model_count: number;
+  evaluated_model_count: number;
+  synthetic_model_count: number;
+  unavailable_model_count: number;
+  invalid_manifest_count: number;
+  invalid_manifests: Array<{ manifest: string; error: string; model_id?: string }>;
+  scientific_inference_available: boolean;
+}

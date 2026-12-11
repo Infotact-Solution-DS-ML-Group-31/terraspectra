@@ -19,6 +19,9 @@ import type {
   ClusteringCubeSummary,
   ClusteringProfilesResponse,
   ClusteringSpatialMapResponse,
+  ModelEntry,
+  ModelEvaluation,
+  ModelStatus,
 } from '../types/api';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -162,11 +165,17 @@ export const api = {
   getClusteringSpatialMap: (imageId: string, k = 3, maxSize = 64): Promise<ClusteringSpatialMapResponse> =>
     apiFetch(`/api/clustering/${imageId}/spatial-map?k=${k}&max_size=${maxSize}`),
 
-  listModels: (): Promise<unknown[]> =>
+  listModels: (): Promise<ModelEntry[]> =>
     apiFetch('/api/models'),
 
-  getModelStatus: (): Promise<unknown> =>
+  getModelStatus: (): Promise<ModelStatus> =>
     apiFetch('/api/models/status'),
+
+  getModel: (modelId: string, version?: string): Promise<ModelEntry & { versions: string[] }> =>
+    apiFetch(`/api/models/${encodeURIComponent(modelId)}${version ? `?version=${encodeURIComponent(version)}` : ''}`),
+
+  getModelEvaluation: (modelId: string, version?: string): Promise<ModelEvaluation> =>
+    apiFetch(`/api/models/${encodeURIComponent(modelId)}/evaluation${version ? `?version=${encodeURIComponent(version)}` : ''}`),
 
   uploadDataset: async (file: File): Promise<unknown> => {
     const form = new FormData();

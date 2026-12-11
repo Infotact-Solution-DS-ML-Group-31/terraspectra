@@ -3,7 +3,6 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import re
-import shutil
 import threading
 import time
 import uuid
@@ -151,7 +150,7 @@ class UploadService:
                         if size > MAX_UPLOAD_BYTES:
                             message = f"Maximum upload size is {MAX_UPLOAD_BYTES} bytes."
                             error = "upload_too_large"
-                        elif size > storage_allowance:
+                        else:
                             message = f"Temporary upload quota is {MAX_STORED_UPLOAD_BYTES} bytes."
                             error = "temporary_storage_full"
                         return {
@@ -203,6 +202,34 @@ class UploadService:
         with self._lock:
             record = self._records.get(upload_id)
             return dict(record) if record is not None else None
+
+    def resolve_validated_upload(self, upload_id: str) -> tuple[Dict[str, Any], Path] | None:
+        """Resolve only a server-issued, validated upload ID to its contained file."""
+        record = self.get(upload_id)
+        if record is None or record.get("status") != "validated":
+            return None
+        filename = record.get("stored_filename")
+        if not isinstance(filename, str) or not re.fullmatch(
+            r"[0-9a-f]{32}\.(?:npz|mat|h5|hdf5|tif|tiff)", filename
+        ) or not filename.startswith(f"{upload_id}."):
+            raise ValueError("Validated upload record has an invalid stored filename.")
+        candidate = UPLOAD_DIR / filename
+        if candidate.is_symlink():
+            raise ValueError("Validated upload file must not be a symbolic link.")
+        path = candidate.resolve()
+        try:
+            path.relative_to(UPLOAD_DIR.resolve())
+        except ValueError as exc:
+            raise ValueError("Validated upload path escapes temporary storage.") from exc
+        if not path.is_file() or path.stat().st_size > MAX_UPLOAD_BYTES:
+            raise ValueError("Validated upload file is missing or exceeds its size limit.")
+        digest = hashlib.sha256()
+        with path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                digest.update(chunk)
+        if digest.hexdigest() != record.get("sha256"):
+            raise ValueError("Validated upload checksum no longer matches its record.")
+        return record, path
 
     def list_validated_geotiff_uploads(self) -> list[Dict[str, Any]]:
         self.cleanup_expired()

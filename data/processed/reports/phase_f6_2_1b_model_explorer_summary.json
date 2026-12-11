@@ -1,0 +1,88 @@
+{
+  "phase": "F6.2.1B",
+  "status": "implementation_complete_inference_disabled",
+  "repository": "Infotact-Solution-DS-ML-Group-31/terraspectra",
+  "branch": "main",
+  "head": "b71174efc010487886328c198afa589e34130a4e",
+  "staged_changes": [],
+  "committed": false,
+  "preserved_preexisting_f6_2_1_work": [
+    "src/data/inspect_usda_archive.py",
+    "tests/test_usda_archive_inspection.py",
+    "docs/phase_f6_2_1_usda_archive_acquisition.md",
+    "data/processed/reports/phase_f6_2_1_usda_archive_manifest.json",
+    "data/processed/reports/phase_f6_2_1_usda_archive_inventory.csv",
+    "data/processed/reports/phase_f6_2_acquisition_manifest.json",
+    "data/processed/reports/phase_f6_2_summary.json"
+  ],
+  "other_preexisting_untracked_files_preserved": [
+    "docs/dataset_suitability_assessment.md",
+    "outputs/verification_dataset_explorer.png",
+    "outputs/verification_overview.png",
+    "outputs/verification_quality_reports.png",
+    "outputs/verification_report_viewer.png",
+    "outputs/verification_roi_comparison.png",
+    "outputs/verification_spectral_analytics.png"
+  ],
+  "created_files": [
+    "src/ml/model_artifacts.py",
+    "backend/app/schemas/models.py",
+    "tests/test_model_artifacts.py",
+    "docs/phase_f6_2_1b_model_explorer_implementation.md",
+    "data/processed/reports/phase_f6_2_1b_model_explorer_summary.json"
+  ],
+  "modified_files": [
+    "src/ml/model_registry.py",
+    "backend/app/api/models.py",
+    "backend/app/services/model_service.py",
+    "frontend/src/api/client.ts",
+    "frontend/src/types/api.ts",
+    "frontend/src/views/ModelExplorerView.tsx"
+  ],
+  "registry": {
+    "existing_model_families_preserved": 7,
+    "manifest_directory": "data/processed/models/manifests",
+    "trusted_artifact_directory": "data/processed/models/artifacts",
+    "manifest_size_limit_bytes": 1048576,
+    "executes_or_deserializes_during_discovery": false,
+    "checksum": "SHA-256",
+    "duplicate_identity": "model_id plus model_version",
+    "synthetic_artifacts_publicly_eligible": false
+  },
+  "api": {
+    "endpoints": [
+      "GET /api/models",
+      "GET /api/models/status",
+      "GET /api/models/{model_id}?version={version}",
+      "GET /api/models/{model_id}/evaluation?version={version}"
+    ],
+    "public_inference_enabled": false
+  },
+  "tests": {
+    "command": "pytest -q tests/test_model_artifacts.py tests/test_f4_5_integration.py tests/test_ml_baseline.py tests/test_deep_learning.py tests/test_usda_archive_inspection.py",
+    "result": "46 passed",
+    "warnings": [
+      "Starlette TestClient emitted an httpx deprecation warning.",
+      "Synthetic duplicate-ZIP-member test emitted the expected zipfile warning."
+    ],
+    "frontend_typescript_and_production_build": "passed",
+    "production_build_advisory": "Existing large-chunk warnings remain; no chunking or dependency changes were made.",
+    "browser": {
+      "seven_existing_families": "verified",
+      "model_selection_and_architecture": "verified",
+      "missing_metrics_and_eligibility_reasons": "verified",
+      "synthetic_metrics_per_class_confusion_matrix_and_curves": "verified with temporary fixture, removed afterward",
+      "empty_registry_state": "verified with temporary API interception",
+      "API_failure_state": "verified with temporary API interception",
+      "disease_prediction_unavailable": "verified"
+    }
+  },
+  "scientific_limitations": [
+    "No eligible trained real disease classifier is registered.",
+    "No real evaluation evidence or external biological validation is available.",
+    "USDA archive acquisition remains incomplete and was not modified in this phase.",
+    "Synthetic evaluation values validate display behavior only and are not agricultural performance claims."
+  ],
+  "inference_infrastructure_go": "GO for manifest and explorer development; NO-GO for public inference",
+  "next_step": "After archive inspection, implement manifest authoring and artifact promotion gates grounded in verified dataset provenance, calibration, biological groups and external evaluation."
+}

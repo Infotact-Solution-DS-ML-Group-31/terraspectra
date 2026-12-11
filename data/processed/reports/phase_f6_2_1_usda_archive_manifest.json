@@ -1,0 +1,59 @@
+{
+  "phase": "F6.2.1",
+  "acquisition_status": "in_progress_partial_archive",
+  "repository": "Infotact-Solution-DS-ML-Group-31/terraspectra",
+  "branch": "main",
+  "head": "b71174efc010487886328c198afa589e34130a4e",
+  "archive": "data/raw/external/usda_tomato_bacterial_leaf_spot/tomato_leaf.zip",
+  "previous_partial_bytes": 2874097664,
+  "last_partial_bytes": 2886455296,
+  "expected_size_bytes": 16531945854,
+  "remaining_bytes": 13655490558,
+  "progress_percent": 17.46,
+  "official_md5": "77bbf35ab67b8893e66fd68c660905ea",
+  "computed_md5": null,
+  "sha256": null,
+  "official_metadata": {
+    "article_id": 26046328,
+    "dataset_version": 2,
+    "filename": "tomato_leaf.zip",
+    "file_id": 47085031,
+    "size_bytes": 16531945854,
+    "md5": "77bbf35ab67b8893e66fd68c660905ea",
+    "license": "CC BY 4.0",
+    "download_url": "https://ndownloader.figshare.com/files/47085031"
+  },
+  "range_probe": {
+    "status": "passed",
+    "offset": 2874097664,
+    "content_range": "bytes 2874097664-2875146239/16531945854",
+    "total_size_bytes": 16531945854,
+    "probe_bytes": 1048576,
+    "temporary_probe_removed": true
+  },
+  "download": {
+    "resume_status": "stopped_after_start",
+    "resumed_from_bytes": 2874097664,
+    "final_partial_bytes_before_stop": 2886455296,
+    "exit_status": "terminated_by_operator",
+    "reason": "Slow endpoint throughput was not practical to sustain in this session",
+    "archive_overwrite": false
+  },
+  "storage": {
+    "free_bytes": 84288606208,
+    "free_gib": 78.49,
+    "remaining_download_gib": 12.72,
+    "minimum_required_additional_margin_gib": 10,
+    "after_download_free_gib": 65.77
+  },
+  "inspection": {
+    "status": "not_run_archive_incomplete",
+    "zip_integrity": "not_verified",
+    "member_inventory": "not_available"
+  },
+  "extraction": {
+    "status": "not_performed",
+    "recommendation": "Wait for checksum-verified acquisition; extract selectively rather than full archive"
+  },
+  "f6_2_2_go": "NO-GO"
+}

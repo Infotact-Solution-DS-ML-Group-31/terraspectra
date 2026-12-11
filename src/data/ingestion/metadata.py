@@ -41,6 +41,7 @@ class StandardDatasetMetadata(BaseModel):
     wavelength_range: Optional[List[float]] = None
     band_index_base: int = 0
 
+    sensor_id: Optional[str] = None
     calibration_status: str = "unknown"
     measurement_units: str = "unknown"
 

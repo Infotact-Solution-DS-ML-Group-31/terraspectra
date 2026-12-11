@@ -138,7 +138,7 @@ def test_unvalidated_real_checkpoint_state_is_not_publicly_eligible(monkeypatch)
     monkeypatch.setattr(
         inference.model_service,
         "get_model",
-        lambda model_id: {
+        lambda model_id, version=None: {
             "model_id": model_id,
             "availability_status": "trained_not_validated",
         },
