@@ -1,0 +1,177 @@
+[
+  {
+    "model": "logistic_regression",
+    "fold": 1,
+    "held_out_plot": "Couffouleux",
+    "best_parameters": {
+      "classifier__C": 0.1,
+      "pca": "PCA(n_components=0.95, svd_solver='full')",
+      "spectral": "Normalizer()"
+    },
+    "inner_best_macro_f1": 0.6955196642371901
+  },
+  {
+    "model": "logistic_regression",
+    "fold": 2,
+    "held_out_plot": "DEVT",
+    "best_parameters": {
+      "classifier__C": 10.0,
+      "pca": "passthrough",
+      "spectral": "FunctionTransformer(func=<function snv_transform at 0x0000017CA533FCC0>,\n                    validate=True)"
+    },
+    "inner_best_macro_f1": 0.7710723825919904
+  },
+  {
+    "model": "logistic_regression",
+    "fold": 3,
+    "held_out_plot": "LISLE SUR TARN",
+    "best_parameters": {
+      "classifier__C": 10.0,
+      "pca": "PCA(n_components=0.95, svd_solver='full')",
+      "spectral": "passthrough"
+    },
+    "inner_best_macro_f1": 0.6148263958495498
+  },
+  {
+    "model": "logistic_regression",
+    "fold": 4,
+    "held_out_plot": "Rabastens",
+    "best_parameters": {
+      "classifier__C": 10.0,
+      "pca": "PCA(n_components=0.95, svd_solver='full')",
+      "spectral": "Normalizer()"
+    },
+    "inner_best_macro_f1": 0.7085146279816301
+  },
+  {
+    "model": "logistic_regression",
+    "fold": 5,
+    "held_out_plot": "Terral",
+    "best_parameters": {
+      "classifier__C": 1.0,
+      "pca": "PCA(n_components=0.95, svd_solver='full')",
+      "spectral": "passthrough"
+    },
+    "inner_best_macro_f1": 0.7077791862845695
+  },
+  {
+    "model": "rbf_svm",
+    "fold": 1,
+    "held_out_plot": "Couffouleux",
+    "best_parameters": {
+      "classifier__C": 10.0,
+      "classifier__gamma": "scale",
+      "pca": "passthrough",
+      "spectral": "passthrough"
+    },
+    "inner_best_macro_f1": 0.6986765701620774
+  },
+  {
+    "model": "rbf_svm",
+    "fold": 2,
+    "held_out_plot": "DEVT",
+    "best_parameters": {
+      "classifier__C": 10.0,
+      "classifier__gamma": 0.001,
+      "pca": "PCA(n_components=0.95, svd_solver='full')",
+      "spectral": "passthrough"
+    },
+    "inner_best_macro_f1": 0.7162611089280256
+  },
+  {
+    "model": "rbf_svm",
+    "fold": 3,
+    "held_out_plot": "LISLE SUR TARN",
+    "best_parameters": {
+      "classifier__C": 10.0,
+      "classifier__gamma": 0.01,
+      "pca": "passthrough",
+      "spectral": "passthrough"
+    },
+    "inner_best_macro_f1": 0.6492885201218536
+  },
+  {
+    "model": "rbf_svm",
+    "fold": 4,
+    "held_out_plot": "Rabastens",
+    "best_parameters": {
+      "classifier__C": 1.0,
+      "classifier__gamma": 0.01,
+      "pca": "passthrough",
+      "spectral": "Normalizer()"
+    },
+    "inner_best_macro_f1": 0.6722776419486945
+  },
+  {
+    "model": "rbf_svm",
+    "fold": 5,
+    "held_out_plot": "Terral",
+    "best_parameters": {
+      "classifier__C": 10.0,
+      "classifier__gamma": 0.01,
+      "pca": "passthrough",
+      "spectral": "passthrough"
+    },
+    "inner_best_macro_f1": 0.6688670065731348
+  },
+  {
+    "model": "random_forest",
+    "fold": 1,
+    "held_out_plot": "Couffouleux",
+    "best_parameters": {
+      "classifier__max_depth": null,
+      "classifier__max_features": 0.3,
+      "classifier__min_samples_leaf": 1,
+      "spectral": "Normalizer()"
+    },
+    "inner_best_macro_f1": 0.7326383088115825
+  },
+  {
+    "model": "random_forest",
+    "fold": 2,
+    "held_out_plot": "DEVT",
+    "best_parameters": {
+      "classifier__max_depth": null,
+      "classifier__max_features": 0.3,
+      "classifier__min_samples_leaf": 1,
+      "spectral": "FunctionTransformer(func=<function snv_transform at 0x0000017CA533FCC0>,\n                    validate=True)"
+    },
+    "inner_best_macro_f1": 0.7326433574965656
+  },
+  {
+    "model": "random_forest",
+    "fold": 3,
+    "held_out_plot": "LISLE SUR TARN",
+    "best_parameters": {
+      "classifier__max_depth": null,
+      "classifier__max_features": "sqrt",
+      "classifier__min_samples_leaf": 1,
+      "spectral": "FunctionTransformer(func=<function snv_transform at 0x0000017CA533FCC0>,\n                    validate=True)"
+    },
+    "inner_best_macro_f1": 0.6589431644385764
+  },
+  {
+    "model": "random_forest",
+    "fold": 4,
+    "held_out_plot": "Rabastens",
+    "best_parameters": {
+      "classifier__max_depth": null,
+      "classifier__max_features": 0.3,
+      "classifier__min_samples_leaf": 5,
+      "spectral": "Normalizer()"
+    },
+    "inner_best_macro_f1": 0.7622650048077666
+  },
+  {
+    "model": "random_forest",
+    "fold": 5,
+    "held_out_plot": "Terral",
+    "best_parameters": {
+      "classifier__max_depth": null,
+      "classifier__max_features": 0.3,
+      "classifier__min_samples_leaf": 3,
+      "spectral": "FunctionTransformer(func=<function snv_transform at 0x0000017CA533FCC0>,\n                    validate=True)"
+    },
+    "inner_best_macro_f1": 0.7297443367039712
+  }
+]

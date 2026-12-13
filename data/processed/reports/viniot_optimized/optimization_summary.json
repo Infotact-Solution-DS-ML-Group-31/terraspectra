@@ -1,0 +1,475 @@
+{
+  "dataset": "VINIoT grapevine",
+  "source_doi": "10.17632/b33r2dzng8.1",
+  "feature_sha256": "77dd1a08fff84ba42c96349d9db24cae7fde673fbbe38b1ab43d3abfdd336611",
+  "sample_count": 204,
+  "feature_count": 204,
+  "class_order": [
+    "non",
+    "oui",
+    "sain"
+  ],
+  "outer_fold_count": 5,
+  "inner_fold_count": 4,
+  "evaluation_protocol": "nested_leave_one_vineyard_out",
+  "selection_metric": "macro_f1",
+  "random_state": 42,
+  "sklearn_version": "1.9.1",
+  "numpy_version": "2.5.4",
+  "prediction_count": 612,
+  "models": {
+    "logistic_regression": {
+      "out_of_fold_metrics": {
+        "accuracy": 0.6813725490196079,
+        "balanced_accuracy": 0.715530303030303,
+        "precision_macro": 0.6856202474180003,
+        "recall_macro": 0.715530303030303,
+        "f1_macro": 0.6925780771934619,
+        "f1_weighted": 0.6721952423309889
+      },
+      "mean_fold_macro_f1": 0.7002608920834081,
+      "std_fold_macro_f1": 0.1355608053020937,
+      "minimum_fold_macro_f1": 0.5703688345197779,
+      "maximum_fold_macro_f1": 0.9112698412698412,
+      "class_order": [
+        "non",
+        "oui",
+        "sain"
+      ],
+      "confusion_matrix": [
+        [
+          40,
+          28,
+          12
+        ],
+        [
+          18,
+          59,
+          3
+        ],
+        [
+          2,
+          2,
+          40
+        ]
+      ],
+      "classification_report": {
+        "non": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "f1-score": 0.5714285714285714,
+          "support": 80.0
+        },
+        "oui": {
+          "precision": 0.6629213483146067,
+          "recall": 0.7375,
+          "f1-score": 0.6982248520710059,
+          "support": 80.0
+        },
+        "sain": {
+          "precision": 0.7272727272727273,
+          "recall": 0.9090909090909091,
+          "f1-score": 0.8080808080808081,
+          "support": 44.0
+        },
+        "accuracy": 0.6813725490196079,
+        "macro avg": {
+          "precision": 0.6856202474180003,
+          "recall": 0.715530303030303,
+          "f1-score": 0.6925780771934619,
+          "support": 204.0
+        },
+        "weighted avg": {
+          "precision": 0.6782698097965777,
+          "recall": 0.6813725490196079,
+          "f1-score": 0.6721952423309889,
+          "support": 204.0
+        }
+      },
+      "fold_metrics": [
+        {
+          "model": "logistic_regression",
+          "fold": 1,
+          "held_out_plot": "Couffouleux",
+          "train_count": 154,
+          "test_count": 50,
+          "inner_best_macro_f1": 0.6955196642371901,
+          "candidate_count": 24,
+          "accuracy": 0.58,
+          "balanced_accuracy": 0.6166666666666667,
+          "precision_macro": 0.6363636363636364,
+          "recall_macro": 0.6166666666666667,
+          "f1_macro": 0.5703688345197779,
+          "f1_weighted": 0.5320616490427811
+        },
+        {
+          "model": "logistic_regression",
+          "fold": 2,
+          "held_out_plot": "DEVT",
+          "train_count": 154,
+          "test_count": 50,
+          "inner_best_macro_f1": 0.7710723825919904,
+          "candidate_count": 24,
+          "accuracy": 0.7,
+          "balanced_accuracy": 0.75,
+          "precision_macro": 0.7129759129759129,
+          "recall_macro": 0.75,
+          "f1_macro": 0.7216011042097997,
+          "f1_weighted": 0.6920082815734989
+        },
+        {
+          "model": "logistic_regression",
+          "fold": 3,
+          "held_out_plot": "LISLE SUR TARN",
+          "train_count": 169,
+          "test_count": 35,
+          "inner_best_macro_f1": 0.6148263958495498,
+          "candidate_count": 24,
+          "accuracy": 0.9142857142857143,
+          "balanced_accuracy": 0.9166666666666666,
+          "precision_macro": 0.923076923076923,
+          "recall_macro": 0.9166666666666666,
+          "f1_macro": 0.9112698412698412,
+          "f1_weighted": 0.9111156462585033
+        },
+        {
+          "model": "logistic_regression",
+          "fold": 4,
+          "held_out_plot": "Rabastens",
+          "train_count": 158,
+          "test_count": 46,
+          "inner_best_macro_f1": 0.7085146279816301,
+          "candidate_count": 24,
+          "accuracy": 0.5652173913043478,
+          "balanced_accuracy": 0.6018518518518519,
+          "precision_macro": 0.5849673202614379,
+          "recall_macro": 0.6018518518518519,
+          "f1_macro": 0.592436974789916,
+          "f1_weighted": 0.5637559371574717
+        },
+        {
+          "model": "logistic_regression",
+          "fold": 5,
+          "held_out_plot": "Terral",
+          "train_count": 181,
+          "test_count": 23,
+          "inner_best_macro_f1": 0.7077791862845695,
+          "candidate_count": 24,
+          "accuracy": 0.7391304347826086,
+          "balanced_accuracy": 0.7583333333333333,
+          "precision_macro": 0.7912457912457912,
+          "recall_macro": 0.7583333333333333,
+          "f1_macro": 0.7056277056277057,
+          "f1_weighted": 0.717673630717109
+        }
+      ],
+      "runtime_seconds": 14.23
+    },
+    "rbf_svm": {
+      "out_of_fold_metrics": {
+        "accuracy": 0.6274509803921569,
+        "balanced_accuracy": 0.6526515151515152,
+        "precision_macro": 0.6248274791061067,
+        "recall_macro": 0.6526515151515152,
+        "f1_macro": 0.6311243991934391,
+        "f1_weighted": 0.6225678254360277
+      },
+      "mean_fold_macro_f1": 0.6403546159249485,
+      "std_fold_macro_f1": 0.13131693566216915,
+      "minimum_fold_macro_f1": 0.4653198653198653,
+      "maximum_fold_macro_f1": 0.7979446640316206,
+      "class_order": [
+        "non",
+        "oui",
+        "sain"
+      ],
+      "confusion_matrix": [
+        [
+          40,
+          25,
+          15
+        ],
+        [
+          18,
+          53,
+          9
+        ],
+        [
+          5,
+          4,
+          35
+        ]
+      ],
+      "classification_report": {
+        "non": {
+          "precision": 0.6349206349206349,
+          "recall": 0.5,
+          "f1-score": 0.5594405594405595,
+          "support": 80.0
+        },
+        "oui": {
+          "precision": 0.6463414634146342,
+          "recall": 0.6625,
+          "f1-score": 0.654320987654321,
+          "support": 80.0
+        },
+        "sain": {
+          "precision": 0.5932203389830508,
+          "recall": 0.7954545454545454,
+          "f1-score": 0.6796116504854369,
+          "support": 44.0
+        },
+        "accuracy": 0.6274509803921569,
+        "macro avg": {
+          "precision": 0.6248274791061067,
+          "recall": 0.6526515151515152,
+          "f1-score": 0.6311243991934391,
+          "support": 204.0
+        },
+        "weighted avg": {
+          "precision": 0.6304052097160576,
+          "recall": 0.6274509803921569,
+          "f1-score": 0.6225678254360277,
+          "support": 204.0
+        }
+      },
+      "fold_metrics": [
+        {
+          "model": "rbf_svm",
+          "fold": 1,
+          "held_out_plot": "Couffouleux",
+          "train_count": 154,
+          "test_count": 50,
+          "inner_best_macro_f1": 0.6986765701620774,
+          "candidate_count": 54,
+          "accuracy": 0.5,
+          "balanced_accuracy": 0.5,
+          "precision_macro": 0.513095238095238,
+          "recall_macro": 0.5,
+          "f1_macro": 0.4653198653198653,
+          "f1_weighted": 0.4472727272727273
+        },
+        {
+          "model": "rbf_svm",
+          "fold": 2,
+          "held_out_plot": "DEVT",
+          "train_count": 154,
+          "test_count": 50,
+          "inner_best_macro_f1": 0.7162611089280256,
+          "candidate_count": 54,
+          "accuracy": 0.58,
+          "balanced_accuracy": 0.65,
+          "precision_macro": 0.6156235069278547,
+          "recall_macro": 0.65,
+          "f1_macro": 0.5805109922756982,
+          "f1_weighted": 0.5754010695187166
+        },
+        {
+          "model": "rbf_svm",
+          "fold": 3,
+          "held_out_plot": "LISLE SUR TARN",
+          "train_count": 169,
+          "test_count": 35,
+          "inner_best_macro_f1": 0.6492885201218536,
+          "candidate_count": 54,
+          "accuracy": 0.8,
+          "balanced_accuracy": 0.8055555555555555,
+          "precision_macro": 0.8043290043290043,
+          "recall_macro": 0.8055555555555555,
+          "f1_macro": 0.7979446640316206,
+          "f1_weighted": 0.7956002258610955
+        },
+        {
+          "model": "rbf_svm",
+          "fold": 4,
+          "held_out_plot": "Rabastens",
+          "train_count": 158,
+          "test_count": 46,
+          "inner_best_macro_f1": 0.6722776419486945,
+          "candidate_count": 54,
+          "accuracy": 0.6304347826086957,
+          "balanced_accuracy": 0.6037037037037037,
+          "precision_macro": 0.6533333333333333,
+          "recall_macro": 0.6037037037037037,
+          "f1_macro": 0.62010582010582,
+          "f1_weighted": 0.6307798481711524
+        },
+        {
+          "model": "rbf_svm",
+          "fold": 5,
+          "held_out_plot": "Terral",
+          "train_count": 181,
+          "test_count": 23,
+          "inner_best_macro_f1": 0.6688670065731348,
+          "candidate_count": 54,
+          "accuracy": 0.7391304347826086,
+          "balanced_accuracy": 0.775,
+          "precision_macro": 0.7380952380952381,
+          "recall_macro": 0.775,
+          "f1_macro": 0.7378917378917379,
+          "f1_weighted": 0.7372723894463025
+        }
+      ],
+      "runtime_seconds": 6.84
+    },
+    "random_forest": {
+      "out_of_fold_metrics": {
+        "accuracy": 0.6764705882352942,
+        "balanced_accuracy": 0.6977272727272728,
+        "precision_macro": 0.6823560410079526,
+        "recall_macro": 0.6977272727272728,
+        "f1_macro": 0.6884473298909448,
+        "f1_weighted": 0.6733156442739766
+      },
+      "mean_fold_macro_f1": 0.6858697829949338,
+      "std_fold_macro_f1": 0.0962891275532932,
+      "minimum_fold_macro_f1": 0.564102564102564,
+      "maximum_fold_macro_f1": 0.7974730583426236,
+      "class_order": [
+        "non",
+        "oui",
+        "sain"
+      ],
+      "confusion_matrix": [
+        [
+          45,
+          26,
+          9
+        ],
+        [
+          19,
+          57,
+          4
+        ],
+        [
+          7,
+          1,
+          36
+        ]
+      ],
+      "classification_report": {
+        "non": {
+          "precision": 0.6338028169014085,
+          "recall": 0.5625,
+          "f1-score": 0.5960264900662252,
+          "support": 80.0
+        },
+        "oui": {
+          "precision": 0.6785714285714286,
+          "recall": 0.7125,
+          "f1-score": 0.6951219512195121,
+          "support": 80.0
+        },
+        "sain": {
+          "precision": 0.7346938775510204,
+          "recall": 0.8181818181818182,
+          "f1-score": 0.7741935483870968,
+          "support": 44.0
+        },
+        "accuracy": 0.6764705882352942,
+        "macro avg": {
+          "precision": 0.6823560410079526,
+          "recall": 0.6977272727272728,
+          "f1-score": 0.6884473298909448,
+          "support": 204.0
+        },
+        "weighted avg": {
+          "precision": 0.6731199522062348,
+          "recall": 0.6764705882352942,
+          "f1-score": 0.6733156442739766,
+          "support": 204.0
+        }
+      },
+      "fold_metrics": [
+        {
+          "model": "random_forest",
+          "fold": 1,
+          "held_out_plot": "Couffouleux",
+          "train_count": 154,
+          "test_count": 50,
+          "inner_best_macro_f1": 0.7326383088115825,
+          "candidate_count": 36,
+          "accuracy": 0.58,
+          "balanced_accuracy": 0.5833333333333334,
+          "precision_macro": 0.6041666666666666,
+          "recall_macro": 0.5833333333333334,
+          "f1_macro": 0.564102564102564,
+          "f1_weighted": 0.5435897435897435
+        },
+        {
+          "model": "random_forest",
+          "fold": 2,
+          "held_out_plot": "DEVT",
+          "train_count": 154,
+          "test_count": 50,
+          "inner_best_macro_f1": 0.7326433574965656,
+          "candidate_count": 36,
+          "accuracy": 0.68,
+          "balanced_accuracy": 0.7333333333333334,
+          "precision_macro": 0.6938528138528138,
+          "recall_macro": 0.7333333333333334,
+          "f1_macro": 0.6868578255675031,
+          "f1_weighted": 0.6575627240143369
+        },
+        {
+          "model": "random_forest",
+          "fold": 3,
+          "held_out_plot": "LISLE SUR TARN",
+          "train_count": 169,
+          "test_count": 35,
+          "inner_best_macro_f1": 0.6589431644385764,
+          "candidate_count": 36,
+          "accuracy": 0.8,
+          "balanced_accuracy": 0.8055555555555557,
+          "precision_macro": 0.8029100529100529,
+          "recall_macro": 0.8055555555555557,
+          "f1_macro": 0.7974730583426236,
+          "f1_weighted": 0.7929288103201148
+        },
+        {
+          "model": "random_forest",
+          "fold": 4,
+          "held_out_plot": "Rabastens",
+          "train_count": 158,
+          "test_count": 46,
+          "inner_best_macro_f1": 0.7622650048077666,
+          "candidate_count": 36,
+          "accuracy": 0.6304347826086957,
+          "balanced_accuracy": 0.6055555555555555,
+          "precision_macro": 0.6459221369707303,
+          "recall_macro": 0.6055555555555555,
+          "f1_macro": 0.6205980066445183,
+          "f1_weighted": 0.6305936732630362
+        },
+        {
+          "model": "random_forest",
+          "fold": 5,
+          "held_out_plot": "Terral",
+          "train_count": 181,
+          "test_count": 23,
+          "inner_best_macro_f1": 0.7297443367039712,
+          "candidate_count": 36,
+          "accuracy": 0.782608695652174,
+          "balanced_accuracy": 0.7999999999999999,
+          "precision_macro": 0.8185185185185185,
+          "recall_macro": 0.7999999999999999,
+          "f1_macro": 0.7603174603174603,
+          "f1_weighted": 0.7784679089026916
+        }
+      ],
+      "runtime_seconds": 154.29
+    }
+  },
+  "highest_observed_macro_f1_model": "logistic_regression",
+  "raw_exact_duplicate_audit_completed": true,
+  "near_duplicate_audit_completed": false,
+  "biological_identity_verified": false,
+  "wavelength_vector_verified": false,
+  "calibration_verified": false,
+  "final_model_fitted": false,
+  "model_artifacts_exported": false,
+  "synthetic_data": false,
+  "evaluation_status": "exploratory",
+  "public_inference_eligible": false,
+  "runtime_seconds": 175.53
+}

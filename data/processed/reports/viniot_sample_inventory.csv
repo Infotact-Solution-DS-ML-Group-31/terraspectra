@@ -1,0 +1,206 @@
+image_id,candidate_specimen_id,original_label,plot,variety,spectral_observations,biological_identity_verified
+REFLECTANCE_2020-09-10_003,Fdga1,oui,Couffouleux,Gamay,4458,False
+REFLECTANCE_2020-09-10_004,Fdga2,oui,Couffouleux,Gamay,1417,False
+REFLECTANCE_2020-09-10_005,Fdga3,oui,Couffouleux,Gamay,2951,False
+REFLECTANCE_2020-09-10_006,Fdga4,oui,Couffouleux,Gamay,1901,False
+REFLECTANCE_2020-09-10_007,Fdga5,oui,Couffouleux,Gamay,2498,False
+REFLECTANCE_2020-09-10_008,Fdga6,oui,Couffouleux,Gamay,1699,False
+REFLECTANCE_2020-09-10_009,Fdga7,oui,Couffouleux,Gamay,1434,False
+REFLECTANCE_2020-09-10_010,Fdga8,oui,Couffouleux,Gamay,1933,False
+REFLECTANCE_2020-09-10_011,Fdga9,oui,Couffouleux,Gamay,4536,False
+REFLECTANCE_2020-09-10_012,Fdga10,oui,Couffouleux,Gamay,2063,False
+REFLECTANCE_2020-09-10_013,Okga1,sain,Couffouleux,Gamay,3886,False
+REFLECTANCE_2020-09-10_014,Okga2,sain,Couffouleux,Gamay,705,False
+REFLECTANCE_2020-09-10_015,Okga3,sain,Couffouleux,Gamay,971,False
+REFLECTANCE_2020-09-10_016,Okga4,sain,Couffouleux,Gamay,2763,False
+REFLECTANCE_2020-09-10_017,Okga5,sain,Couffouleux,Gamay,2446,False
+REFLECTANCE_2020-09-10_018,Noga1,non,Couffouleux,Gamay,4343,False
+REFLECTANCE_2020-09-10_019,Noga2,non,Couffouleux,Gamay,924,False
+REFLECTANCE_2020-09-10_020,Noga3,non,Couffouleux,Gamay,1381,False
+REFLECTANCE_2020-09-10_021,Noga4,non,Couffouleux,Gamay,1832,False
+REFLECTANCE_2020-09-10_022,Noga5,non,Couffouleux,Gamay,3927,False
+REFLECTANCE_2020-09-10_023,Noga6,non,Couffouleux,Gamay,2993,False
+REFLECTANCE_2020-09-10_024,Noga7,non,Couffouleux,Gamay,2715,False
+REFLECTANCE_2020-09-10_025,Noga8,non,Couffouleux,Gamay,3828,False
+REFLECTANCE_2020-09-10_026,Noga9,non,Couffouleux,Gamay,1632,False
+REFLECTANCE_2020-09-10_027,Noga10,non,Couffouleux,Gamay,1799,False
+REFLECTANCE_2020-09-10_028,Fdfe1,oui,Couffouleux,Fer,2044,False
+REFLECTANCE_2020-09-10_029,Fdfe2,oui,Couffouleux,Fer,1618,False
+REFLECTANCE_2020-09-10_030,Fdfe3,oui,Couffouleux,Fer,2402,False
+REFLECTANCE_2020-09-10_031,Fdfe4,oui,Couffouleux,Fer,2421,False
+REFLECTANCE_2020-09-10_032,Fdfe5,oui,Couffouleux,Fer,2846,False
+REFLECTANCE_2020-09-10_033,Fdfe6,oui,Couffouleux,Fer,3835,False
+REFLECTANCE_2020-09-10_034,Fdfe7,oui,Couffouleux,Fer,1209,False
+REFLECTANCE_2020-09-10_035,Fdfe8,oui,Couffouleux,Fer,2473,False
+REFLECTANCE_2020-09-10_036,Fdfe9,oui,Couffouleux,Fer,2073,False
+REFLECTANCE_2020-09-10_037,Fdfe10,oui,Couffouleux,Fer,3026,False
+REFLECTANCE_2020-09-10_038,Okfe1,sain,Couffouleux,Fer,2169,False
+REFLECTANCE_2020-09-10_039,Okfe2,sain,Couffouleux,Fer,3377,False
+REFLECTANCE_2020-09-10_040,Okfe3,sain,Couffouleux,Fer,982,False
+REFLECTANCE_2020-09-10_041,Okfe4,sain,Couffouleux,Fer,2660,False
+REFLECTANCE_2020-09-10_042,Okfe5,sain,Couffouleux,Fer,4699,False
+REFLECTANCE_2020-09-10_043,Nofe1,non,Couffouleux,Fer,2036,False
+REFLECTANCE_2020-09-10_044,Nofe2,non,Couffouleux,Fer,1705,False
+REFLECTANCE_2020-09-10_045,Nofe3,non,Couffouleux,Fer,3439,False
+REFLECTANCE_2020-09-10_046,Nofe4,non,Couffouleux,Fer,2015,False
+REFLECTANCE_2020-09-10_047,Nofe5,non,Couffouleux,Fer,1810,False
+REFLECTANCE_2020-09-10_048,Nofe6,non,Couffouleux,Fer,2969,False
+REFLECTANCE_2020-09-10_049,Nofe7,non,Couffouleux,Fer,1792,False
+REFLECTANCE_2020-09-10_050,Nofe8,non,Couffouleux,Fer,1710,False
+REFLECTANCE_2020-09-10_051,Nofe9,non,Couffouleux,Fer,3675,False
+REFLECTANCE_2020-09-10_052,Nofe10,non,Couffouleux,Fer,2244,False
+REFLECTANCE_2020-09-10_053,Fddu1,oui,Rabastens,Duras,1872,False
+REFLECTANCE_2020-09-10_054,Fddu2,oui,Rabastens,Duras,2037,False
+REFLECTANCE_2020-09-10_055,Fddu3,oui,Rabastens,Duras,1665,False
+REFLECTANCE_2020-09-10_056,Fddu4,oui,Rabastens,Duras,2736,False
+REFLECTANCE_2020-09-10_057,Fddu5,oui,Rabastens,Duras,1045,False
+REFLECTANCE_2020-09-10_058,Fddu6,oui,Rabastens,Duras,2047,False
+REFLECTANCE_2020-09-10_059,Fddu7,oui,Rabastens,Duras,1448,False
+REFLECTANCE_2020-09-10_060,Fddu8,oui,Rabastens,Duras,1690,False
+REFLECTANCE_2020-09-10_061,Fddu9,oui,Rabastens,Duras,1031,False
+REFLECTANCE_2020-09-10_062,Okdu1,sain,Rabastens,Duras,2564,False
+REFLECTANCE_2020-09-10_063,Okdu2,sain,Rabastens,Duras,3817,False
+REFLECTANCE_2020-09-10_064,Okdu3,sain,Rabastens,Duras,3776,False
+REFLECTANCE_2020-09-10_065,Nodu1,non,Rabastens,Duras,3055,False
+REFLECTANCE_2020-09-10_066,Nodu2,non,Rabastens,Duras,956,False
+REFLECTANCE_2020-09-10_067,Nodu3,non,Rabastens,Duras,2912,False
+REFLECTANCE_2020-09-10_068,Nodu4,non,Rabastens,Duras,3450,False
+REFLECTANCE_2020-09-10_069,Nodu5,non,Rabastens,Duras,2077,False
+REFLECTANCE_2020-09-10_070,Nodu6,non,Rabastens,Duras,925,False
+REFLECTANCE_2020-09-10_071,Nodu7,non,Rabastens,Duras,2915,False
+REFLECTANCE_2020-09-10_072,Nodu8,non,Rabastens,Duras,675,False
+REFLECTANCE_2020-09-10_073,Nodu9,non,Rabastens,Duras,2628,False
+REFLECTANCE_2020-09-10_074,Nodu10,non,Rabastens,Duras,2498,False
+REFLECTANCE_2020-09-10_075,Fdga11,oui,Rabastens,Gamay,2116,False
+REFLECTANCE_2020-09-10_076,Fdga12,oui,Rabastens,Gamay,1405,False
+REFLECTANCE_2020-09-10_077,Fdga13,oui,Rabastens,Gamay,1848,False
+REFLECTANCE_2020-09-10_078,Fdga14,oui,Rabastens,Gamay,1667,False
+REFLECTANCE_2020-09-10_079,Fdga15,oui,Rabastens,Gamay,935,False
+REFLECTANCE_2020-09-10_080,Fdga16,oui,Rabastens,Gamay,3042,False
+REFLECTANCE_2020-09-10_081,Fdga17,oui,Rabastens,Gamay,2851,False
+REFLECTANCE_2020-09-10_082,Fdga18,oui,Rabastens,Gamay,1626,False
+REFLECTANCE_2020-09-10_083,Fdga19,oui,Rabastens,Gamay,1881,False
+REFLECTANCE_2020-09-10_084,Okga6,sain,Rabastens,Gamay,2271,False
+REFLECTANCE_2020-09-10_085,Okga7,sain,Rabastens,Gamay,1722,False
+REFLECTANCE_2020-09-10_086,Okga8,sain,Rabastens,Gamay,3882,False
+REFLECTANCE_2020-09-10_087,Okga9,sain,Rabastens,Gamay,3238,False
+REFLECTANCE_2020-09-10_088,Okga10,sain,Rabastens,Gamay,2382,False
+REFLECTANCE_2020-09-10_089,Noga11,non,Rabastens,Gamay,2465,False
+REFLECTANCE_2020-09-10_090,Noga11,non,Rabastens,Gamay,1998,False
+REFLECTANCE_2020-09-10_091,Noga12,non,Rabastens,Gamay,1857,False
+REFLECTANCE_2020-09-10_092,Noga13,non,Rabastens,Gamay,2137,False
+REFLECTANCE_2020-09-10_093,Noga14,non,Rabastens,Gamay,1240,False
+REFLECTANCE_2020-09-10_094,Noga15,non,Rabastens,Gamay,1594,False
+REFLECTANCE_2020-09-10_095,Noga16,non,Rabastens,Gamay,1976,False
+REFLECTANCE_2020-09-10_096,Noga17,non,Rabastens,Gamay,1101,False
+REFLECTANCE_2020-09-10_097,Noga18,non,Rabastens,Gamay,1206,False
+REFLECTANCE_2020-09-10_098,Noga19,non,Rabastens,Gamay,2801,False
+REFLECTANCE_2020-09-10_099,Noga20,non,Rabastens,Gamay,1564,False
+REFLECTANCE_2020-09-10_101,Fdco1,oui,Terral,Colombard,3392,False
+REFLECTANCE_2020-09-10_102,Fdco2,oui,Terral,Colombard,2175,False
+REFLECTANCE_2020-09-10_103,Fdco3,oui,Terral,Colombard,3656,False
+REFLECTANCE_2020-09-10_104,Fdco4,oui,Terral,Colombard,2758,False
+REFLECTANCE_2020-09-10_105,Fdco5,oui,Terral,Colombard,1795,False
+REFLECTANCE_2020-09-10_106,Fdco6,oui,Terral,Colombard,3568,False
+REFLECTANCE_2020-09-10_107,Fdco7,oui,Terral,Colombard,2900,False
+REFLECTANCE_2020-09-10_109,Fdco8,oui,Terral,Colombard,5181,False
+REFLECTANCE_2020-09-10_110,Fdco9,oui,Terral,Colombard,4963,False
+REFLECTANCE_2020-09-10_111,Fdco10,oui,Terral,Colombard,2122,False
+REFLECTANCE_2020-09-10_112,Okco1,sain,Terral,Colombard,1680,False
+REFLECTANCE_2020-09-10_113,Okco2,sain,Terral,Colombard,2281,False
+REFLECTANCE_2020-09-10_114,Okco3,sain,Terral,Colombard,3208,False
+REFLECTANCE_2020-09-10_115,Okco4,sain,Terral,Colombard,3193,False
+REFLECTANCE_2020-09-10_116,Okco5,sain,Terral,Colombard,1579,False
+REFLECTANCE_2020-09-10_117,Noco1,non,Terral,Colombard,3936,False
+REFLECTANCE_2020-09-10_118,Noco2,non,Terral,Colombard,1216,False
+REFLECTANCE_2020-09-10_119,Noco3,non,Terral,Colombard,1311,False
+REFLECTANCE_2020-09-10_120,Noco4,non,Terral,Colombard,1428,False
+REFLECTANCE_2020-09-10_121,Noco5,non,Terral,Colombard,2517,False
+REFLECTANCE_2020-09-10_122,Noco6,non,Terral,Colombard,1527,False
+REFLECTANCE_2020-09-10_123,Noco7,non,Terral,Colombard,2094,False
+REFLECTANCE_2020-09-10_124,Noco8,non,Terral,Colombard,4132,False
+REFLECTANCE_2020-09-11_001,Fdll1,oui,DEVT,Loin de l'œil,2860,False
+REFLECTANCE_2020-09-11_002,Fdll2,oui,DEVT,Loin de l'œil,1211,False
+REFLECTANCE_2020-09-11_003,Fdll3,oui,DEVT,Loin de l'œil,2853,False
+REFLECTANCE_2020-09-11_004,Fdll4,oui,DEVT,Loin de l'œil,1405,False
+REFLECTANCE_2020-09-11_005,Fdll5,oui,DEVT,Loin de l'œil,4274,False
+REFLECTANCE_2020-09-11_006,Fdll6,oui,DEVT,Loin de l'œil,1593,False
+REFLECTANCE_2020-09-11_007,Fdll7,oui,DEVT,Loin de l'œil,1037,False
+REFLECTANCE_2020-09-11_008,Fdll8,oui,DEVT,Loin de l'œil,1731,False
+REFLECTANCE_2020-09-11_009,Fdll9,oui,DEVT,Loin de l'œil,1440,False
+REFLECTANCE_2020-09-11_010,Fdll10,oui,DEVT,Loin de l'œil,507,False
+REFLECTANCE_2020-09-11_011,Fdmz1,oui,DEVT,Mauzac,455,False
+REFLECTANCE_2020-09-11_012,Fdmz2,oui,DEVT,Mauzac,1936,False
+REFLECTANCE_2020-09-11_013,Fdmz3,oui,DEVT,Mauzac,1607,False
+REFLECTANCE_2020-09-11_014,Fdmz4,oui,DEVT,Mauzac,1273,False
+REFLECTANCE_2020-09-11_015,Fdmz5,oui,DEVT,Mauzac,247,False
+REFLECTANCE_2020-09-11_016,Fdmz6,oui,DEVT,Mauzac,785,False
+REFLECTANCE_2020-09-11_017,Fdmz7,oui,DEVT,Mauzac,504,False
+REFLECTANCE_2020-09-11_018,Fdmz8,oui,DEVT,Mauzac,257,False
+REFLECTANCE_2020-09-11_019,Fdmz9,oui,DEVT,Mauzac,323,False
+REFLECTANCE_2020-09-11_020,Fdmz10,oui,DEVT,Mauzac,326,False
+REFLECTANCE_2020-09-14_002,Okll1,sain,DEVT,Loin de l'œil,3034,False
+REFLECTANCE_2020-09-14_003,Okll2,sain,DEVT,Loin de l'œil,2011,False
+REFLECTANCE_2020-09-14_004,Okll3,sain,DEVT,Loin de l'œil,1570,False
+REFLECTANCE_2020-09-14_005,Okll4,sain,DEVT,Loin de l'œil,956,False
+REFLECTANCE_2020-09-14_006,Okll5,sain,DEVT,Loin de l'œil,4055,False
+REFLECTANCE_2020-09-14_007,Noll1,non,DEVT,Loin de l'œil,554,False
+REFLECTANCE_2020-09-14_008,Noll2,non,DEVT,Loin de l'œil,2247,False
+REFLECTANCE_2020-09-14_009,Noll3,non,DEVT,Loin de l'œil,1510,False
+REFLECTANCE_2020-09-14_010,Noll4,non,DEVT,Loin de l'œil,655,False
+REFLECTANCE_2020-09-14_011,Noll5,non,DEVT,Loin de l'œil,1552,False
+REFLECTANCE_2020-09-14_012,Noll6,non,DEVT,Loin de l'œil,1339,False
+REFLECTANCE_2020-09-14_013,Noll7,non,DEVT,Loin de l'œil,738,False
+REFLECTANCE_2020-09-14_014,Noll8,non,DEVT,Loin de l'œil,3386,False
+REFLECTANCE_2020-09-14_015,Noll9,non,DEVT,Loin de l'œil,1660,False
+REFLECTANCE_2020-09-14_016,Noll10,non,DEVT,Loin de l'œil,109,False
+REFLECTANCE_2020-09-14_017,Okmz1,sain,DEVT,Mauzac,3151,False
+REFLECTANCE_2020-09-14_018,Okmz2,sain,DEVT,Mauzac,1027,False
+REFLECTANCE_2020-09-14_019,Okmz3,sain,DEVT,Mauzac,1262,False
+REFLECTANCE_2020-09-14_020,Okmz4,sain,DEVT,Mauzac,1216,False
+REFLECTANCE_2020-09-14_021,Okmz5,sain,DEVT,Mauzac,989,False
+REFLECTANCE_2020-09-14_022,Nomz1,non,DEVT,Mauzac,566,False
+REFLECTANCE_2020-09-14_023,Nomz2,non,DEVT,Mauzac,365,False
+REFLECTANCE_2020-09-14_024,Nomz3,non,DEVT,Mauzac,599,False
+REFLECTANCE_2020-09-14_025,Nomz4,non,DEVT,Mauzac,1191,False
+REFLECTANCE_2020-09-14_026,Nomz5,non,DEVT,Mauzac,1223,False
+REFLECTANCE_2020-09-14_027,Nomz6,non,DEVT,Mauzac,506,False
+REFLECTANCE_2020-09-14_028,Nomz7,non,DEVT,Mauzac,887,False
+REFLECTANCE_2020-09-14_029,Nomz8,non,DEVT,Mauzac,1550,False
+REFLECTANCE_2020-09-14_030,Nomz9,non,DEVT,Mauzac,228,False
+REFLECTANCE_2020-09-14_031,Nomz10,non,DEVT,Mauzac,48,False
+REFLECTANCE_2020-10-02_001,Fdch1,oui,LISLE SUR TARN,Chardonnay,872,False
+REFLECTANCE_2020-10-02_002,Fdch2,oui,LISLE SUR TARN,Chardonnay,549,False
+REFLECTANCE_2020-10-02_003,Fdch3,oui,LISLE SUR TARN,Chardonnay,794,False
+REFLECTANCE_2020-10-02_004,Fdch4,oui,LISLE SUR TARN,Chardonnay,798,False
+REFLECTANCE_2020-10-02_005,Fdch5,oui,LISLE SUR TARN,Chardonnay,1374,False
+REFLECTANCE_2020-10-02_006,Fdch6,oui,LISLE SUR TARN,Chardonnay,774,False
+REFLECTANCE_2020-10-02_007,Fdch7,oui,LISLE SUR TARN,Chardonnay,865,False
+REFLECTANCE_2020-10-02_008,Fdch8,oui,LISLE SUR TARN,Chardonnay,1496,False
+REFLECTANCE_2020-10-02_009,Fdch9,oui,LISLE SUR TARN,Chardonnay,980,False
+REFLECTANCE_2020-10-02_010,Fdch10,oui,LISLE SUR TARN,Chardonnay,838,False
+REFLECTANCE_2020-10-02_011,Fdch11,oui,LISLE SUR TARN,Chardonnay,1959,False
+REFLECTANCE_2020-10-02_012,Fdch12,oui,LISLE SUR TARN,Chardonnay,726,False
+REFLECTANCE_2020-10-02_013,Okch1,sain,LISLE SUR TARN,Chardonnay,2791,False
+REFLECTANCE_2020-10-02_014,Okch2,sain,LISLE SUR TARN,Chardonnay,5183,False
+REFLECTANCE_2020-10-02_015,Okch3,sain,LISLE SUR TARN,Chardonnay,3722,False
+REFLECTANCE_2020-10-02_016,Okch4,sain,LISLE SUR TARN,Chardonnay,2695,False
+REFLECTANCE_2020-10-02_017,Okch5,sain,LISLE SUR TARN,Chardonnay,4787,False
+REFLECTANCE_2020-10-02_018,Okch6,sain,LISLE SUR TARN,Chardonnay,4090,False
+REFLECTANCE_2020-10-02_019,Okch7,sain,LISLE SUR TARN,Chardonnay,2282,False
+REFLECTANCE_2020-10-02_020,Okch8,sain,LISLE SUR TARN,Chardonnay,2596,False
+REFLECTANCE_2020-10-02_021,Okch9,sain,LISLE SUR TARN,Chardonnay,5032,False
+REFLECTANCE_2020-10-02_022,Okch10,sain,LISLE SUR TARN,Chardonnay,3523,False
+REFLECTANCE_2020-10-02_023,Okch11,sain,LISLE SUR TARN,Chardonnay,3770,False
+REFLECTANCE_2020-10-02_024,Noch1,non,LISLE SUR TARN,Chardonnay,1336,False
+REFLECTANCE_2020-10-02_025,Noch2,non,LISLE SUR TARN,Chardonnay,555,False
+REFLECTANCE_2020-10-02_026,Noch3,non,LISLE SUR TARN,Chardonnay,2404,False
+REFLECTANCE_2020-10-02_027,Noch4,non,LISLE SUR TARN,Chardonnay,1085,False
+REFLECTANCE_2020-10-02_028,Noch5,non,LISLE SUR TARN,Chardonnay,2571,False
+REFLECTANCE_2020-10-02_029,Noch6,non,LISLE SUR TARN,Chardonnay,3927,False
+REFLECTANCE_2020-10-02_030,Noch7,non,LISLE SUR TARN,Chardonnay,3853,False
+REFLECTANCE_2020-10-02_031,Noch8,non,LISLE SUR TARN,Chardonnay,1476,False
+REFLECTANCE_2020-10-02_032,Noch9,non,LISLE SUR TARN,Chardonnay,1539,False
+REFLECTANCE_2020-10-02_033,Noch10,non,LISLE SUR TARN,Chardonnay,1578,False
+REFLECTANCE_2020-10-02_034,Noch11,non,LISLE SUR TARN,Chardonnay,2554,False
+REFLECTANCE_2020-10-02_035,Noch12,non,LISLE SUR TARN,Chardonnay,165,False

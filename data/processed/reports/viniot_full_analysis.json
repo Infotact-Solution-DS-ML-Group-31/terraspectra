@@ -1,0 +1,510 @@
+{
+  "dataset": "VINIoT grapevine spectral dataset",
+  "source_doi": "10.17632/b33r2dzng8.1",
+  "file_encoding": "cp1252",
+  "file_size_bytes": 1607923870,
+  "total_rows": 425847,
+  "total_columns": 212,
+  "candidate_spectral_band_count": 204,
+  "spectral_columns": [
+    "Var9",
+    "Var10",
+    "Var11",
+    "Var12",
+    "Var13",
+    "Var14",
+    "Var15",
+    "Var16",
+    "Var17",
+    "Var18",
+    "Var19",
+    "Var20",
+    "Var21",
+    "Var22",
+    "Var23",
+    "Var24",
+    "Var25",
+    "Var26",
+    "Var27",
+    "Var28",
+    "Var29",
+    "Var30",
+    "Var31",
+    "Var32",
+    "Var33",
+    "Var34",
+    "Var35",
+    "Var36",
+    "Var37",
+    "Var38",
+    "Var39",
+    "Var40",
+    "Var41",
+    "Var42",
+    "Var43",
+    "Var44",
+    "Var45",
+    "Var46",
+    "Var47",
+    "Var48",
+    "Var49",
+    "Var50",
+    "Var51",
+    "Var52",
+    "Var53",
+    "Var54",
+    "Var55",
+    "Var56",
+    "Var57",
+    "Var58",
+    "Var59",
+    "Var60",
+    "Var61",
+    "Var62",
+    "Var63",
+    "Var64",
+    "Var65",
+    "Var66",
+    "Var67",
+    "Var68",
+    "Var69",
+    "Var70",
+    "Var71",
+    "Var72",
+    "Var73",
+    "Var74",
+    "Var75",
+    "Var76",
+    "Var77",
+    "Var78",
+    "Var79",
+    "Var80",
+    "Var81",
+    "Var82",
+    "Var83",
+    "Var84",
+    "Var85",
+    "Var86",
+    "Var87",
+    "Var88",
+    "Var89",
+    "Var90",
+    "Var91",
+    "Var92",
+    "Var93",
+    "Var94",
+    "Var95",
+    "Var96",
+    "Var97",
+    "Var98",
+    "Var99",
+    "Var100",
+    "Var101",
+    "Var102",
+    "Var103",
+    "Var104",
+    "Var105",
+    "Var106",
+    "Var107",
+    "Var108",
+    "Var109",
+    "Var110",
+    "Var111",
+    "Var112",
+    "Var113",
+    "Var114",
+    "Var115",
+    "Var116",
+    "Var117",
+    "Var118",
+    "Var119",
+    "Var120",
+    "Var121",
+    "Var122",
+    "Var123",
+    "Var124",
+    "Var125",
+    "Var126",
+    "Var127",
+    "Var128",
+    "Var129",
+    "Var130",
+    "Var131",
+    "Var132",
+    "Var133",
+    "Var134",
+    "Var135",
+    "Var136",
+    "Var137",
+    "Var138",
+    "Var139",
+    "Var140",
+    "Var141",
+    "Var142",
+    "Var143",
+    "Var144",
+    "Var145",
+    "Var146",
+    "Var147",
+    "Var148",
+    "Var149",
+    "Var150",
+    "Var151",
+    "Var152",
+    "Var153",
+    "Var154",
+    "Var155",
+    "Var156",
+    "Var157",
+    "Var158",
+    "Var159",
+    "Var160",
+    "Var161",
+    "Var162",
+    "Var163",
+    "Var164",
+    "Var165",
+    "Var166",
+    "Var167",
+    "Var168",
+    "Var169",
+    "Var170",
+    "Var171",
+    "Var172",
+    "Var173",
+    "Var174",
+    "Var175",
+    "Var176",
+    "Var177",
+    "Var178",
+    "Var179",
+    "Var180",
+    "Var181",
+    "Var182",
+    "Var183",
+    "Var184",
+    "Var185",
+    "Var186",
+    "Var187",
+    "Var188",
+    "Var189",
+    "Var190",
+    "Var191",
+    "Var192",
+    "Var193",
+    "Var194",
+    "Var195",
+    "Var196",
+    "Var197",
+    "Var198",
+    "Var199",
+    "Var200",
+    "Var201",
+    "Var202",
+    "Var203",
+    "Var204",
+    "Var205",
+    "Var206",
+    "Var207",
+    "Var208",
+    "Var209",
+    "Var210",
+    "Var211",
+    "Var212"
+  ],
+  "wavelength_vector_verified": false,
+  "measurement_units_verified": false,
+  "calibration_verified": false,
+  "valid_spectral_rows": 425847,
+  "invalid_spectral_rows": 0,
+  "missing_spectral_cells": 0,
+  "infinite_spectral_cells": 0,
+  "spectral_minimum": -0.00559646850061635,
+  "spectral_maximum": 1.35856697372647,
+  "finite_spectral_values": 86872788,
+  "negative_spectral_values": 58,
+  "spectral_values_above_one": 669763,
+  "missing_metadata": {
+    "Var1": 0,
+    "Var2": 0,
+    "flavescenceDor": 0,
+    "parcelle": 0,
+    "cepage": 0,
+    "chL": 165,
+    "flav": 165,
+    "nbi": 165
+  },
+  "class_distribution": {
+    "non": {
+      "spectral_observations": 152916,
+      "unique_image_ids": 81,
+      "unique_candidate_specimen_ids": 80,
+      "plots": [
+        "Couffouleux",
+        "DEVT",
+        "LISLE SUR TARN",
+        "Rabastens",
+        "Terral"
+      ],
+      "varieties": [
+        "Chardonnay",
+        "Colombard",
+        "Duras",
+        "Fer",
+        "Gamay",
+        "Loin de l'\u0153il",
+        "Mauzac"
+      ]
+    },
+    "oui": {
+      "spectral_observations": 152938,
+      "unique_image_ids": 80,
+      "unique_candidate_specimen_ids": 80,
+      "plots": [
+        "Couffouleux",
+        "DEVT",
+        "LISLE SUR TARN",
+        "Rabastens",
+        "Terral"
+      ],
+      "varieties": [
+        "Chardonnay",
+        "Colombard",
+        "Duras",
+        "Fer",
+        "Gamay",
+        "Loin de l'\u0153il",
+        "Mauzac"
+      ]
+    },
+    "sain": {
+      "spectral_observations": 119993,
+      "unique_image_ids": 44,
+      "unique_candidate_specimen_ids": 44,
+      "plots": [
+        "Couffouleux",
+        "DEVT",
+        "LISLE SUR TARN",
+        "Rabastens",
+        "Terral"
+      ],
+      "varieties": [
+        "Chardonnay",
+        "Colombard",
+        "Duras",
+        "Fer",
+        "Gamay",
+        "Loin de l'\u0153il",
+        "Mauzac"
+      ]
+    }
+  },
+  "unique_image_ids": 205,
+  "unique_candidate_specimen_ids": 204,
+  "unique_plots": 5,
+  "unique_varieties": 7,
+  "candidate_acquisition_dates": {
+    "2020-09-10": 283500,
+    "2020-09-11": 26624,
+    "2020-09-14": 40184,
+    "2020-10-02": 75539
+  },
+  "image_label_conflicts": {},
+  "specimen_label_conflicts": {},
+  "specimens_with_multiple_images": {
+    "Noga11": [
+      "REFLECTANCE_2020-09-10_089",
+      "REFLECTANCE_2020-09-10_090"
+    ]
+  },
+  "specimens_with_multiple_plots": {},
+  "images_with_multiple_specimens": {},
+  "label_plot_distribution": [
+    {
+      "label": "non",
+      "plot": "Couffouleux",
+      "spectral_observations": 48769
+    },
+    {
+      "label": "non",
+      "plot": "DEVT",
+      "spectral_observations": 20913
+    },
+    {
+      "label": "non",
+      "plot": "LISLE SUR TARN",
+      "spectral_observations": 23043
+    },
+    {
+      "label": "non",
+      "plot": "Rabastens",
+      "spectral_observations": 42030
+    },
+    {
+      "label": "non",
+      "plot": "Terral",
+      "spectral_observations": 18161
+    },
+    {
+      "label": "oui",
+      "plot": "Couffouleux",
+      "spectral_observations": 48837
+    },
+    {
+      "label": "oui",
+      "plot": "DEVT",
+      "spectral_observations": 26624
+    },
+    {
+      "label": "oui",
+      "plot": "LISLE SUR TARN",
+      "spectral_observations": 12025
+    },
+    {
+      "label": "oui",
+      "plot": "Rabastens",
+      "spectral_observations": 32942
+    },
+    {
+      "label": "oui",
+      "plot": "Terral",
+      "spectral_observations": 32510
+    },
+    {
+      "label": "sain",
+      "plot": "Couffouleux",
+      "spectral_observations": 24658
+    },
+    {
+      "label": "sain",
+      "plot": "DEVT",
+      "spectral_observations": 19271
+    },
+    {
+      "label": "sain",
+      "plot": "LISLE SUR TARN",
+      "spectral_observations": 40471
+    },
+    {
+      "label": "sain",
+      "plot": "Rabastens",
+      "spectral_observations": 23652
+    },
+    {
+      "label": "sain",
+      "plot": "Terral",
+      "spectral_observations": 11941
+    }
+  ],
+  "label_variety_distribution": [
+    {
+      "label": "non",
+      "variety": "Chardonnay",
+      "spectral_observations": 23043
+    },
+    {
+      "label": "non",
+      "variety": "Colombard",
+      "spectral_observations": 18161
+    },
+    {
+      "label": "non",
+      "variety": "Duras",
+      "spectral_observations": 22091
+    },
+    {
+      "label": "non",
+      "variety": "Fer",
+      "spectral_observations": 23395
+    },
+    {
+      "label": "non",
+      "variety": "Gamay",
+      "spectral_observations": 45313
+    },
+    {
+      "label": "non",
+      "variety": "Loin de l'\u0153il",
+      "spectral_observations": 13750
+    },
+    {
+      "label": "non",
+      "variety": "Mauzac",
+      "spectral_observations": 7163
+    },
+    {
+      "label": "oui",
+      "variety": "Chardonnay",
+      "spectral_observations": 12025
+    },
+    {
+      "label": "oui",
+      "variety": "Colombard",
+      "spectral_observations": 32510
+    },
+    {
+      "label": "oui",
+      "variety": "Duras",
+      "spectral_observations": 15571
+    },
+    {
+      "label": "oui",
+      "variety": "Fer",
+      "spectral_observations": 23947
+    },
+    {
+      "label": "oui",
+      "variety": "Gamay",
+      "spectral_observations": 42261
+    },
+    {
+      "label": "oui",
+      "variety": "Loin de l'\u0153il",
+      "spectral_observations": 18911
+    },
+    {
+      "label": "oui",
+      "variety": "Mauzac",
+      "spectral_observations": 7713
+    },
+    {
+      "label": "sain",
+      "variety": "Chardonnay",
+      "spectral_observations": 40471
+    },
+    {
+      "label": "sain",
+      "variety": "Colombard",
+      "spectral_observations": 11941
+    },
+    {
+      "label": "sain",
+      "variety": "Duras",
+      "spectral_observations": 10157
+    },
+    {
+      "label": "sain",
+      "variety": "Fer",
+      "spectral_observations": 13887
+    },
+    {
+      "label": "sain",
+      "variety": "Gamay",
+      "spectral_observations": 24266
+    },
+    {
+      "label": "sain",
+      "variety": "Loin de l'\u0153il",
+      "spectral_observations": 11626
+    },
+    {
+      "label": "sain",
+      "variety": "Mauzac",
+      "spectral_observations": 7645
+    }
+  ],
+  "full_duplicate_content_audit_performed": false,
+  "biological_group_identity_verified": false,
+  "training_readiness": "UNKNOWN",
+  "runtime_seconds": 15.41
+}

@@ -1,0 +1,817 @@
+model,fold,specimen_id,plot,variety,actual_label,predicted_label,correct
+dummy_classifier,1,Fdfe1,Couffouleux,Fer,oui,non,False
+dummy_classifier,1,Fdfe10,Couffouleux,Fer,oui,non,False
+dummy_classifier,1,Fdfe2,Couffouleux,Fer,oui,non,False
+dummy_classifier,1,Fdfe3,Couffouleux,Fer,oui,non,False
+dummy_classifier,1,Fdfe4,Couffouleux,Fer,oui,non,False
+dummy_classifier,1,Fdfe5,Couffouleux,Fer,oui,non,False
+dummy_classifier,1,Fdfe6,Couffouleux,Fer,oui,non,False
+dummy_classifier,1,Fdfe7,Couffouleux,Fer,oui,non,False
+dummy_classifier,1,Fdfe8,Couffouleux,Fer,oui,non,False
+dummy_classifier,1,Fdfe9,Couffouleux,Fer,oui,non,False
+dummy_classifier,1,Fdga1,Couffouleux,Gamay,oui,non,False
+dummy_classifier,1,Fdga10,Couffouleux,Gamay,oui,non,False
+dummy_classifier,1,Fdga2,Couffouleux,Gamay,oui,non,False
+dummy_classifier,1,Fdga3,Couffouleux,Gamay,oui,non,False
+dummy_classifier,1,Fdga4,Couffouleux,Gamay,oui,non,False
+dummy_classifier,1,Fdga5,Couffouleux,Gamay,oui,non,False
+dummy_classifier,1,Fdga6,Couffouleux,Gamay,oui,non,False
+dummy_classifier,1,Fdga7,Couffouleux,Gamay,oui,non,False
+dummy_classifier,1,Fdga8,Couffouleux,Gamay,oui,non,False
+dummy_classifier,1,Fdga9,Couffouleux,Gamay,oui,non,False
+dummy_classifier,1,Nofe1,Couffouleux,Fer,non,non,True
+dummy_classifier,1,Nofe10,Couffouleux,Fer,non,non,True
+dummy_classifier,1,Nofe2,Couffouleux,Fer,non,non,True
+dummy_classifier,1,Nofe3,Couffouleux,Fer,non,non,True
+dummy_classifier,1,Nofe4,Couffouleux,Fer,non,non,True
+dummy_classifier,1,Nofe5,Couffouleux,Fer,non,non,True
+dummy_classifier,1,Nofe6,Couffouleux,Fer,non,non,True
+dummy_classifier,1,Nofe7,Couffouleux,Fer,non,non,True
+dummy_classifier,1,Nofe8,Couffouleux,Fer,non,non,True
+dummy_classifier,1,Nofe9,Couffouleux,Fer,non,non,True
+dummy_classifier,1,Noga1,Couffouleux,Gamay,non,non,True
+dummy_classifier,1,Noga10,Couffouleux,Gamay,non,non,True
+dummy_classifier,1,Noga2,Couffouleux,Gamay,non,non,True
+dummy_classifier,1,Noga3,Couffouleux,Gamay,non,non,True
+dummy_classifier,1,Noga4,Couffouleux,Gamay,non,non,True
+dummy_classifier,1,Noga5,Couffouleux,Gamay,non,non,True
+dummy_classifier,1,Noga6,Couffouleux,Gamay,non,non,True
+dummy_classifier,1,Noga7,Couffouleux,Gamay,non,non,True
+dummy_classifier,1,Noga8,Couffouleux,Gamay,non,non,True
+dummy_classifier,1,Noga9,Couffouleux,Gamay,non,non,True
+dummy_classifier,1,Okfe1,Couffouleux,Fer,sain,non,False
+dummy_classifier,1,Okfe2,Couffouleux,Fer,sain,non,False
+dummy_classifier,1,Okfe3,Couffouleux,Fer,sain,non,False
+dummy_classifier,1,Okfe4,Couffouleux,Fer,sain,non,False
+dummy_classifier,1,Okfe5,Couffouleux,Fer,sain,non,False
+dummy_classifier,1,Okga1,Couffouleux,Gamay,sain,non,False
+dummy_classifier,1,Okga2,Couffouleux,Gamay,sain,non,False
+dummy_classifier,1,Okga3,Couffouleux,Gamay,sain,non,False
+dummy_classifier,1,Okga4,Couffouleux,Gamay,sain,non,False
+dummy_classifier,1,Okga5,Couffouleux,Gamay,sain,non,False
+dummy_classifier,2,Fdll1,DEVT,Loin de l'œil,oui,non,False
+dummy_classifier,2,Fdll10,DEVT,Loin de l'œil,oui,non,False
+dummy_classifier,2,Fdll2,DEVT,Loin de l'œil,oui,non,False
+dummy_classifier,2,Fdll3,DEVT,Loin de l'œil,oui,non,False
+dummy_classifier,2,Fdll4,DEVT,Loin de l'œil,oui,non,False
+dummy_classifier,2,Fdll5,DEVT,Loin de l'œil,oui,non,False
+dummy_classifier,2,Fdll6,DEVT,Loin de l'œil,oui,non,False
+dummy_classifier,2,Fdll7,DEVT,Loin de l'œil,oui,non,False
+dummy_classifier,2,Fdll8,DEVT,Loin de l'œil,oui,non,False
+dummy_classifier,2,Fdll9,DEVT,Loin de l'œil,oui,non,False
+dummy_classifier,2,Fdmz1,DEVT,Mauzac,oui,non,False
+dummy_classifier,2,Fdmz10,DEVT,Mauzac,oui,non,False
+dummy_classifier,2,Fdmz2,DEVT,Mauzac,oui,non,False
+dummy_classifier,2,Fdmz3,DEVT,Mauzac,oui,non,False
+dummy_classifier,2,Fdmz4,DEVT,Mauzac,oui,non,False
+dummy_classifier,2,Fdmz5,DEVT,Mauzac,oui,non,False
+dummy_classifier,2,Fdmz6,DEVT,Mauzac,oui,non,False
+dummy_classifier,2,Fdmz7,DEVT,Mauzac,oui,non,False
+dummy_classifier,2,Fdmz8,DEVT,Mauzac,oui,non,False
+dummy_classifier,2,Fdmz9,DEVT,Mauzac,oui,non,False
+dummy_classifier,2,Noll1,DEVT,Loin de l'œil,non,non,True
+dummy_classifier,2,Noll10,DEVT,Loin de l'œil,non,non,True
+dummy_classifier,2,Noll2,DEVT,Loin de l'œil,non,non,True
+dummy_classifier,2,Noll3,DEVT,Loin de l'œil,non,non,True
+dummy_classifier,2,Noll4,DEVT,Loin de l'œil,non,non,True
+dummy_classifier,2,Noll5,DEVT,Loin de l'œil,non,non,True
+dummy_classifier,2,Noll6,DEVT,Loin de l'œil,non,non,True
+dummy_classifier,2,Noll7,DEVT,Loin de l'œil,non,non,True
+dummy_classifier,2,Noll8,DEVT,Loin de l'œil,non,non,True
+dummy_classifier,2,Noll9,DEVT,Loin de l'œil,non,non,True
+dummy_classifier,2,Nomz1,DEVT,Mauzac,non,non,True
+dummy_classifier,2,Nomz10,DEVT,Mauzac,non,non,True
+dummy_classifier,2,Nomz2,DEVT,Mauzac,non,non,True
+dummy_classifier,2,Nomz3,DEVT,Mauzac,non,non,True
+dummy_classifier,2,Nomz4,DEVT,Mauzac,non,non,True
+dummy_classifier,2,Nomz5,DEVT,Mauzac,non,non,True
+dummy_classifier,2,Nomz6,DEVT,Mauzac,non,non,True
+dummy_classifier,2,Nomz7,DEVT,Mauzac,non,non,True
+dummy_classifier,2,Nomz8,DEVT,Mauzac,non,non,True
+dummy_classifier,2,Nomz9,DEVT,Mauzac,non,non,True
+dummy_classifier,2,Okll1,DEVT,Loin de l'œil,sain,non,False
+dummy_classifier,2,Okll2,DEVT,Loin de l'œil,sain,non,False
+dummy_classifier,2,Okll3,DEVT,Loin de l'œil,sain,non,False
+dummy_classifier,2,Okll4,DEVT,Loin de l'œil,sain,non,False
+dummy_classifier,2,Okll5,DEVT,Loin de l'œil,sain,non,False
+dummy_classifier,2,Okmz1,DEVT,Mauzac,sain,non,False
+dummy_classifier,2,Okmz2,DEVT,Mauzac,sain,non,False
+dummy_classifier,2,Okmz3,DEVT,Mauzac,sain,non,False
+dummy_classifier,2,Okmz4,DEVT,Mauzac,sain,non,False
+dummy_classifier,2,Okmz5,DEVT,Mauzac,sain,non,False
+dummy_classifier,3,Fdch1,LISLE SUR TARN,Chardonnay,oui,non,False
+dummy_classifier,3,Fdch10,LISLE SUR TARN,Chardonnay,oui,non,False
+dummy_classifier,3,Fdch11,LISLE SUR TARN,Chardonnay,oui,non,False
+dummy_classifier,3,Fdch12,LISLE SUR TARN,Chardonnay,oui,non,False
+dummy_classifier,3,Fdch2,LISLE SUR TARN,Chardonnay,oui,non,False
+dummy_classifier,3,Fdch3,LISLE SUR TARN,Chardonnay,oui,non,False
+dummy_classifier,3,Fdch4,LISLE SUR TARN,Chardonnay,oui,non,False
+dummy_classifier,3,Fdch5,LISLE SUR TARN,Chardonnay,oui,non,False
+dummy_classifier,3,Fdch6,LISLE SUR TARN,Chardonnay,oui,non,False
+dummy_classifier,3,Fdch7,LISLE SUR TARN,Chardonnay,oui,non,False
+dummy_classifier,3,Fdch8,LISLE SUR TARN,Chardonnay,oui,non,False
+dummy_classifier,3,Fdch9,LISLE SUR TARN,Chardonnay,oui,non,False
+dummy_classifier,3,Noch1,LISLE SUR TARN,Chardonnay,non,non,True
+dummy_classifier,3,Noch10,LISLE SUR TARN,Chardonnay,non,non,True
+dummy_classifier,3,Noch11,LISLE SUR TARN,Chardonnay,non,non,True
+dummy_classifier,3,Noch12,LISLE SUR TARN,Chardonnay,non,non,True
+dummy_classifier,3,Noch2,LISLE SUR TARN,Chardonnay,non,non,True
+dummy_classifier,3,Noch3,LISLE SUR TARN,Chardonnay,non,non,True
+dummy_classifier,3,Noch4,LISLE SUR TARN,Chardonnay,non,non,True
+dummy_classifier,3,Noch5,LISLE SUR TARN,Chardonnay,non,non,True
+dummy_classifier,3,Noch6,LISLE SUR TARN,Chardonnay,non,non,True
+dummy_classifier,3,Noch7,LISLE SUR TARN,Chardonnay,non,non,True
+dummy_classifier,3,Noch8,LISLE SUR TARN,Chardonnay,non,non,True
+dummy_classifier,3,Noch9,LISLE SUR TARN,Chardonnay,non,non,True
+dummy_classifier,3,Okch1,LISLE SUR TARN,Chardonnay,sain,non,False
+dummy_classifier,3,Okch10,LISLE SUR TARN,Chardonnay,sain,non,False
+dummy_classifier,3,Okch11,LISLE SUR TARN,Chardonnay,sain,non,False
+dummy_classifier,3,Okch2,LISLE SUR TARN,Chardonnay,sain,non,False
+dummy_classifier,3,Okch3,LISLE SUR TARN,Chardonnay,sain,non,False
+dummy_classifier,3,Okch4,LISLE SUR TARN,Chardonnay,sain,non,False
+dummy_classifier,3,Okch5,LISLE SUR TARN,Chardonnay,sain,non,False
+dummy_classifier,3,Okch6,LISLE SUR TARN,Chardonnay,sain,non,False
+dummy_classifier,3,Okch7,LISLE SUR TARN,Chardonnay,sain,non,False
+dummy_classifier,3,Okch8,LISLE SUR TARN,Chardonnay,sain,non,False
+dummy_classifier,3,Okch9,LISLE SUR TARN,Chardonnay,sain,non,False
+dummy_classifier,4,Fddu1,Rabastens,Duras,oui,oui,True
+dummy_classifier,4,Fddu2,Rabastens,Duras,oui,oui,True
+dummy_classifier,4,Fddu3,Rabastens,Duras,oui,oui,True
+dummy_classifier,4,Fddu4,Rabastens,Duras,oui,oui,True
+dummy_classifier,4,Fddu5,Rabastens,Duras,oui,oui,True
+dummy_classifier,4,Fddu6,Rabastens,Duras,oui,oui,True
+dummy_classifier,4,Fddu7,Rabastens,Duras,oui,oui,True
+dummy_classifier,4,Fddu8,Rabastens,Duras,oui,oui,True
+dummy_classifier,4,Fddu9,Rabastens,Duras,oui,oui,True
+dummy_classifier,4,Fdga11,Rabastens,Gamay,oui,oui,True
+dummy_classifier,4,Fdga12,Rabastens,Gamay,oui,oui,True
+dummy_classifier,4,Fdga13,Rabastens,Gamay,oui,oui,True
+dummy_classifier,4,Fdga14,Rabastens,Gamay,oui,oui,True
+dummy_classifier,4,Fdga15,Rabastens,Gamay,oui,oui,True
+dummy_classifier,4,Fdga16,Rabastens,Gamay,oui,oui,True
+dummy_classifier,4,Fdga17,Rabastens,Gamay,oui,oui,True
+dummy_classifier,4,Fdga18,Rabastens,Gamay,oui,oui,True
+dummy_classifier,4,Fdga19,Rabastens,Gamay,oui,oui,True
+dummy_classifier,4,Nodu1,Rabastens,Duras,non,oui,False
+dummy_classifier,4,Nodu10,Rabastens,Duras,non,oui,False
+dummy_classifier,4,Nodu2,Rabastens,Duras,non,oui,False
+dummy_classifier,4,Nodu3,Rabastens,Duras,non,oui,False
+dummy_classifier,4,Nodu4,Rabastens,Duras,non,oui,False
+dummy_classifier,4,Nodu5,Rabastens,Duras,non,oui,False
+dummy_classifier,4,Nodu6,Rabastens,Duras,non,oui,False
+dummy_classifier,4,Nodu7,Rabastens,Duras,non,oui,False
+dummy_classifier,4,Nodu8,Rabastens,Duras,non,oui,False
+dummy_classifier,4,Nodu9,Rabastens,Duras,non,oui,False
+dummy_classifier,4,Noga11,Rabastens,Gamay,non,oui,False
+dummy_classifier,4,Noga12,Rabastens,Gamay,non,oui,False
+dummy_classifier,4,Noga13,Rabastens,Gamay,non,oui,False
+dummy_classifier,4,Noga14,Rabastens,Gamay,non,oui,False
+dummy_classifier,4,Noga15,Rabastens,Gamay,non,oui,False
+dummy_classifier,4,Noga16,Rabastens,Gamay,non,oui,False
+dummy_classifier,4,Noga17,Rabastens,Gamay,non,oui,False
+dummy_classifier,4,Noga18,Rabastens,Gamay,non,oui,False
+dummy_classifier,4,Noga19,Rabastens,Gamay,non,oui,False
+dummy_classifier,4,Noga20,Rabastens,Gamay,non,oui,False
+dummy_classifier,4,Okdu1,Rabastens,Duras,sain,oui,False
+dummy_classifier,4,Okdu2,Rabastens,Duras,sain,oui,False
+dummy_classifier,4,Okdu3,Rabastens,Duras,sain,oui,False
+dummy_classifier,4,Okga10,Rabastens,Gamay,sain,oui,False
+dummy_classifier,4,Okga6,Rabastens,Gamay,sain,oui,False
+dummy_classifier,4,Okga7,Rabastens,Gamay,sain,oui,False
+dummy_classifier,4,Okga8,Rabastens,Gamay,sain,oui,False
+dummy_classifier,4,Okga9,Rabastens,Gamay,sain,oui,False
+dummy_classifier,5,Fdco1,Terral,Colombard,oui,non,False
+dummy_classifier,5,Fdco10,Terral,Colombard,oui,non,False
+dummy_classifier,5,Fdco2,Terral,Colombard,oui,non,False
+dummy_classifier,5,Fdco3,Terral,Colombard,oui,non,False
+dummy_classifier,5,Fdco4,Terral,Colombard,oui,non,False
+dummy_classifier,5,Fdco5,Terral,Colombard,oui,non,False
+dummy_classifier,5,Fdco6,Terral,Colombard,oui,non,False
+dummy_classifier,5,Fdco7,Terral,Colombard,oui,non,False
+dummy_classifier,5,Fdco8,Terral,Colombard,oui,non,False
+dummy_classifier,5,Fdco9,Terral,Colombard,oui,non,False
+dummy_classifier,5,Noco1,Terral,Colombard,non,non,True
+dummy_classifier,5,Noco2,Terral,Colombard,non,non,True
+dummy_classifier,5,Noco3,Terral,Colombard,non,non,True
+dummy_classifier,5,Noco4,Terral,Colombard,non,non,True
+dummy_classifier,5,Noco5,Terral,Colombard,non,non,True
+dummy_classifier,5,Noco6,Terral,Colombard,non,non,True
+dummy_classifier,5,Noco7,Terral,Colombard,non,non,True
+dummy_classifier,5,Noco8,Terral,Colombard,non,non,True
+dummy_classifier,5,Okco1,Terral,Colombard,sain,non,False
+dummy_classifier,5,Okco2,Terral,Colombard,sain,non,False
+dummy_classifier,5,Okco3,Terral,Colombard,sain,non,False
+dummy_classifier,5,Okco4,Terral,Colombard,sain,non,False
+dummy_classifier,5,Okco5,Terral,Colombard,sain,non,False
+logistic_regression,1,Fdfe1,Couffouleux,Fer,oui,oui,True
+logistic_regression,1,Fdfe10,Couffouleux,Fer,oui,oui,True
+logistic_regression,1,Fdfe2,Couffouleux,Fer,oui,oui,True
+logistic_regression,1,Fdfe3,Couffouleux,Fer,oui,oui,True
+logistic_regression,1,Fdfe4,Couffouleux,Fer,oui,oui,True
+logistic_regression,1,Fdfe5,Couffouleux,Fer,oui,oui,True
+logistic_regression,1,Fdfe6,Couffouleux,Fer,oui,oui,True
+logistic_regression,1,Fdfe7,Couffouleux,Fer,oui,oui,True
+logistic_regression,1,Fdfe8,Couffouleux,Fer,oui,oui,True
+logistic_regression,1,Fdfe9,Couffouleux,Fer,oui,oui,True
+logistic_regression,1,Fdga1,Couffouleux,Gamay,oui,oui,True
+logistic_regression,1,Fdga10,Couffouleux,Gamay,oui,oui,True
+logistic_regression,1,Fdga2,Couffouleux,Gamay,oui,oui,True
+logistic_regression,1,Fdga3,Couffouleux,Gamay,oui,oui,True
+logistic_regression,1,Fdga4,Couffouleux,Gamay,oui,oui,True
+logistic_regression,1,Fdga5,Couffouleux,Gamay,oui,oui,True
+logistic_regression,1,Fdga6,Couffouleux,Gamay,oui,oui,True
+logistic_regression,1,Fdga7,Couffouleux,Gamay,oui,oui,True
+logistic_regression,1,Fdga8,Couffouleux,Gamay,oui,oui,True
+logistic_regression,1,Fdga9,Couffouleux,Gamay,oui,oui,True
+logistic_regression,1,Nofe1,Couffouleux,Fer,non,oui,False
+logistic_regression,1,Nofe10,Couffouleux,Fer,non,oui,False
+logistic_regression,1,Nofe2,Couffouleux,Fer,non,oui,False
+logistic_regression,1,Nofe3,Couffouleux,Fer,non,oui,False
+logistic_regression,1,Nofe4,Couffouleux,Fer,non,oui,False
+logistic_regression,1,Nofe5,Couffouleux,Fer,non,oui,False
+logistic_regression,1,Nofe6,Couffouleux,Fer,non,oui,False
+logistic_regression,1,Nofe7,Couffouleux,Fer,non,oui,False
+logistic_regression,1,Nofe8,Couffouleux,Fer,non,oui,False
+logistic_regression,1,Nofe9,Couffouleux,Fer,non,oui,False
+logistic_regression,1,Noga1,Couffouleux,Gamay,non,non,True
+logistic_regression,1,Noga10,Couffouleux,Gamay,non,oui,False
+logistic_regression,1,Noga2,Couffouleux,Gamay,non,oui,False
+logistic_regression,1,Noga3,Couffouleux,Gamay,non,oui,False
+logistic_regression,1,Noga4,Couffouleux,Gamay,non,oui,False
+logistic_regression,1,Noga5,Couffouleux,Gamay,non,non,True
+logistic_regression,1,Noga6,Couffouleux,Gamay,non,oui,False
+logistic_regression,1,Noga7,Couffouleux,Gamay,non,oui,False
+logistic_regression,1,Noga8,Couffouleux,Gamay,non,oui,False
+logistic_regression,1,Noga9,Couffouleux,Gamay,non,oui,False
+logistic_regression,1,Okfe1,Couffouleux,Fer,sain,sain,True
+logistic_regression,1,Okfe2,Couffouleux,Fer,sain,oui,False
+logistic_regression,1,Okfe3,Couffouleux,Fer,sain,sain,True
+logistic_regression,1,Okfe4,Couffouleux,Fer,sain,sain,True
+logistic_regression,1,Okfe5,Couffouleux,Fer,sain,sain,True
+logistic_regression,1,Okga1,Couffouleux,Gamay,sain,sain,True
+logistic_regression,1,Okga2,Couffouleux,Gamay,sain,oui,False
+logistic_regression,1,Okga3,Couffouleux,Gamay,sain,sain,True
+logistic_regression,1,Okga4,Couffouleux,Gamay,sain,oui,False
+logistic_regression,1,Okga5,Couffouleux,Gamay,sain,oui,False
+logistic_regression,2,Fdll1,DEVT,Loin de l'œil,oui,oui,True
+logistic_regression,2,Fdll10,DEVT,Loin de l'œil,oui,non,False
+logistic_regression,2,Fdll2,DEVT,Loin de l'œil,oui,oui,True
+logistic_regression,2,Fdll3,DEVT,Loin de l'œil,oui,oui,True
+logistic_regression,2,Fdll4,DEVT,Loin de l'œil,oui,sain,False
+logistic_regression,2,Fdll5,DEVT,Loin de l'œil,oui,oui,True
+logistic_regression,2,Fdll6,DEVT,Loin de l'œil,oui,oui,True
+logistic_regression,2,Fdll7,DEVT,Loin de l'œil,oui,oui,True
+logistic_regression,2,Fdll8,DEVT,Loin de l'œil,oui,non,False
+logistic_regression,2,Fdll9,DEVT,Loin de l'œil,oui,non,False
+logistic_regression,2,Fdmz1,DEVT,Mauzac,oui,non,False
+logistic_regression,2,Fdmz10,DEVT,Mauzac,oui,non,False
+logistic_regression,2,Fdmz2,DEVT,Mauzac,oui,non,False
+logistic_regression,2,Fdmz3,DEVT,Mauzac,oui,oui,True
+logistic_regression,2,Fdmz4,DEVT,Mauzac,oui,non,False
+logistic_regression,2,Fdmz5,DEVT,Mauzac,oui,sain,False
+logistic_regression,2,Fdmz6,DEVT,Mauzac,oui,sain,False
+logistic_regression,2,Fdmz7,DEVT,Mauzac,oui,sain,False
+logistic_regression,2,Fdmz8,DEVT,Mauzac,oui,sain,False
+logistic_regression,2,Fdmz9,DEVT,Mauzac,oui,non,False
+logistic_regression,2,Noll1,DEVT,Loin de l'œil,non,non,True
+logistic_regression,2,Noll10,DEVT,Loin de l'œil,non,non,True
+logistic_regression,2,Noll2,DEVT,Loin de l'œil,non,non,True
+logistic_regression,2,Noll3,DEVT,Loin de l'œil,non,non,True
+logistic_regression,2,Noll4,DEVT,Loin de l'œil,non,non,True
+logistic_regression,2,Noll5,DEVT,Loin de l'œil,non,sain,False
+logistic_regression,2,Noll6,DEVT,Loin de l'œil,non,sain,False
+logistic_regression,2,Noll7,DEVT,Loin de l'œil,non,non,True
+logistic_regression,2,Noll8,DEVT,Loin de l'œil,non,non,True
+logistic_regression,2,Noll9,DEVT,Loin de l'œil,non,non,True
+logistic_regression,2,Nomz1,DEVT,Mauzac,non,oui,False
+logistic_regression,2,Nomz10,DEVT,Mauzac,non,non,True
+logistic_regression,2,Nomz2,DEVT,Mauzac,non,oui,False
+logistic_regression,2,Nomz3,DEVT,Mauzac,non,non,True
+logistic_regression,2,Nomz4,DEVT,Mauzac,non,non,True
+logistic_regression,2,Nomz5,DEVT,Mauzac,non,non,True
+logistic_regression,2,Nomz6,DEVT,Mauzac,non,non,True
+logistic_regression,2,Nomz7,DEVT,Mauzac,non,non,True
+logistic_regression,2,Nomz8,DEVT,Mauzac,non,sain,False
+logistic_regression,2,Nomz9,DEVT,Mauzac,non,non,True
+logistic_regression,2,Okll1,DEVT,Loin de l'œil,sain,sain,True
+logistic_regression,2,Okll2,DEVT,Loin de l'œil,sain,sain,True
+logistic_regression,2,Okll3,DEVT,Loin de l'œil,sain,sain,True
+logistic_regression,2,Okll4,DEVT,Loin de l'œil,sain,sain,True
+logistic_regression,2,Okll5,DEVT,Loin de l'œil,sain,sain,True
+logistic_regression,2,Okmz1,DEVT,Mauzac,sain,sain,True
+logistic_regression,2,Okmz2,DEVT,Mauzac,sain,sain,True
+logistic_regression,2,Okmz3,DEVT,Mauzac,sain,sain,True
+logistic_regression,2,Okmz4,DEVT,Mauzac,sain,sain,True
+logistic_regression,2,Okmz5,DEVT,Mauzac,sain,sain,True
+logistic_regression,3,Fdch1,LISLE SUR TARN,Chardonnay,oui,non,False
+logistic_regression,3,Fdch10,LISLE SUR TARN,Chardonnay,oui,oui,True
+logistic_regression,3,Fdch11,LISLE SUR TARN,Chardonnay,oui,oui,True
+logistic_regression,3,Fdch12,LISLE SUR TARN,Chardonnay,oui,oui,True
+logistic_regression,3,Fdch2,LISLE SUR TARN,Chardonnay,oui,oui,True
+logistic_regression,3,Fdch3,LISLE SUR TARN,Chardonnay,oui,oui,True
+logistic_regression,3,Fdch4,LISLE SUR TARN,Chardonnay,oui,oui,True
+logistic_regression,3,Fdch5,LISLE SUR TARN,Chardonnay,oui,oui,True
+logistic_regression,3,Fdch6,LISLE SUR TARN,Chardonnay,oui,oui,True
+logistic_regression,3,Fdch7,LISLE SUR TARN,Chardonnay,oui,oui,True
+logistic_regression,3,Fdch8,LISLE SUR TARN,Chardonnay,oui,oui,True
+logistic_regression,3,Fdch9,LISLE SUR TARN,Chardonnay,oui,oui,True
+logistic_regression,3,Noch1,LISLE SUR TARN,Chardonnay,non,non,True
+logistic_regression,3,Noch10,LISLE SUR TARN,Chardonnay,non,oui,False
+logistic_regression,3,Noch11,LISLE SUR TARN,Chardonnay,non,non,True
+logistic_regression,3,Noch12,LISLE SUR TARN,Chardonnay,non,non,True
+logistic_regression,3,Noch2,LISLE SUR TARN,Chardonnay,non,non,True
+logistic_regression,3,Noch3,LISLE SUR TARN,Chardonnay,non,non,True
+logistic_regression,3,Noch4,LISLE SUR TARN,Chardonnay,non,non,True
+logistic_regression,3,Noch5,LISLE SUR TARN,Chardonnay,non,non,True
+logistic_regression,3,Noch6,LISLE SUR TARN,Chardonnay,non,non,True
+logistic_regression,3,Noch7,LISLE SUR TARN,Chardonnay,non,sain,False
+logistic_regression,3,Noch8,LISLE SUR TARN,Chardonnay,non,non,True
+logistic_regression,3,Noch9,LISLE SUR TARN,Chardonnay,non,non,True
+logistic_regression,3,Okch1,LISLE SUR TARN,Chardonnay,sain,sain,True
+logistic_regression,3,Okch10,LISLE SUR TARN,Chardonnay,sain,sain,True
+logistic_regression,3,Okch11,LISLE SUR TARN,Chardonnay,sain,sain,True
+logistic_regression,3,Okch2,LISLE SUR TARN,Chardonnay,sain,sain,True
+logistic_regression,3,Okch3,LISLE SUR TARN,Chardonnay,sain,sain,True
+logistic_regression,3,Okch4,LISLE SUR TARN,Chardonnay,sain,sain,True
+logistic_regression,3,Okch5,LISLE SUR TARN,Chardonnay,sain,sain,True
+logistic_regression,3,Okch6,LISLE SUR TARN,Chardonnay,sain,sain,True
+logistic_regression,3,Okch7,LISLE SUR TARN,Chardonnay,sain,sain,True
+logistic_regression,3,Okch8,LISLE SUR TARN,Chardonnay,sain,sain,True
+logistic_regression,3,Okch9,LISLE SUR TARN,Chardonnay,sain,sain,True
+logistic_regression,4,Fddu1,Rabastens,Duras,oui,non,False
+logistic_regression,4,Fddu2,Rabastens,Duras,oui,oui,True
+logistic_regression,4,Fddu3,Rabastens,Duras,oui,non,False
+logistic_regression,4,Fddu4,Rabastens,Duras,oui,oui,True
+logistic_regression,4,Fddu5,Rabastens,Duras,oui,oui,True
+logistic_regression,4,Fddu6,Rabastens,Duras,oui,non,False
+logistic_regression,4,Fddu7,Rabastens,Duras,oui,oui,True
+logistic_regression,4,Fddu8,Rabastens,Duras,oui,non,False
+logistic_regression,4,Fddu9,Rabastens,Duras,oui,oui,True
+logistic_regression,4,Fdga11,Rabastens,Gamay,oui,non,False
+logistic_regression,4,Fdga12,Rabastens,Gamay,oui,non,False
+logistic_regression,4,Fdga13,Rabastens,Gamay,oui,non,False
+logistic_regression,4,Fdga14,Rabastens,Gamay,oui,oui,True
+logistic_regression,4,Fdga15,Rabastens,Gamay,oui,oui,True
+logistic_regression,4,Fdga16,Rabastens,Gamay,oui,non,False
+logistic_regression,4,Fdga17,Rabastens,Gamay,oui,non,False
+logistic_regression,4,Fdga18,Rabastens,Gamay,oui,non,False
+logistic_regression,4,Fdga19,Rabastens,Gamay,oui,non,False
+logistic_regression,4,Nodu1,Rabastens,Duras,non,non,True
+logistic_regression,4,Nodu10,Rabastens,Duras,non,non,True
+logistic_regression,4,Nodu2,Rabastens,Duras,non,non,True
+logistic_regression,4,Nodu3,Rabastens,Duras,non,non,True
+logistic_regression,4,Nodu4,Rabastens,Duras,non,non,True
+logistic_regression,4,Nodu5,Rabastens,Duras,non,non,True
+logistic_regression,4,Nodu6,Rabastens,Duras,non,non,True
+logistic_regression,4,Nodu7,Rabastens,Duras,non,non,True
+logistic_regression,4,Nodu8,Rabastens,Duras,non,non,True
+logistic_regression,4,Nodu9,Rabastens,Duras,non,non,True
+logistic_regression,4,Noga11,Rabastens,Gamay,non,sain,False
+logistic_regression,4,Noga12,Rabastens,Gamay,non,oui,False
+logistic_regression,4,Noga13,Rabastens,Gamay,non,non,True
+logistic_regression,4,Noga14,Rabastens,Gamay,non,non,True
+logistic_regression,4,Noga15,Rabastens,Gamay,non,oui,False
+logistic_regression,4,Noga16,Rabastens,Gamay,non,non,True
+logistic_regression,4,Noga17,Rabastens,Gamay,non,oui,False
+logistic_regression,4,Noga18,Rabastens,Gamay,non,non,True
+logistic_regression,4,Noga19,Rabastens,Gamay,non,sain,False
+logistic_regression,4,Noga20,Rabastens,Gamay,non,non,True
+logistic_regression,4,Okdu1,Rabastens,Duras,sain,sain,True
+logistic_regression,4,Okdu2,Rabastens,Duras,sain,sain,True
+logistic_regression,4,Okdu3,Rabastens,Duras,sain,sain,True
+logistic_regression,4,Okga10,Rabastens,Gamay,sain,non,False
+logistic_regression,4,Okga6,Rabastens,Gamay,sain,sain,True
+logistic_regression,4,Okga7,Rabastens,Gamay,sain,oui,False
+logistic_regression,4,Okga8,Rabastens,Gamay,sain,sain,True
+logistic_regression,4,Okga9,Rabastens,Gamay,sain,sain,True
+logistic_regression,5,Fdco1,Terral,Colombard,oui,oui,True
+logistic_regression,5,Fdco10,Terral,Colombard,oui,oui,True
+logistic_regression,5,Fdco2,Terral,Colombard,oui,oui,True
+logistic_regression,5,Fdco3,Terral,Colombard,oui,oui,True
+logistic_regression,5,Fdco4,Terral,Colombard,oui,oui,True
+logistic_regression,5,Fdco5,Terral,Colombard,oui,oui,True
+logistic_regression,5,Fdco6,Terral,Colombard,oui,oui,True
+logistic_regression,5,Fdco7,Terral,Colombard,oui,oui,True
+logistic_regression,5,Fdco8,Terral,Colombard,oui,non,False
+logistic_regression,5,Fdco9,Terral,Colombard,oui,sain,False
+logistic_regression,5,Noco1,Terral,Colombard,non,non,True
+logistic_regression,5,Noco2,Terral,Colombard,non,sain,False
+logistic_regression,5,Noco3,Terral,Colombard,non,sain,False
+logistic_regression,5,Noco4,Terral,Colombard,non,oui,False
+logistic_regression,5,Noco5,Terral,Colombard,non,sain,False
+logistic_regression,5,Noco6,Terral,Colombard,non,non,True
+logistic_regression,5,Noco7,Terral,Colombard,non,non,True
+logistic_regression,5,Noco8,Terral,Colombard,non,non,True
+logistic_regression,5,Okco1,Terral,Colombard,sain,sain,True
+logistic_regression,5,Okco2,Terral,Colombard,sain,sain,True
+logistic_regression,5,Okco3,Terral,Colombard,sain,sain,True
+logistic_regression,5,Okco4,Terral,Colombard,sain,sain,True
+logistic_regression,5,Okco5,Terral,Colombard,sain,sain,True
+rbf_svm,1,Fdfe1,Couffouleux,Fer,oui,oui,True
+rbf_svm,1,Fdfe10,Couffouleux,Fer,oui,oui,True
+rbf_svm,1,Fdfe2,Couffouleux,Fer,oui,oui,True
+rbf_svm,1,Fdfe3,Couffouleux,Fer,oui,oui,True
+rbf_svm,1,Fdfe4,Couffouleux,Fer,oui,non,False
+rbf_svm,1,Fdfe5,Couffouleux,Fer,oui,oui,True
+rbf_svm,1,Fdfe6,Couffouleux,Fer,oui,non,False
+rbf_svm,1,Fdfe7,Couffouleux,Fer,oui,oui,True
+rbf_svm,1,Fdfe8,Couffouleux,Fer,oui,oui,True
+rbf_svm,1,Fdfe9,Couffouleux,Fer,oui,non,False
+rbf_svm,1,Fdga1,Couffouleux,Gamay,oui,oui,True
+rbf_svm,1,Fdga10,Couffouleux,Gamay,oui,oui,True
+rbf_svm,1,Fdga2,Couffouleux,Gamay,oui,oui,True
+rbf_svm,1,Fdga3,Couffouleux,Gamay,oui,oui,True
+rbf_svm,1,Fdga4,Couffouleux,Gamay,oui,oui,True
+rbf_svm,1,Fdga5,Couffouleux,Gamay,oui,oui,True
+rbf_svm,1,Fdga6,Couffouleux,Gamay,oui,oui,True
+rbf_svm,1,Fdga7,Couffouleux,Gamay,oui,oui,True
+rbf_svm,1,Fdga8,Couffouleux,Gamay,oui,oui,True
+rbf_svm,1,Fdga9,Couffouleux,Gamay,oui,oui,True
+rbf_svm,1,Nofe1,Couffouleux,Fer,non,oui,False
+rbf_svm,1,Nofe10,Couffouleux,Fer,non,oui,False
+rbf_svm,1,Nofe2,Couffouleux,Fer,non,non,True
+rbf_svm,1,Nofe3,Couffouleux,Fer,non,oui,False
+rbf_svm,1,Nofe4,Couffouleux,Fer,non,oui,False
+rbf_svm,1,Nofe5,Couffouleux,Fer,non,non,True
+rbf_svm,1,Nofe6,Couffouleux,Fer,non,oui,False
+rbf_svm,1,Nofe7,Couffouleux,Fer,non,oui,False
+rbf_svm,1,Nofe8,Couffouleux,Fer,non,non,True
+rbf_svm,1,Nofe9,Couffouleux,Fer,non,sain,False
+rbf_svm,1,Noga1,Couffouleux,Gamay,non,non,True
+rbf_svm,1,Noga10,Couffouleux,Gamay,non,oui,False
+rbf_svm,1,Noga2,Couffouleux,Gamay,non,oui,False
+rbf_svm,1,Noga3,Couffouleux,Gamay,non,oui,False
+rbf_svm,1,Noga4,Couffouleux,Gamay,non,oui,False
+rbf_svm,1,Noga5,Couffouleux,Gamay,non,non,True
+rbf_svm,1,Noga6,Couffouleux,Gamay,non,oui,False
+rbf_svm,1,Noga7,Couffouleux,Gamay,non,oui,False
+rbf_svm,1,Noga8,Couffouleux,Gamay,non,sain,False
+rbf_svm,1,Noga9,Couffouleux,Gamay,non,non,True
+rbf_svm,1,Okfe1,Couffouleux,Fer,sain,sain,True
+rbf_svm,1,Okfe2,Couffouleux,Fer,sain,non,False
+rbf_svm,1,Okfe3,Couffouleux,Fer,sain,sain,True
+rbf_svm,1,Okfe4,Couffouleux,Fer,sain,sain,True
+rbf_svm,1,Okfe5,Couffouleux,Fer,sain,sain,True
+rbf_svm,1,Okga1,Couffouleux,Gamay,sain,sain,True
+rbf_svm,1,Okga2,Couffouleux,Gamay,sain,oui,False
+rbf_svm,1,Okga3,Couffouleux,Gamay,sain,non,False
+rbf_svm,1,Okga4,Couffouleux,Gamay,sain,sain,True
+rbf_svm,1,Okga5,Couffouleux,Gamay,sain,oui,False
+rbf_svm,2,Fdll1,DEVT,Loin de l'œil,oui,oui,True
+rbf_svm,2,Fdll10,DEVT,Loin de l'œil,oui,sain,False
+rbf_svm,2,Fdll2,DEVT,Loin de l'œil,oui,oui,True
+rbf_svm,2,Fdll3,DEVT,Loin de l'œil,oui,oui,True
+rbf_svm,2,Fdll4,DEVT,Loin de l'œil,oui,sain,False
+rbf_svm,2,Fdll5,DEVT,Loin de l'œil,oui,oui,True
+rbf_svm,2,Fdll6,DEVT,Loin de l'œil,oui,oui,True
+rbf_svm,2,Fdll7,DEVT,Loin de l'œil,oui,oui,True
+rbf_svm,2,Fdll8,DEVT,Loin de l'œil,oui,oui,True
+rbf_svm,2,Fdll9,DEVT,Loin de l'œil,oui,sain,False
+rbf_svm,2,Fdmz1,DEVT,Mauzac,oui,non,False
+rbf_svm,2,Fdmz10,DEVT,Mauzac,oui,non,False
+rbf_svm,2,Fdmz2,DEVT,Mauzac,oui,oui,True
+rbf_svm,2,Fdmz3,DEVT,Mauzac,oui,oui,True
+rbf_svm,2,Fdmz4,DEVT,Mauzac,oui,sain,False
+rbf_svm,2,Fdmz5,DEVT,Mauzac,oui,sain,False
+rbf_svm,2,Fdmz6,DEVT,Mauzac,oui,sain,False
+rbf_svm,2,Fdmz7,DEVT,Mauzac,oui,sain,False
+rbf_svm,2,Fdmz8,DEVT,Mauzac,oui,sain,False
+rbf_svm,2,Fdmz9,DEVT,Mauzac,oui,non,False
+rbf_svm,2,Noll1,DEVT,Loin de l'œil,non,non,True
+rbf_svm,2,Noll10,DEVT,Loin de l'œil,non,non,True
+rbf_svm,2,Noll2,DEVT,Loin de l'œil,non,non,True
+rbf_svm,2,Noll3,DEVT,Loin de l'œil,non,sain,False
+rbf_svm,2,Noll4,DEVT,Loin de l'œil,non,oui,False
+rbf_svm,2,Noll5,DEVT,Loin de l'œil,non,sain,False
+rbf_svm,2,Noll6,DEVT,Loin de l'œil,non,sain,False
+rbf_svm,2,Noll7,DEVT,Loin de l'œil,non,non,True
+rbf_svm,2,Noll8,DEVT,Loin de l'œil,non,oui,False
+rbf_svm,2,Noll9,DEVT,Loin de l'œil,non,non,True
+rbf_svm,2,Nomz1,DEVT,Mauzac,non,oui,False
+rbf_svm,2,Nomz10,DEVT,Mauzac,non,non,True
+rbf_svm,2,Nomz2,DEVT,Mauzac,non,oui,False
+rbf_svm,2,Nomz3,DEVT,Mauzac,non,sain,False
+rbf_svm,2,Nomz4,DEVT,Mauzac,non,non,True
+rbf_svm,2,Nomz5,DEVT,Mauzac,non,non,True
+rbf_svm,2,Nomz6,DEVT,Mauzac,non,non,True
+rbf_svm,2,Nomz7,DEVT,Mauzac,non,non,True
+rbf_svm,2,Nomz8,DEVT,Mauzac,non,sain,False
+rbf_svm,2,Nomz9,DEVT,Mauzac,non,non,True
+rbf_svm,2,Okll1,DEVT,Loin de l'œil,sain,sain,True
+rbf_svm,2,Okll2,DEVT,Loin de l'œil,sain,sain,True
+rbf_svm,2,Okll3,DEVT,Loin de l'œil,sain,sain,True
+rbf_svm,2,Okll4,DEVT,Loin de l'œil,sain,sain,True
+rbf_svm,2,Okll5,DEVT,Loin de l'œil,sain,sain,True
+rbf_svm,2,Okmz1,DEVT,Mauzac,sain,sain,True
+rbf_svm,2,Okmz2,DEVT,Mauzac,sain,sain,True
+rbf_svm,2,Okmz3,DEVT,Mauzac,sain,sain,True
+rbf_svm,2,Okmz4,DEVT,Mauzac,sain,sain,True
+rbf_svm,2,Okmz5,DEVT,Mauzac,sain,sain,True
+rbf_svm,3,Fdch1,LISLE SUR TARN,Chardonnay,oui,oui,True
+rbf_svm,3,Fdch10,LISLE SUR TARN,Chardonnay,oui,oui,True
+rbf_svm,3,Fdch11,LISLE SUR TARN,Chardonnay,oui,oui,True
+rbf_svm,3,Fdch12,LISLE SUR TARN,Chardonnay,oui,oui,True
+rbf_svm,3,Fdch2,LISLE SUR TARN,Chardonnay,oui,oui,True
+rbf_svm,3,Fdch3,LISLE SUR TARN,Chardonnay,oui,oui,True
+rbf_svm,3,Fdch4,LISLE SUR TARN,Chardonnay,oui,oui,True
+rbf_svm,3,Fdch5,LISLE SUR TARN,Chardonnay,oui,oui,True
+rbf_svm,3,Fdch6,LISLE SUR TARN,Chardonnay,oui,oui,True
+rbf_svm,3,Fdch7,LISLE SUR TARN,Chardonnay,oui,oui,True
+rbf_svm,3,Fdch8,LISLE SUR TARN,Chardonnay,oui,oui,True
+rbf_svm,3,Fdch9,LISLE SUR TARN,Chardonnay,oui,oui,True
+rbf_svm,3,Noch1,LISLE SUR TARN,Chardonnay,non,non,True
+rbf_svm,3,Noch10,LISLE SUR TARN,Chardonnay,non,sain,False
+rbf_svm,3,Noch11,LISLE SUR TARN,Chardonnay,non,non,True
+rbf_svm,3,Noch12,LISLE SUR TARN,Chardonnay,non,non,True
+rbf_svm,3,Noch2,LISLE SUR TARN,Chardonnay,non,non,True
+rbf_svm,3,Noch3,LISLE SUR TARN,Chardonnay,non,non,True
+rbf_svm,3,Noch4,LISLE SUR TARN,Chardonnay,non,non,True
+rbf_svm,3,Noch5,LISLE SUR TARN,Chardonnay,non,sain,False
+rbf_svm,3,Noch6,LISLE SUR TARN,Chardonnay,non,sain,False
+rbf_svm,3,Noch7,LISLE SUR TARN,Chardonnay,non,sain,False
+rbf_svm,3,Noch8,LISLE SUR TARN,Chardonnay,non,sain,False
+rbf_svm,3,Noch9,LISLE SUR TARN,Chardonnay,non,sain,False
+rbf_svm,3,Okch1,LISLE SUR TARN,Chardonnay,sain,sain,True
+rbf_svm,3,Okch10,LISLE SUR TARN,Chardonnay,sain,sain,True
+rbf_svm,3,Okch11,LISLE SUR TARN,Chardonnay,sain,sain,True
+rbf_svm,3,Okch2,LISLE SUR TARN,Chardonnay,sain,sain,True
+rbf_svm,3,Okch3,LISLE SUR TARN,Chardonnay,sain,sain,True
+rbf_svm,3,Okch4,LISLE SUR TARN,Chardonnay,sain,sain,True
+rbf_svm,3,Okch5,LISLE SUR TARN,Chardonnay,sain,sain,True
+rbf_svm,3,Okch6,LISLE SUR TARN,Chardonnay,sain,sain,True
+rbf_svm,3,Okch7,LISLE SUR TARN,Chardonnay,sain,sain,True
+rbf_svm,3,Okch8,LISLE SUR TARN,Chardonnay,sain,sain,True
+rbf_svm,3,Okch9,LISLE SUR TARN,Chardonnay,sain,sain,True
+rbf_svm,4,Fddu1,Rabastens,Duras,oui,oui,True
+rbf_svm,4,Fddu2,Rabastens,Duras,oui,oui,True
+rbf_svm,4,Fddu3,Rabastens,Duras,oui,oui,True
+rbf_svm,4,Fddu4,Rabastens,Duras,oui,oui,True
+rbf_svm,4,Fddu5,Rabastens,Duras,oui,oui,True
+rbf_svm,4,Fddu6,Rabastens,Duras,oui,oui,True
+rbf_svm,4,Fddu7,Rabastens,Duras,oui,oui,True
+rbf_svm,4,Fddu8,Rabastens,Duras,oui,oui,True
+rbf_svm,4,Fddu9,Rabastens,Duras,oui,oui,True
+rbf_svm,4,Fdga11,Rabastens,Gamay,oui,oui,True
+rbf_svm,4,Fdga12,Rabastens,Gamay,oui,non,False
+rbf_svm,4,Fdga13,Rabastens,Gamay,oui,oui,True
+rbf_svm,4,Fdga14,Rabastens,Gamay,oui,oui,True
+rbf_svm,4,Fdga15,Rabastens,Gamay,oui,oui,True
+rbf_svm,4,Fdga16,Rabastens,Gamay,oui,non,False
+rbf_svm,4,Fdga17,Rabastens,Gamay,oui,non,False
+rbf_svm,4,Fdga18,Rabastens,Gamay,oui,non,False
+rbf_svm,4,Fdga19,Rabastens,Gamay,oui,non,False
+rbf_svm,4,Nodu1,Rabastens,Duras,non,non,True
+rbf_svm,4,Nodu10,Rabastens,Duras,non,non,True
+rbf_svm,4,Nodu2,Rabastens,Duras,non,non,True
+rbf_svm,4,Nodu3,Rabastens,Duras,non,non,True
+rbf_svm,4,Nodu4,Rabastens,Duras,non,non,True
+rbf_svm,4,Nodu5,Rabastens,Duras,non,non,True
+rbf_svm,4,Nodu6,Rabastens,Duras,non,non,True
+rbf_svm,4,Nodu7,Rabastens,Duras,non,oui,False
+rbf_svm,4,Nodu8,Rabastens,Duras,non,non,True
+rbf_svm,4,Nodu9,Rabastens,Duras,non,non,True
+rbf_svm,4,Noga11,Rabastens,Gamay,non,oui,False
+rbf_svm,4,Noga12,Rabastens,Gamay,non,oui,False
+rbf_svm,4,Noga13,Rabastens,Gamay,non,sain,False
+rbf_svm,4,Noga14,Rabastens,Gamay,non,oui,False
+rbf_svm,4,Noga15,Rabastens,Gamay,non,oui,False
+rbf_svm,4,Noga16,Rabastens,Gamay,non,sain,False
+rbf_svm,4,Noga17,Rabastens,Gamay,non,non,True
+rbf_svm,4,Noga18,Rabastens,Gamay,non,non,True
+rbf_svm,4,Noga19,Rabastens,Gamay,non,sain,False
+rbf_svm,4,Noga20,Rabastens,Gamay,non,non,True
+rbf_svm,4,Okdu1,Rabastens,Duras,sain,sain,True
+rbf_svm,4,Okdu2,Rabastens,Duras,sain,sain,True
+rbf_svm,4,Okdu3,Rabastens,Duras,sain,sain,True
+rbf_svm,4,Okga10,Rabastens,Gamay,sain,non,False
+rbf_svm,4,Okga6,Rabastens,Gamay,sain,sain,True
+rbf_svm,4,Okga7,Rabastens,Gamay,sain,oui,False
+rbf_svm,4,Okga8,Rabastens,Gamay,sain,sain,True
+rbf_svm,4,Okga9,Rabastens,Gamay,sain,oui,False
+rbf_svm,5,Fdco1,Terral,Colombard,oui,oui,True
+rbf_svm,5,Fdco10,Terral,Colombard,oui,oui,True
+rbf_svm,5,Fdco2,Terral,Colombard,oui,oui,True
+rbf_svm,5,Fdco3,Terral,Colombard,oui,oui,True
+rbf_svm,5,Fdco4,Terral,Colombard,oui,oui,True
+rbf_svm,5,Fdco5,Terral,Colombard,oui,oui,True
+rbf_svm,5,Fdco6,Terral,Colombard,oui,oui,True
+rbf_svm,5,Fdco7,Terral,Colombard,oui,oui,True
+rbf_svm,5,Fdco8,Terral,Colombard,oui,sain,False
+rbf_svm,5,Fdco9,Terral,Colombard,oui,sain,False
+rbf_svm,5,Noco1,Terral,Colombard,non,non,True
+rbf_svm,5,Noco2,Terral,Colombard,non,sain,False
+rbf_svm,5,Noco3,Terral,Colombard,non,sain,False
+rbf_svm,5,Noco4,Terral,Colombard,non,non,True
+rbf_svm,5,Noco5,Terral,Colombard,non,sain,False
+rbf_svm,5,Noco6,Terral,Colombard,non,oui,False
+rbf_svm,5,Noco7,Terral,Colombard,non,non,True
+rbf_svm,5,Noco8,Terral,Colombard,non,non,True
+rbf_svm,5,Okco1,Terral,Colombard,sain,sain,True
+rbf_svm,5,Okco2,Terral,Colombard,sain,sain,True
+rbf_svm,5,Okco3,Terral,Colombard,sain,sain,True
+rbf_svm,5,Okco4,Terral,Colombard,sain,sain,True
+rbf_svm,5,Okco5,Terral,Colombard,sain,sain,True
+random_forest,1,Fdfe1,Couffouleux,Fer,oui,non,False
+random_forest,1,Fdfe10,Couffouleux,Fer,oui,non,False
+random_forest,1,Fdfe2,Couffouleux,Fer,oui,non,False
+random_forest,1,Fdfe3,Couffouleux,Fer,oui,non,False
+random_forest,1,Fdfe4,Couffouleux,Fer,oui,non,False
+random_forest,1,Fdfe5,Couffouleux,Fer,oui,non,False
+random_forest,1,Fdfe6,Couffouleux,Fer,oui,non,False
+random_forest,1,Fdfe7,Couffouleux,Fer,oui,oui,True
+random_forest,1,Fdfe8,Couffouleux,Fer,oui,non,False
+random_forest,1,Fdfe9,Couffouleux,Fer,oui,non,False
+random_forest,1,Fdga1,Couffouleux,Gamay,oui,oui,True
+random_forest,1,Fdga10,Couffouleux,Gamay,oui,oui,True
+random_forest,1,Fdga2,Couffouleux,Gamay,oui,oui,True
+random_forest,1,Fdga3,Couffouleux,Gamay,oui,oui,True
+random_forest,1,Fdga4,Couffouleux,Gamay,oui,oui,True
+random_forest,1,Fdga5,Couffouleux,Gamay,oui,oui,True
+random_forest,1,Fdga6,Couffouleux,Gamay,oui,oui,True
+random_forest,1,Fdga7,Couffouleux,Gamay,oui,non,False
+random_forest,1,Fdga8,Couffouleux,Gamay,oui,oui,True
+random_forest,1,Fdga9,Couffouleux,Gamay,oui,non,False
+random_forest,1,Nofe1,Couffouleux,Fer,non,oui,False
+random_forest,1,Nofe10,Couffouleux,Fer,non,non,True
+random_forest,1,Nofe2,Couffouleux,Fer,non,non,True
+random_forest,1,Nofe3,Couffouleux,Fer,non,oui,False
+random_forest,1,Nofe4,Couffouleux,Fer,non,non,True
+random_forest,1,Nofe5,Couffouleux,Fer,non,non,True
+random_forest,1,Nofe6,Couffouleux,Fer,non,oui,False
+random_forest,1,Nofe7,Couffouleux,Fer,non,oui,False
+random_forest,1,Nofe8,Couffouleux,Fer,non,non,True
+random_forest,1,Nofe9,Couffouleux,Fer,non,sain,False
+random_forest,1,Noga1,Couffouleux,Gamay,non,non,True
+random_forest,1,Noga10,Couffouleux,Gamay,non,oui,False
+random_forest,1,Noga2,Couffouleux,Gamay,non,oui,False
+random_forest,1,Noga3,Couffouleux,Gamay,non,oui,False
+random_forest,1,Noga4,Couffouleux,Gamay,non,oui,False
+random_forest,1,Noga5,Couffouleux,Gamay,non,non,True
+random_forest,1,Noga6,Couffouleux,Gamay,non,oui,False
+random_forest,1,Noga7,Couffouleux,Gamay,non,oui,False
+random_forest,1,Noga8,Couffouleux,Gamay,non,sain,False
+random_forest,1,Noga9,Couffouleux,Gamay,non,oui,False
+random_forest,1,Okfe1,Couffouleux,Fer,sain,sain,True
+random_forest,1,Okfe2,Couffouleux,Fer,sain,sain,True
+random_forest,1,Okfe3,Couffouleux,Fer,sain,sain,True
+random_forest,1,Okfe4,Couffouleux,Fer,sain,sain,True
+random_forest,1,Okfe5,Couffouleux,Fer,sain,sain,True
+random_forest,1,Okga1,Couffouleux,Gamay,sain,sain,True
+random_forest,1,Okga2,Couffouleux,Gamay,sain,non,False
+random_forest,1,Okga3,Couffouleux,Gamay,sain,non,False
+random_forest,1,Okga4,Couffouleux,Gamay,sain,non,False
+random_forest,1,Okga5,Couffouleux,Gamay,sain,oui,False
+random_forest,2,Fdll1,DEVT,Loin de l'œil,oui,oui,True
+random_forest,2,Fdll10,DEVT,Loin de l'œil,oui,sain,False
+random_forest,2,Fdll2,DEVT,Loin de l'œil,oui,oui,True
+random_forest,2,Fdll3,DEVT,Loin de l'œil,oui,oui,True
+random_forest,2,Fdll4,DEVT,Loin de l'œil,oui,sain,False
+random_forest,2,Fdll5,DEVT,Loin de l'œil,oui,oui,True
+random_forest,2,Fdll6,DEVT,Loin de l'œil,oui,oui,True
+random_forest,2,Fdll7,DEVT,Loin de l'œil,oui,oui,True
+random_forest,2,Fdll8,DEVT,Loin de l'œil,oui,oui,True
+random_forest,2,Fdll9,DEVT,Loin de l'œil,oui,oui,True
+random_forest,2,Fdmz1,DEVT,Mauzac,oui,non,False
+random_forest,2,Fdmz10,DEVT,Mauzac,oui,non,False
+random_forest,2,Fdmz2,DEVT,Mauzac,oui,oui,True
+random_forest,2,Fdmz3,DEVT,Mauzac,oui,oui,True
+random_forest,2,Fdmz4,DEVT,Mauzac,oui,non,False
+random_forest,2,Fdmz5,DEVT,Mauzac,oui,sain,False
+random_forest,2,Fdmz6,DEVT,Mauzac,oui,non,False
+random_forest,2,Fdmz7,DEVT,Mauzac,oui,sain,False
+random_forest,2,Fdmz8,DEVT,Mauzac,oui,non,False
+random_forest,2,Fdmz9,DEVT,Mauzac,oui,non,False
+random_forest,2,Noll1,DEVT,Loin de l'œil,non,non,True
+random_forest,2,Noll10,DEVT,Loin de l'œil,non,non,True
+random_forest,2,Noll2,DEVT,Loin de l'œil,non,non,True
+random_forest,2,Noll3,DEVT,Loin de l'œil,non,sain,False
+random_forest,2,Noll4,DEVT,Loin de l'œil,non,oui,False
+random_forest,2,Noll5,DEVT,Loin de l'œil,non,non,True
+random_forest,2,Noll6,DEVT,Loin de l'œil,non,sain,False
+random_forest,2,Noll7,DEVT,Loin de l'œil,non,non,True
+random_forest,2,Noll8,DEVT,Loin de l'œil,non,oui,False
+random_forest,2,Noll9,DEVT,Loin de l'œil,non,non,True
+random_forest,2,Nomz1,DEVT,Mauzac,non,oui,False
+random_forest,2,Nomz10,DEVT,Mauzac,non,non,True
+random_forest,2,Nomz2,DEVT,Mauzac,non,oui,False
+random_forest,2,Nomz3,DEVT,Mauzac,non,non,True
+random_forest,2,Nomz4,DEVT,Mauzac,non,non,True
+random_forest,2,Nomz5,DEVT,Mauzac,non,non,True
+random_forest,2,Nomz6,DEVT,Mauzac,non,non,True
+random_forest,2,Nomz7,DEVT,Mauzac,non,non,True
+random_forest,2,Nomz8,DEVT,Mauzac,non,sain,False
+random_forest,2,Nomz9,DEVT,Mauzac,non,non,True
+random_forest,2,Okll1,DEVT,Loin de l'œil,sain,sain,True
+random_forest,2,Okll2,DEVT,Loin de l'œil,sain,sain,True
+random_forest,2,Okll3,DEVT,Loin de l'œil,sain,sain,True
+random_forest,2,Okll4,DEVT,Loin de l'œil,sain,sain,True
+random_forest,2,Okll5,DEVT,Loin de l'œil,sain,sain,True
+random_forest,2,Okmz1,DEVT,Mauzac,sain,sain,True
+random_forest,2,Okmz2,DEVT,Mauzac,sain,sain,True
+random_forest,2,Okmz3,DEVT,Mauzac,sain,sain,True
+random_forest,2,Okmz4,DEVT,Mauzac,sain,sain,True
+random_forest,2,Okmz5,DEVT,Mauzac,sain,sain,True
+random_forest,3,Fdch1,LISLE SUR TARN,Chardonnay,oui,oui,True
+random_forest,3,Fdch10,LISLE SUR TARN,Chardonnay,oui,oui,True
+random_forest,3,Fdch11,LISLE SUR TARN,Chardonnay,oui,oui,True
+random_forest,3,Fdch12,LISLE SUR TARN,Chardonnay,oui,oui,True
+random_forest,3,Fdch2,LISLE SUR TARN,Chardonnay,oui,oui,True
+random_forest,3,Fdch3,LISLE SUR TARN,Chardonnay,oui,oui,True
+random_forest,3,Fdch4,LISLE SUR TARN,Chardonnay,oui,oui,True
+random_forest,3,Fdch5,LISLE SUR TARN,Chardonnay,oui,oui,True
+random_forest,3,Fdch6,LISLE SUR TARN,Chardonnay,oui,oui,True
+random_forest,3,Fdch7,LISLE SUR TARN,Chardonnay,oui,oui,True
+random_forest,3,Fdch8,LISLE SUR TARN,Chardonnay,oui,oui,True
+random_forest,3,Fdch9,LISLE SUR TARN,Chardonnay,oui,oui,True
+random_forest,3,Noch1,LISLE SUR TARN,Chardonnay,non,non,True
+random_forest,3,Noch10,LISLE SUR TARN,Chardonnay,non,non,True
+random_forest,3,Noch11,LISLE SUR TARN,Chardonnay,non,non,True
+random_forest,3,Noch12,LISLE SUR TARN,Chardonnay,non,non,True
+random_forest,3,Noch2,LISLE SUR TARN,Chardonnay,non,non,True
+random_forest,3,Noch3,LISLE SUR TARN,Chardonnay,non,non,True
+random_forest,3,Noch4,LISLE SUR TARN,Chardonnay,non,non,True
+random_forest,3,Noch5,LISLE SUR TARN,Chardonnay,non,non,True
+random_forest,3,Noch6,LISLE SUR TARN,Chardonnay,non,non,True
+random_forest,3,Noch7,LISLE SUR TARN,Chardonnay,non,sain,False
+random_forest,3,Noch8,LISLE SUR TARN,Chardonnay,non,non,True
+random_forest,3,Noch9,LISLE SUR TARN,Chardonnay,non,non,True
+random_forest,3,Okch1,LISLE SUR TARN,Chardonnay,sain,sain,True
+random_forest,3,Okch10,LISLE SUR TARN,Chardonnay,sain,sain,True
+random_forest,3,Okch11,LISLE SUR TARN,Chardonnay,sain,sain,True
+random_forest,3,Okch2,LISLE SUR TARN,Chardonnay,sain,sain,True
+random_forest,3,Okch3,LISLE SUR TARN,Chardonnay,sain,sain,True
+random_forest,3,Okch4,LISLE SUR TARN,Chardonnay,sain,sain,True
+random_forest,3,Okch5,LISLE SUR TARN,Chardonnay,sain,sain,True
+random_forest,3,Okch6,LISLE SUR TARN,Chardonnay,sain,sain,True
+random_forest,3,Okch7,LISLE SUR TARN,Chardonnay,sain,sain,True
+random_forest,3,Okch8,LISLE SUR TARN,Chardonnay,sain,sain,True
+random_forest,3,Okch9,LISLE SUR TARN,Chardonnay,sain,sain,True
+random_forest,4,Fddu1,Rabastens,Duras,oui,oui,True
+random_forest,4,Fddu2,Rabastens,Duras,oui,oui,True
+random_forest,4,Fddu3,Rabastens,Duras,oui,oui,True
+random_forest,4,Fddu4,Rabastens,Duras,oui,oui,True
+random_forest,4,Fddu5,Rabastens,Duras,oui,oui,True
+random_forest,4,Fddu6,Rabastens,Duras,oui,non,False
+random_forest,4,Fddu7,Rabastens,Duras,oui,oui,True
+random_forest,4,Fddu8,Rabastens,Duras,oui,non,False
+random_forest,4,Fddu9,Rabastens,Duras,oui,oui,True
+random_forest,4,Fdga11,Rabastens,Gamay,oui,non,False
+random_forest,4,Fdga12,Rabastens,Gamay,oui,non,False
+random_forest,4,Fdga13,Rabastens,Gamay,oui,oui,True
+random_forest,4,Fdga14,Rabastens,Gamay,oui,oui,True
+random_forest,4,Fdga15,Rabastens,Gamay,oui,oui,True
+random_forest,4,Fdga16,Rabastens,Gamay,oui,non,False
+random_forest,4,Fdga17,Rabastens,Gamay,oui,oui,True
+random_forest,4,Fdga18,Rabastens,Gamay,oui,non,False
+random_forest,4,Fdga19,Rabastens,Gamay,oui,non,False
+random_forest,4,Nodu1,Rabastens,Duras,non,non,True
+random_forest,4,Nodu10,Rabastens,Duras,non,non,True
+random_forest,4,Nodu2,Rabastens,Duras,non,non,True
+random_forest,4,Nodu3,Rabastens,Duras,non,non,True
+random_forest,4,Nodu4,Rabastens,Duras,non,non,True
+random_forest,4,Nodu5,Rabastens,Duras,non,non,True
+random_forest,4,Nodu6,Rabastens,Duras,non,non,True
+random_forest,4,Nodu7,Rabastens,Duras,non,oui,False
+random_forest,4,Nodu8,Rabastens,Duras,non,non,True
+random_forest,4,Nodu9,Rabastens,Duras,non,non,True
+random_forest,4,Noga11,Rabastens,Gamay,non,non,True
+random_forest,4,Noga12,Rabastens,Gamay,non,non,True
+random_forest,4,Noga13,Rabastens,Gamay,non,non,True
+random_forest,4,Noga14,Rabastens,Gamay,non,oui,False
+random_forest,4,Noga15,Rabastens,Gamay,non,oui,False
+random_forest,4,Noga16,Rabastens,Gamay,non,non,True
+random_forest,4,Noga17,Rabastens,Gamay,non,non,True
+random_forest,4,Noga18,Rabastens,Gamay,non,non,True
+random_forest,4,Noga19,Rabastens,Gamay,non,sain,False
+random_forest,4,Noga20,Rabastens,Gamay,non,non,True
+random_forest,4,Okdu1,Rabastens,Duras,sain,sain,True
+random_forest,4,Okdu2,Rabastens,Duras,sain,non,False
+random_forest,4,Okdu3,Rabastens,Duras,sain,sain,True
+random_forest,4,Okga10,Rabastens,Gamay,sain,non,False
+random_forest,4,Okga6,Rabastens,Gamay,sain,sain,True
+random_forest,4,Okga7,Rabastens,Gamay,sain,oui,False
+random_forest,4,Okga8,Rabastens,Gamay,sain,sain,True
+random_forest,4,Okga9,Rabastens,Gamay,sain,sain,True
+random_forest,5,Fdco1,Terral,Colombard,oui,oui,True
+random_forest,5,Fdco10,Terral,Colombard,oui,oui,True
+random_forest,5,Fdco2,Terral,Colombard,oui,oui,True
+random_forest,5,Fdco3,Terral,Colombard,oui,oui,True
+random_forest,5,Fdco4,Terral,Colombard,oui,oui,True
+random_forest,5,Fdco5,Terral,Colombard,oui,oui,True
+random_forest,5,Fdco6,Terral,Colombard,oui,oui,True
+random_forest,5,Fdco7,Terral,Colombard,oui,oui,True
+random_forest,5,Fdco8,Terral,Colombard,oui,oui,True
+random_forest,5,Fdco9,Terral,Colombard,oui,sain,False
+random_forest,5,Noco1,Terral,Colombard,non,non,True
+random_forest,5,Noco2,Terral,Colombard,non,sain,False
+random_forest,5,Noco3,Terral,Colombard,non,sain,False
+random_forest,5,Noco4,Terral,Colombard,non,non,True
+random_forest,5,Noco5,Terral,Colombard,non,sain,False
+random_forest,5,Noco6,Terral,Colombard,non,oui,False
+random_forest,5,Noco7,Terral,Colombard,non,oui,False
+random_forest,5,Noco8,Terral,Colombard,non,non,True
+random_forest,5,Okco1,Terral,Colombard,sain,sain,True
+random_forest,5,Okco2,Terral,Colombard,sain,sain,True
+random_forest,5,Okco3,Terral,Colombard,sain,sain,True
+random_forest,5,Okco4,Terral,Colombard,sain,sain,True
+random_forest,5,Okco5,Terral,Colombard,sain,sain,True
