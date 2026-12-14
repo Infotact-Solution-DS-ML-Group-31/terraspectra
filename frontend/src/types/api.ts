@@ -382,3 +382,120 @@ export interface ModelStatus {
   invalid_manifests: Array<{ manifest: string; error: string; model_id?: string }>;
   scientific_inference_available: boolean;
 }
+
+
+/* VINIoT restricted experimental prediction */
+
+export type VINIoTLabel = 'non' | 'oui' | 'sain';
+
+export type ExperimentalModelFamily =
+  | 'dummy_classifier'
+  | 'logistic_regression'
+  | 'random_forest'
+  | 'rbf_svm';
+
+export type ExperimentalArtifactFormat =
+  | 'safe-classical-json-v1'
+  | 'safe-classical-json-v2';
+
+export type ExperimentalScoreType =
+  | 'uncalibrated_class_probabilities'
+  | 'decision_scores';
+
+export interface ExperimentalDatasetStatus {
+  dataset_id: string;
+  dataset_name: string;
+  source_doi: string;
+  available: boolean;
+  integrity_verified: boolean;
+  feature_sha256: string | null;
+  specimen_count: number;
+  spectral_features: number;
+  class_counts: Record<string, number>;
+  verified_wavelengths: false;
+  verified_measurement_units: false;
+  verified_calibration: false;
+  independent_biological_validation: false;
+  public_inference_enabled: false;
+  message: string;
+}
+
+export interface ExperimentalModelSummary {
+  model_id: string;
+  model_version: '1.0.0';
+  display_name: string;
+  model_family: ExperimentalModelFamily;
+  configuration: 'baseline' | 'optimized';
+  artifact_format: ExperimentalArtifactFormat;
+  artifact_checksum_sha256: string;
+  spectral_features: number;
+  training_sample_count: number;
+  artifact_verified: true;
+  validation_status: 'not_validated';
+  public_inference_eligible: false;
+  research_only: true;
+}
+
+export interface ExperimentalSpecimenSummary {
+  specimen_id: string;
+  original_label: VINIoTLabel;
+  plot: string;
+  variety: string;
+  image_count: number;
+  spectral_observations: number;
+  spectral_features: number;
+  included_in_final_training: true;
+}
+
+export interface ExperimentalPredictRequest {
+  model_id: string;
+  model_version: '1.0.0';
+  specimen_id: string;
+  acknowledge_research_only: true;
+}
+
+export interface ExperimentalPredictionResult {
+  result_id: string;
+  execution_mode: 'viniot_training_specimen_replay';
+  dataset_id: string;
+  source_doi: string;
+
+  model_id: string;
+  model_version: '1.0.0';
+  model_family: ExperimentalModelFamily;
+  artifact_format: ExperimentalArtifactFormat;
+
+  artifact_checksum_sha256: string;
+  manifest_sha256: string;
+  feature_dataset_sha256: string;
+  specimen_feature_sha256: string;
+
+  specimen_id: string;
+  plot: string;
+  variety: string;
+  input_feature_count: number;
+
+  predicted_class: VINIoTLabel;
+  recorded_label: VINIoTLabel;
+  matches_recorded_label: boolean;
+
+  scores: Record<VINIoTLabel, number> | null;
+  score_type: ExperimentalScoreType | null;
+
+  preprocessing_config: Record<string, unknown>;
+  inference_duration_ms: number;
+  created_at: string;
+
+  included_in_final_training: true;
+  independent_evaluation: false;
+  verified_wavelengths: false;
+  verified_measurement_units: false;
+  verified_calibration: false;
+  research_only: true;
+  synthetic_data: false;
+  validation_status: 'not_validated';
+  public_inference_eligible: false;
+  diagnostic_use_permitted: false;
+
+  warnings: string[];
+}

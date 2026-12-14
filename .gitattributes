@@ -1,0 +1,10 @@
+# Preserve exact bytes of checksummed model files.
+data/processed/models/manifests/*.json -text whitespace=cr-at-eol
+data/processed/models/artifacts/*.json -text
+
+# Preserve evaluation report fingerprints.
+data/processed/reports/viniot_classical/evaluation_summary.json -text whitespace=cr-at-eol
+data/processed/reports/viniot_optimized/optimization_summary.json -text whitespace=cr-at-eol
+
+# Preserve local training feature fingerprints if tracked in future.
+data/processed/features/viniot_specimen_features.csv -text whitespace=cr-at-eol

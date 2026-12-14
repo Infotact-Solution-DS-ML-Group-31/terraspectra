@@ -29,6 +29,9 @@ from backend.app.api import (
     geospatial,
 )
 from backend.app.services.upload_service import MAX_UPLOAD_BYTES
+from backend.app.api.experimental import (
+    router as experimental_router,
+)
 
 
 class RequestBodyLimitMiddleware:
@@ -155,6 +158,10 @@ app.include_router(models.router, prefix="/api")
 app.include_router(uploads.router, prefix="/api")
 app.include_router(inference.router, prefix="/api")
 app.include_router(geospatial.router, prefix="/api")
+app.include_router(
+    experimental_router,
+    prefix="/api",
+)
 
 
 @app.get("/")

@@ -22,6 +22,11 @@ import type {
   ModelEntry,
   ModelEvaluation,
   ModelStatus,
+  ExperimentalDatasetStatus,
+  ExperimentalModelSummary,
+  ExperimentalSpecimenSummary,
+  ExperimentalPredictRequest,
+  ExperimentalPredictionResult,
 } from '../types/api';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -40,6 +45,50 @@ async function apiFetch<T>(path: string): Promise<T> {
 }
 
 export const api = {
+
+  getExperimentalDatasetStatus: (): Promise<ExperimentalDatasetStatus> =>
+    apiFetch('/api/experimental/viniot/status'),
+
+  listExperimentalModels: (): Promise<ExperimentalModelSummary[]> =>
+    apiFetch('/api/experimental/viniot/models'),
+
+  listExperimentalSpecimens: (): Promise<ExperimentalSpecimenSummary[]> =>
+    apiFetch('/api/experimental/viniot/specimens'),
+
+  predictExperimental: async (
+    request: ExperimentalPredictRequest,
+  ): Promise<ExperimentalPredictionResult> => {
+    const response = await fetch(
+      `${BASE_URL}/api/experimental/viniot/predict`,
+      {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+        body: JSON.stringify(request),
+      },
+    );
+
+    const body = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      const detail = body?.detail;
+
+      const message =
+        typeof detail?.message === 'string'
+          ? detail.message
+          : typeof detail === 'string'
+            ? detail
+            : `Experimental prediction failed (HTTP ${response.status}).`;
+
+      throw new Error(message);
+    }
+
+    return body as ExperimentalPredictionResult;
+  },
+
   listGeospatialRasters: (): Promise<{ rasters: Array<{ raster_id: string; name: string; provenance: string; width: number; height: number; band_count: number; crs: string | null }> }> =>
     apiFetch('/api/geospatial/rasters'),
 
