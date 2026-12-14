@@ -1,0 +1,72 @@
+{
+  "dataset": "VINIoT grapevine",
+  "source_doi": "10.17632/b33r2dzng8.1",
+  "feature_sha256": "77dd1a08fff84ba42c96349d9db24cae7fde673fbbe38b1ab43d3abfdd336611",
+  "training_sample_count": 204,
+  "spectral_feature_count": 204,
+  "model_count": 3,
+  "registered_model_count": 3,
+  "models": [
+    {
+      "model_id": "viniot-dummy-classifier-fitted",
+      "model_family": "dummy_classifier",
+      "model_version": "1.0.0",
+      "artifact_checksum_sha256": "82eddee6d1d71efd9c9a5544370ed401951c6f36f7d04172818e7feeb945c436",
+      "artifact_size_bytes": 8361,
+      "training_sample_count": 204,
+      "parity_results": {
+        "tested_feature_vectors": 204,
+        "matching_predictions": 204,
+        "prediction_mismatches": 0,
+        "prediction_parity": 1.0,
+        "maximum_probability_difference": null,
+        "probability_parity": null
+      },
+      "registered": true,
+      "validation_status": "not_validated",
+      "public_inference_eligible": false
+    },
+    {
+      "model_id": "viniot-logistic-regression-fitted",
+      "model_family": "logistic_regression",
+      "model_version": "1.0.0",
+      "artifact_checksum_sha256": "68d904cabdda121a1d274182377eec47a0e32c0a1d8005176553c2cd036cc7c6",
+      "artifact_size_bytes": 20914,
+      "training_sample_count": 204,
+      "parity_results": {
+        "tested_feature_vectors": 204,
+        "matching_predictions": 204,
+        "prediction_mismatches": 0,
+        "prediction_parity": 1.0,
+        "maximum_probability_difference": 1.6653345369377348e-15,
+        "probability_parity": true
+      },
+      "registered": true,
+      "validation_status": "not_validated",
+      "public_inference_eligible": false
+    },
+    {
+      "model_id": "viniot-random-forest-fitted",
+      "model_family": "random_forest",
+      "model_version": "1.0.0",
+      "artifact_checksum_sha256": "c742e43459188c45012b4443e93ab088d21a456132969c6c0772f0de41c79d29",
+      "artifact_size_bytes": 850039,
+      "training_sample_count": 204,
+      "parity_results": {
+        "tested_feature_vectors": 204,
+        "matching_predictions": 204,
+        "prediction_mismatches": 0,
+        "prediction_parity": 1.0,
+        "maximum_probability_difference": 0.0,
+        "probability_parity": true
+      },
+      "registered": true,
+      "validation_status": "not_validated",
+      "public_inference_eligible": false
+    }
+  ],
+  "sklearn_version": "1.9.1",
+  "parity_test_scope": "Numerical parity on training feature vectors; not independent predictive validation.",
+  "public_inference_eligible": false,
+  "runtime_seconds": 1.76
+}

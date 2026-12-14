@@ -540,22 +540,34 @@ def _classical_prediction(
             class_labels[0]: -decision, class_labels[1]: decision,
         }, "decision_scores"
     if kind == "random_forest":
+        features = features.astype(np.float32)
         aggregate = np.zeros(len(classes), dtype=np.float64)
+
         for tree in estimator["trees"]:
             node = 0
+
             while tree["children_left"][node] != -1:
                 feature = tree["feature"][node]
+
                 node = (
                     tree["children_left"][node]
-                    if features[feature] <= tree["threshold"][node]
+                    if float(features[feature]) <= tree["threshold"][node]
                     else tree["children_right"][node]
                 )
             values = np.asarray(tree["value"][node], dtype=np.float64)
+
             if values.sum() > 0:
                 aggregate += values / values.sum()
         aggregate /= len(estimator["trees"])
-        scores = {label: float(aggregate[i]) for i, label in enumerate(class_labels)}
-        return class_labels[int(np.argmax(aggregate))], scores, "uncalibrated_class_probabilities"
+        scores = {
+            label: float(aggregate[i])
+            for i, label in enumerate(class_labels)
+            }
+        return(
+             class_labels[int(np.argmax(aggregate))],
+             scores,
+             "uncalibrated_class_probabilities"
+        )
     raise InferenceRuntimeError("invalid_artifact", "The safe classical estimator is unsupported.")
 
 
@@ -992,19 +1004,107 @@ class InferenceRuntime:
 
         canonical, checked_mask = _verify_input_compatibility(cube, manifest, roi_mask)
         start = time.perf_counter()
-        if manifest.artifact_format == "safe-classical-json-v1":
-            if manifest.framework != "scikit-learn" or not manifest.framework_version:
-                raise InferenceRuntimeError("unsupported_framework", "The safe classical model framework metadata is invalid.")
+        if manifest.artifact_format in {
+            "safe-classical-json-v1",
+            "safe-classical-json-v2",
+        }:
+            if (
+                manifest.framework != "scikit-learn"
+                or not manifest.framework_version
+            ):
+                raise InferenceRuntimeError(
+                    "unsupported_framework",
+                    "The safe classical model framework metadata is invalid.",
+                )
+
             import sklearn
-            if sklearn.__version__.split(".")[:2] != manifest.framework_version.split(".")[:2]:
-                raise InferenceRuntimeError("unsupported_framework", "The installed scikit-learn version is incompatible with this artifact.")
-            artifact = _validate_safe_classical_model(
-                _safe_json_load(artifact_path, MAX_SAFE_CLASSICAL_ARTIFACT_BYTES, checksum), manifest,
+
+            if (
+                sklearn.__version__.split(".")[:2]
+                != manifest.framework_version.split(".")[:2]
+            ):
+                raise InferenceRuntimeError(
+                    "unsupported_framework",
+                    "The installed scikit-learn version is incompatible with this artifact.",
+                )
+
+            payload = _safe_json_load(
+                artifact_path,
+                MAX_SAFE_CLASSICAL_ARTIFACT_BYTES,
+                checksum,
             )
-            predicted, scores, score_type = _classical_prediction(
-                artifact, manifest, canonical, checked_mask,
-            )
+
+            if manifest.artifact_format == "safe-classical-json-v1":
+
+                artifact = _validate_safe_classical_model(
+                    payload,
+                    manifest,
+                )
+
+                predicted, scores, score_type = (
+                    _classical_prediction(
+                        artifact,
+                        manifest,
+                        canonical,
+                        checked_mask,
+                    )
+                )
+
+            else:
+
+                # Local import prevents circular dependencies.
+                from src.ml.classical_model_v2 import (
+                    validate_safe_classical_model_v2,
+                    predict_classical_v2,
+                )
+
+                if manifest.input_representation != "mean_spectrum_v1":
+                    raise InferenceRuntimeError(
+                        "invalid_manifest",
+                        "The safe classical v2 runtime requires mean_spectrum_v1 input.",
+                    )
+
+                if (
+                    manifest.preprocessing_config.get("feature_extractor")
+                    != "mean_spectrum_v1"
+                    or manifest.preprocessing_config.get("scaler")
+                    != "artifact_preprocessing_v2"
+                ):
+                    raise InferenceRuntimeError(
+                        "invalid_manifest",
+                        "The fitted v2 preprocessing protocol is unsupported.",
+                    )
+
+                if (
+                    checked_mask is not None
+                    and manifest.preprocessing_config.get("roi_mask_strategy")
+                    != "pixel_subset_mean_v1"
+                ):
+                    raise InferenceRuntimeError(
+                        "incompatible_input",
+                        "This model has no declared ROI-mask preprocessing protocol.",
+                    )
+
+                artifact = validate_safe_classical_model_v2(
+                    payload,
+                    manifest,
+                )
+
+                spectrum = _mean_spectrum(
+                    canonical,
+                    checked_mask,
+                )
+
+                predicted, scores, score_type = (
+                    predict_classical_v2(
+                        artifact,
+                        manifest,
+                        spectrum,
+                    )
+                )
+
             processed = 1
+
         elif manifest.artifact_format == "torch-state-dict-v1":
             if manifest.framework != "pytorch" or not manifest.framework_version:
                 raise InferenceRuntimeError("unsupported_framework", "The PyTorch model framework metadata is invalid.")

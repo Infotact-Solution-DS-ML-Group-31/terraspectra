@@ -123,7 +123,7 @@ class ModelArtifactManifest(BaseModel):
         "mean_spectrum_v1", "spectral_spatial_patch_v1",
     ] | None = None
     artifact_format: Literal[
-        "safe-classical-json-v1", "torch-state-dict-v1",
+        "safe-classical-json-v1","safe-classical-json-v2", "torch-state-dict-v1",
     ] | None = None
     preprocessing_config: dict[str, Any] = Field(default_factory=dict)
     artifact_path: str | None = None
@@ -157,8 +157,17 @@ class ModelArtifactManifest(BaseModel):
                 and len(self.required_wavelengths_nm) != self.required_spectral_bands
             ):
                 raise ValueError("required_wavelengths_nm count must match required_spectral_bands")
-        if self.artifact_format == "safe-classical-json-v1" and self.framework not in {None, "scikit-learn"}:
-            raise ValueError("safe-classical-json-v1 artifacts require the scikit-learn framework")
+        if (
+         self.artifact_format in {
+         "safe-classical-json-v1",
+         "safe-classical-json-v2",
+    }
+         and self.framework not in {None, "scikit-learn"}
+):
+         raise ValueError(
+            "Safe classical JSON artifacts require "
+            "the scikit-learn framework"
+    )
         if self.artifact_format == "torch-state-dict-v1" and self.framework not in {None, "pytorch"}:
             raise ValueError("torch-state-dict-v1 artifacts require the pytorch framework")
         if self.evaluation is None:

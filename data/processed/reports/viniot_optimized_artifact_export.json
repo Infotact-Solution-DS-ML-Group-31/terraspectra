@@ -1,0 +1,153 @@
+{
+  "dataset": "VINIoT grapevine",
+  "source_doi": "10.17632/b33r2dzng8.1",
+  "feature_sha256": "77dd1a08fff84ba42c96349d9db24cae7fde673fbbe38b1ab43d3abfdd336611",
+  "nested_evaluation_sha256": "fc79309f51ce594b8e602c5b1c4fb3c072b44f68567c932707717837cc13c614",
+  "selection_protocol": "LeaveOneGroupOut across five vineyards",
+  "selection_metric": "mean_macro_f1",
+  "selection_folds": [
+    {
+      "fold": 1,
+      "held_out_plot": "Couffouleux",
+      "training_samples": 154,
+      "evaluation_samples": 50
+    },
+    {
+      "fold": 2,
+      "held_out_plot": "DEVT",
+      "training_samples": 154,
+      "evaluation_samples": 50
+    },
+    {
+      "fold": 3,
+      "held_out_plot": "LISLE SUR TARN",
+      "training_samples": 169,
+      "evaluation_samples": 35
+    },
+    {
+      "fold": 4,
+      "held_out_plot": "Rabastens",
+      "training_samples": 158,
+      "evaluation_samples": 46
+    },
+    {
+      "fold": 5,
+      "held_out_plot": "Terral",
+      "training_samples": 181,
+      "evaluation_samples": 23
+    }
+  ],
+  "training_sample_count": 204,
+  "spectral_feature_count": 204,
+  "model_count": 2,
+  "registered_model_count": 2,
+  "total_cross_validation_fits": 300,
+  "final_refit_count": 2,
+  "models": [
+    {
+      "model_id": "viniot-logistic-regression-optimized-fitted",
+      "model_family": "logistic_regression",
+      "model_version": "1.0.0",
+      "artifact_format": "safe-classical-json-v2",
+      "parameter_combinations": 24,
+      "cross_validation_fits": 120,
+      "selection_parameters": {
+        "classifier__C": 1.0,
+        "pca": "pca",
+        "spectral": "identity"
+      },
+      "selection_cv_macro_f1": 0.7106940054122517,
+      "selection_fold_scores": [
+        0.6255736337088027,
+        0.6965352449223418,
+        0.9112698412698412,
+        0.6144636015325671,
+        0.7056277056277057
+      ],
+      "training_sample_count": 204,
+      "input_feature_count": 204,
+      "classifier_input_feature_count": 4,
+      "artifact_checksum_sha256": "29be3db8077675b5026da73ce2dab59dad218c313d41c6e6288275ff6a042549",
+      "artifact_size_bytes": 30299,
+      "training_vector_parity": {
+        "tested_vectors": 204,
+        "matching_predictions": 204,
+        "prediction_mismatches": 0,
+        "prediction_parity": 1.0,
+        "probability_parity": true,
+        "maximum_probability_difference": 1.887379141862766e-15
+      },
+      "additional_vector_parity": {
+        "tested_vectors": 100,
+        "matching_predictions": 100,
+        "prediction_mismatches": 0,
+        "prediction_parity": 1.0,
+        "probability_parity": true,
+        "maximum_probability_difference": 1.1102230246251565e-15
+      },
+      "parity_passed": true,
+      "registered": true,
+      "validation_status": "not_validated",
+      "public_inference_eligible": false,
+      "runtime_seconds": 7.93
+    },
+    {
+      "model_id": "viniot-random-forest-optimized-fitted",
+      "model_family": "random_forest",
+      "model_version": "1.0.0",
+      "artifact_format": "safe-classical-json-v2",
+      "parameter_combinations": 36,
+      "cross_validation_fits": 180,
+      "selection_parameters": {
+        "classifier__max_depth": null,
+        "classifier__max_features": 0.3,
+        "classifier__min_samples_leaf": 3,
+        "spectral": "snv"
+      },
+      "selection_cv_macro_f1": 0.7177013406985655,
+      "selection_fold_scores": [
+        0.597953216374269,
+        0.6797820947682188,
+        0.8257575757575757,
+        0.7246963562753036,
+        0.7603174603174603
+      ],
+      "training_sample_count": 204,
+      "input_feature_count": 204,
+      "classifier_input_feature_count": 204,
+      "artifact_checksum_sha256": "095d9ba6593768974f8e90ec57488165a441abe3fe87c06a3aee6abb7bafd9fc",
+      "artifact_size_bytes": 346491,
+      "training_vector_parity": {
+        "tested_vectors": 204,
+        "matching_predictions": 204,
+        "prediction_mismatches": 0,
+        "prediction_parity": 1.0,
+        "probability_parity": true,
+        "maximum_probability_difference": 5.551115123125783e-17
+      },
+      "additional_vector_parity": {
+        "tested_vectors": 100,
+        "matching_predictions": 100,
+        "prediction_mismatches": 0,
+        "prediction_parity": 1.0,
+        "probability_parity": true,
+        "maximum_probability_difference": 8.673617379884035e-19
+      },
+      "parity_passed": true,
+      "registered": true,
+      "validation_status": "not_validated",
+      "public_inference_eligible": false,
+      "runtime_seconds": 43.31
+    }
+  ],
+  "sklearn_version": "1.9.1",
+  "scientific_limitations": [
+    "Selection scores are not independent test metrics.",
+    "Final models were refitted on all 204 specimens.",
+    "Additional parity vectors are interpolated inputs.",
+    "Numerical parity is not disease accuracy.",
+    "Independent biological validation is unavailable."
+  ],
+  "public_inference_eligible": false,
+  "runtime_seconds": 51.48
+}

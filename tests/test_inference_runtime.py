@@ -645,3 +645,413 @@ def test_upload_resolution_requires_validated_server_id_and_unchanged_content(tm
     path.write_bytes(b"changed")
     with pytest.raises(ValueError, match="checksum"):
         service.resolve_validated_upload(upload_id)
+
+# ============================================================
+# Safe classical JSON v2 end-to-end runtime verification
+# ============================================================
+
+from sklearn.decomposition import PCA
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler, Normalizer
+from sklearn.preprocessing import FunctionTransformer
+
+from src.ml.optimize_viniot_classical import snv_transform
+
+from src.ml.classical_model_v2 import (
+    export_safe_classical_artifact_v2,
+)
+
+def _build_v2_runtime_fixture(
+    tmp_path,
+    family="logistic_regression",
+    allow_roi=False,
+    framework_version=None,
+):
+
+    root, manifests, artifacts, trust = _model_dirs(
+        tmp_path
+    )
+
+    rng = np.random.default_rng(42)
+
+    X_train = rng.normal(
+        0.5, 0.2, size=(120, 16)
+    )
+
+    y_train = np.repeat(
+        ["class-a", "class-b", "class-c"],
+        40,
+    )
+
+    if family == "logistic_regression":
+
+        pipeline = Pipeline([
+            ("spectral", Normalizer(norm="l2")),
+            ("scaler", StandardScaler()),
+            ("pca", PCA(
+                n_components=5,
+                svd_solver="full",
+            )),
+            ("classifier", LogisticRegression(
+                max_iter=3000,
+                random_state=42,
+            )),
+        ])
+
+    elif family == "random_forest":
+
+        pipeline = Pipeline([
+            ("spectral", FunctionTransformer(
+                snv_transform,
+                validate=True,
+            )),
+            ("classifier", RandomForestClassifier(
+                n_estimators=25,
+                random_state=42,
+                n_jobs=1,
+            )),
+        ])
+
+    else:
+        raise ValueError(family)
+
+    pipeline.fit(X_train, y_train)
+
+    artifact = artifacts / "synthetic-v2.json"
+
+    checksum = export_safe_classical_artifact_v2(
+        pipeline,
+        family,
+        artifact,
+    )
+
+    preprocessing = {
+        "feature_extractor": "mean_spectrum_v1",
+        "scaler": "artifact_preprocessing_v2",
+    }
+
+    if allow_roi:
+        preprocessing["roi_mask_strategy"] = (
+            "pixel_subset_mean_v1"
+        )
+
+    manifest_data = {
+        "model_id": f"synthetic-v2-{family}",
+        "model_family": family,
+        "display_name": f"Synthetic v2 {family}",
+        "model_version": "1.0.0",
+        "training_status": "synthetic_smoke_test_only",
+        "training_dataset_id": "synthetic-v2-runtime-fixture",
+        "dataset_provenance": (
+            "Deterministic synthetic software fixture."
+        ),
+        "task_definition": (
+            "Synthetic multiclass runtime verification."
+        ),
+        "disease_classes": [
+            "class-a", "class-b", "class-c"
+        ],
+        "class_mapping": {
+            "class-a": "class-a",
+            "class-b": "class-b",
+            "class-c": "class-c",
+        },
+        "training_sample_count": len(X_train),
+        "required_spectral_bands": 16,
+        "verified_wavelengths_required": False,
+        "measurement_units": "reflectance",
+        "calibration_requirements": [
+            "synthetic-reflectance"
+        ],
+        "sensor_id": "synthetic-sensor",
+        "input_representation": "mean_spectrum_v1",
+        "artifact_format": "safe-classical-json-v2",
+        "preprocessing_config": preprocessing,
+        "artifact_path": artifact.name,
+        "framework": "scikit-learn",
+        "framework_version": (
+            framework_version or sklearn.__version__
+        ),
+        "synthetic_data": True,
+        "validation_status": "software_only",
+        "inference_eligible": False,
+    }
+
+    manifest = _write_manifest_and_registration(
+        root=root,
+        manifests=manifests,
+        artifact_path=artifact,
+        trust_path=trust,
+        data=manifest_data,
+    )
+
+    assert manifest.artifact_checksum_sha256 == checksum
+
+    runtime = _internal_runtime(
+        root,
+        manifests,
+        artifacts,
+        trust,
+    )
+
+    cube = _cube(
+        rng.uniform(
+            0.1, 0.9, size=(4, 4, 16)
+        )
+    )
+
+    return {
+        "root": root,
+        "manifests": manifests,
+        "artifacts": artifacts,
+        "trust": trust,
+        "artifact": artifact,
+        "manifest": manifest,
+        "runtime": runtime,
+        "pipeline": pipeline,
+        "cube": cube,
+    }
+
+
+def _run_v2_fixture(fixture, roi_mask=None):
+
+    return fixture["runtime"].predict(
+        model_id=fixture["manifest"].model_id,
+        model_version=fixture["manifest"].model_version,
+        cube=fixture["cube"],
+        roi_mask=roi_mask,
+    )
+
+
+@pytest.mark.parametrize(
+    "family",
+    ["logistic_regression", "random_forest"],
+)
+def test_v2_trusted_runtime_prediction_parity(
+    tmp_path,
+    family,
+):
+
+    fixture = _build_v2_runtime_fixture(
+        tmp_path,
+        family=family,
+    )
+
+    spectrum = fixture["cube"].data.mean(
+        axis=(0, 1),
+        dtype=np.float64,
+    ).reshape(1, -1)
+
+    pipeline = fixture["pipeline"]
+
+    expected_label = str(
+        pipeline.predict(spectrum)[0]
+    )
+
+    expected_scores = pipeline.predict_proba(
+        spectrum
+    )[0]
+
+    result = _run_v2_fixture(fixture)
+
+    assert result.predicted_class == expected_label
+
+    assert result.synthetic_data is True
+
+    assert result.validation_status == "software_only"
+
+    assert result.processed_sample_count == 1
+
+    assert result.score_type == (
+        "uncalibrated_class_probabilities"
+    )
+
+    assert result.scores is not None
+
+    assert result.artifact_checksum_sha256 == (
+        fixture["manifest"].artifact_checksum_sha256
+    )
+
+    assert result.promotion_review_id == "test-review-001"
+
+    classes = pipeline.named_steps[
+        "classifier"
+    ].classes_
+
+    actual_scores = [
+        result.scores[str(label)]
+        for label in classes
+    ]
+
+    np.testing.assert_allclose(
+        expected_scores,
+        actual_scores,
+        rtol=1e-7,
+        atol=1e-9,
+    )
+
+
+def test_v2_trusted_runtime_roi_parity(tmp_path):
+
+    fixture = _build_v2_runtime_fixture(
+        tmp_path,
+        allow_roi=True,
+    )
+
+    mask = np.zeros(
+        (4, 4),
+        dtype=bool,
+    )
+
+    mask[:2, :2] = True
+
+    spectrum = fixture["cube"].data[mask].mean(
+        axis=0,
+        dtype=np.float64,
+    ).reshape(1, -1)
+
+    pipeline = fixture["pipeline"]
+
+    expected_label = str(
+        pipeline.predict(spectrum)[0]
+    )
+
+    expected_scores = pipeline.predict_proba(
+        spectrum
+    )[0]
+
+    result = _run_v2_fixture(
+        fixture,
+        roi_mask=mask,
+    )
+
+    assert result.predicted_class == expected_label
+
+    classes = pipeline.named_steps[
+        "classifier"
+    ].classes_
+
+    actual_scores = [
+        result.scores[str(label)]
+        for label in classes
+    ]
+
+    np.testing.assert_allclose(
+        expected_scores,
+        actual_scores,
+        rtol=1e-7,
+        atol=1e-9,
+    )
+
+
+def test_v2_runtime_rejects_undeclared_roi(tmp_path):
+
+    fixture = _build_v2_runtime_fixture(
+        tmp_path,
+        allow_roi=False,
+    )
+
+    mask = np.ones(
+        (4, 4),
+        dtype=bool,
+    )
+
+    with pytest.raises(
+        InferenceRuntimeError,
+        match="ROI",
+    ):
+        _run_v2_fixture(
+            fixture,
+            roi_mask=mask,
+        )
+
+
+def test_v2_runtime_rejects_incompatible_framework(
+    tmp_path,
+):
+
+    fixture = _build_v2_runtime_fixture(
+        tmp_path,
+        framework_version="999.999.0",
+    )
+
+    with pytest.raises(
+        InferenceRuntimeError,
+        match="incompatible",
+    ):
+        _run_v2_fixture(fixture)
+
+
+def test_v2_runtime_rejects_tampered_artifact(
+    tmp_path,
+):
+
+    fixture = _build_v2_runtime_fixture(
+        tmp_path
+    )
+
+    artifact = fixture["artifact"]
+
+    payload = json.loads(
+        artifact.read_text(encoding="utf-8")
+    )
+
+    payload["feature_count"] = 15
+
+    artifact.write_text(
+        json.dumps(payload),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(
+        InferenceRuntimeError,
+        match="checksum",
+    ):
+        _run_v2_fixture(fixture)
+
+
+def test_v2_runtime_rejects_untrusted_artifact(
+    tmp_path,
+):
+
+    fixture = _build_v2_runtime_fixture(
+        tmp_path
+    )
+
+    fixture["trust"].write_text(
+        json.dumps({"registrations": []}),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(InferenceRuntimeError):
+        _run_v2_fixture(fixture)
+
+
+def test_v2_runtime_rejects_public_fixture_execution(
+    tmp_path,
+):
+
+    fixture = _build_v2_runtime_fixture(
+        tmp_path
+    )
+
+    public_runtime = InferenceRuntime(
+        manifest_root=fixture["manifests"],
+        artifact_root=fixture["artifacts"],
+        trust_registry_path=fixture["trust"],
+        model_root=fixture["root"],
+        policy=RuntimePolicy(
+            internal_software_test=False,
+            allow_synthetic_artifacts=False,
+        ),
+    )
+
+    with pytest.raises(InferenceRuntimeError):
+
+        public_runtime.predict(
+            model_id=fixture["manifest"].model_id,
+            model_version=fixture["manifest"].model_version,
+            cube=fixture["cube"],
+        )
