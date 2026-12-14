@@ -129,3 +129,98 @@ Final selection cross-validation scores must not be reported as independent test
 - Real deep learning model training.
 - Disease segmentation and temporal forecasting.
 - Final documentation and presentation updates.
+
+---
+
+## F6.4.3D — Multiclass RBF SVM Extension
+
+### Implementation Summary
+
+The safe classical JSON v2 format has been extended to support multiclass RBF Support Vector Machines.
+
+The implementation preserves backward compatibility with existing binary SVM artifacts and other classical classifier families.
+
+### Supported Numerical Operations
+
+- Multiclass support vector serialization.
+- Per-class support vector counts.
+- Dual coefficient and intercept serialization.
+- Fitted RBF kernel gamma.
+- One-vs-one decision calculations.
+- One-vs-rest decision-score aggregation.
+- LIBSVM-compatible class voting and tie handling.
+- Manifest-based class label mapping.
+- Identity, L2 and SNV spectral preprocessing.
+- StandardScaler and non-whitened PCA.
+- Artifact dimension and finite-value validation.
+
+SVM decision scores are explicitly identified as decision scores rather than probabilities.
+
+### Baseline SVM Artifact
+
+- Model ID: viniot-rbf-svm-fitted
+- Version: 1.0.0
+- Artifact format: Safe Classical JSON v2
+- Kernel: RBF
+- Regularization C: 1.0
+- Gamma: scale
+- Fitted gamma: 0.004901960784313725
+- Training specimens: 204
+- Spectral features: 204
+- Support vectors: 166
+- Support vectors per class: 75, 63, 28
+- Artifact size: 676,552 bytes
+- Prediction parity: 304/304
+- Decision-score parity: Passed
+
+### Optimized SVM Artifact
+
+- Model ID: viniot-rbf-svm-optimized-fitted
+- Version: 1.0.0
+- Artifact format: Safe Classical JSON v2
+- Kernel: RBF
+- Regularization C: 10.0
+- Gamma: scale
+- Fitted gamma: 0.004901960784313725
+- Spectral preprocessing: Identity
+- StandardScaler: Enabled
+- PCA: Disabled
+- Training specimens: 204
+- Spectral features: 204
+- Support vectors: 132
+- Support vectors per class: 63, 49, 20
+- Artifact size: 540,553 bytes
+- Selection CV Macro F1: 0.6892727659910322
+- Prediction parity: 304/304
+- Decision-score parity: Passed
+
+The optimized configuration was selected using 54 parameter combinations across five vineyard-based folds. The process involved 270 cross-validation fits and two final model fits, with a total export runtime of 9.51 seconds.
+
+### Automated Testing
+
+- Multiclass SVM numerical tests: 27 passed.
+- Safe JSON v2 SVM integration tests: 13 passed.
+- Trusted SVM runtime tests: 7 passed.
+- Full regression suite before final SVM export: 259 passed.
+
+The trusted runtime tests cover whole-cube and ROI prediction parity, unsupported ROI rejection, artifact tampering, missing trust registration, framework incompatibility and public execution restrictions.
+
+### Updated Registry Status
+
+As of 14 December 2026:
+
+- Total model registry entries: 21.
+- Real-data evaluated configurations: 7.
+- Verified fitted artifacts: 7.
+- Discovery errors: 0.
+- Public inference eligible models: 0.
+- Total fitted artifact storage: approximately 2.36 MiB.
+- Total successful numerical prediction comparisons across fitted artifacts: 1,828.
+
+### Scientific Restrictions
+
+The fitted VINIoT models remain experimental. Their numerical agreement with scikit-learn does not establish independent disease classification accuracy.
+
+The original class definitions, biological plant identity, exact wavelengths, measurement units and calibration require further verification.
+
+No fitted artifact has been approved for public scientific inference.

@@ -36,12 +36,25 @@ from src.ml.inference_runtime import (
 
 from src.ml.model_artifacts import ModelArtifactManifest
 
+from sklearn.svm import SVC
+
+from src.ml.svm_multiclass import (
+    ESTIMATOR_KIND,
+    SVMArtifactError,
+    serialize_multiclass_svm,
+    validate_multiclass_svm,
+    predict_multiclass_svm,
+)
+
+from src.ml.inference_runtime import _manifest_class_labels
 
 SUPPORTED_FAMILIES = {
     "dummy_classifier": DummyClassifier,
     "logistic_regression": LogisticRegression,
     "random_forest": RandomForestClassifier,
+    "rbf_svm": SVC,
 }
+
 
 
 def build_classifier_payload(
@@ -71,6 +84,16 @@ def build_classifier_payload(
             "Classifier feature count mismatch."
         )
 
+    # Dedicated multiclass SVM serializer.
+    if (
+        model_family == "rbf_svm"
+        and len(classifier.classes_) >= 3
+    ):
+        return serialize_multiclass_svm(
+            classifier,
+            feature_count,
+        )
+
     if (
         model_family == "logistic_regression"
         and classifier.solver == "liblinear"
@@ -80,11 +103,9 @@ def build_classifier_payload(
             "Unsupported multiclass logistic configuration."
         )
 
-    # The existing v1 exporter already supports
-    # these fitted classifier types.
-    #
-    # Use an identity scaler so that the classifier
-    # receives the already-preprocessed features.
+    # Preserve the existing v1 serializer for
+    # Dummy, Logistic Regression, Random Forest
+    # and binary RBF SVM.
 
     identity = StandardScaler(
         with_mean=False,
@@ -228,12 +249,12 @@ def classifier_adapter_manifest(
 
 
 
+
 def validate_safe_classical_model_v2(
     payload: Any,
     manifest: ModelArtifactManifest,
 ) -> dict:
 
-    # Validate the external manifest format first.
     if manifest.artifact_format != "safe-classical-json-v2":
         raise InferenceRuntimeError(
             "invalid_artifact",
@@ -309,8 +330,58 @@ def validate_safe_classical_model_v2(
             "Preprocessing feature count mismatch.",
         )
 
-    # Reuse the existing v1 classifier validation.
-    adapter = classifier_adapter_payload(payload)
+    estimator = payload["estimator"]
+
+    if not isinstance(estimator, dict):
+        raise InferenceRuntimeError(
+            "invalid_artifact",
+            "Invalid classifier structure.",
+        )
+
+    if estimator.get("kind") == ESTIMATOR_KIND:
+
+        if manifest.model_family != "rbf_svm":
+            raise InferenceRuntimeError(
+                "invalid_artifact",
+                "Multiclass SVM model family mismatch.",
+            )
+
+        try:
+            validate_multiclass_svm(
+                estimator,
+                output_count,
+            )
+
+        except SVMArtifactError as exc:
+            raise InferenceRuntimeError(
+                "invalid_artifact",
+                str(exc),
+            ) from exc
+
+        labels = _manifest_class_labels(
+            manifest,
+            estimator["classes"],
+        )
+
+        if len(set(labels)) != len(labels):
+            raise InferenceRuntimeError(
+                "invalid_manifest",
+                "Duplicate mapped SVM class labels.",
+            )
+
+        if set(labels) != set(manifest.disease_classes):
+            raise InferenceRuntimeError(
+                "invalid_manifest",
+                "SVM class labels differ from the manifest.",
+            )
+
+        return payload
+
+    # Existing classifier validation path.
+
+    adapter = classifier_adapter_payload(
+        payload
+    )
 
     adapter_manifest = classifier_adapter_manifest(
         manifest,
@@ -326,6 +397,7 @@ def validate_safe_classical_model_v2(
 
 
 
+
 def predict_classical_v2(
     artifact: dict,
     manifest: ModelArtifactManifest,
@@ -333,8 +405,8 @@ def predict_classical_v2(
 ):
 
     # Numerical prediction helper.
-    # Public trust and compatibility gates belong
-    # to the outer InferenceRuntime.
+    # Trust and compatibility checks remain the
+    # responsibility of the outer InferenceRuntime.
 
     try:
 
@@ -349,27 +421,74 @@ def predict_classical_v2(
             str(exc),
         ) from exc
 
-    adapter = classifier_adapter_payload(
-        artifact
-    )
+    estimator = artifact["estimator"]
 
-    adapter_manifest = classifier_adapter_manifest(
-        manifest,
-        features.size,
-    )
+    if estimator.get("kind") == ESTIMATOR_KIND:
 
-    # Adapt the transformed feature vector to the
-    # existing classifier's numerical interface.
-    #
-    # This is not a real spatial hyperspectral cube.
-    data = features.reshape(1, 1, -1)
+        if manifest.model_family != "rbf_svm":
+            raise InferenceRuntimeError(
+                "invalid_artifact",
+                "Multiclass SVM model family mismatch.",
+            )
 
-    label, scores, score_type = _classical_prediction(
-        adapter,
-        adapter_manifest,
-        data,
-        None,
-    )
+        try:
+
+            raw_label, raw_scores, score_type = (
+                predict_multiclass_svm(
+                    estimator,
+                    features,
+                )
+            )
+
+        except SVMArtifactError as exc:
+            raise InferenceRuntimeError(
+                "invalid_model_output",
+                str(exc),
+            ) from exc
+
+        raw_classes = estimator["classes"]
+
+        mapped_classes = _manifest_class_labels(
+            manifest,
+            raw_classes,
+        )
+
+        label_mapping = {
+            str(raw): mapped
+            for raw, mapped in zip(
+                raw_classes,
+                mapped_classes,
+            )
+        }
+
+        label = label_mapping[str(raw_label)]
+
+        scores = {
+            label_mapping[str(name)]: float(value)
+            for name, value in raw_scores.items()
+        }
+
+    else:
+
+        adapter = classifier_adapter_payload(
+            artifact
+        )
+
+        adapter_manifest = classifier_adapter_manifest(
+            manifest,
+            features.size,
+        )
+
+        data = features.reshape(1, 1, -1)
+
+        label, scores, score_type = (
+            _classical_prediction(
+                adapter,
+                adapter_manifest,
+                data,
+                None,
+            )
+        )
 
     if scores is not None:
 

@@ -9,6 +9,7 @@ import pytest
 import sklearn
 import torch
 from sklearn.metrics import accuracy_score, balanced_accuracy_score, confusion_matrix, f1_score
+from sklearn.svm import SVC
 from fastapi.testclient import TestClient
 
 from backend.app.schemas.inference import PredictionResult
@@ -699,7 +700,6 @@ def _build_v2_runtime_fixture(
                 random_state=42,
             )),
         ])
-
     elif family == "random_forest":
 
         pipeline = Pipeline([
@@ -711,6 +711,28 @@ def _build_v2_runtime_fixture(
                 n_estimators=25,
                 random_state=42,
                 n_jobs=1,
+            )),
+        ])
+
+    elif family == "rbf_svm":
+
+        pipeline = Pipeline([
+            ("spectral", FunctionTransformer(
+                snv_transform,
+                validate=True,
+            )),
+            ("scaler", StandardScaler()),
+            ("pca", PCA(
+                n_components=5,
+                svd_solver="full",
+            )),
+            ("classifier", SVC(
+                kernel="rbf",
+                C=1.0,
+                gamma="scale",
+                class_weight="balanced",
+                decision_function_shape="ovr",
+                break_ties=False,
             )),
         ])
 
@@ -1035,6 +1057,227 @@ def test_v2_runtime_rejects_public_fixture_execution(
 
     fixture = _build_v2_runtime_fixture(
         tmp_path
+    )
+
+    public_runtime = InferenceRuntime(
+        manifest_root=fixture["manifests"],
+        artifact_root=fixture["artifacts"],
+        trust_registry_path=fixture["trust"],
+        model_root=fixture["root"],
+        policy=RuntimePolicy(
+            internal_software_test=False,
+            allow_synthetic_artifacts=False,
+        ),
+    )
+
+    with pytest.raises(InferenceRuntimeError):
+
+        public_runtime.predict(
+            model_id=fixture["manifest"].model_id,
+            model_version=fixture["manifest"].model_version,
+            cube=fixture["cube"],
+        )
+
+
+# ============================================================
+# Trusted multiclass SVM v2 runtime verification
+# ============================================================
+
+
+@pytest.mark.parametrize(
+    "use_roi",
+    [False, True],
+)
+def test_v2_trusted_svm_runtime_parity(
+    tmp_path,
+    use_roi,
+):
+
+    fixture = _build_v2_runtime_fixture(
+        tmp_path,
+        family="rbf_svm",
+        allow_roi=use_roi,
+    )
+
+    pipeline = fixture["pipeline"]
+
+    cube = fixture["cube"]
+
+    if use_roi:
+
+        mask = np.zeros(
+            (4, 4),
+            dtype=bool,
+        )
+
+        mask[:2, :2] = True
+
+        spectrum = cube.data[mask].mean(
+            axis=0,
+            dtype=np.float64,
+        )
+
+    else:
+
+        mask = None
+
+        spectrum = cube.data.mean(
+            axis=(0, 1),
+            dtype=np.float64,
+        )
+
+    spectrum = spectrum.reshape(1, -1)
+
+    expected_label = str(
+        pipeline.predict(spectrum)[0]
+    )
+
+    expected_scores = (
+        pipeline.decision_function(spectrum)[0]
+    )
+
+    result = _run_v2_fixture(
+        fixture,
+        roi_mask=mask,
+    )
+
+    assert result.predicted_class == expected_label
+
+    assert result.score_type == "decision_scores"
+
+    assert result.synthetic_data is True
+
+    assert result.validation_status == "software_only"
+
+    assert result.processed_sample_count == 1
+
+    assert result.promotion_review_id == "test-review-001"
+
+    assert result.artifact_checksum_sha256 == (
+        fixture["manifest"].artifact_checksum_sha256
+    )
+
+    assert result.scores is not None
+
+    classes = pipeline.named_steps[
+        "classifier"
+    ].classes_
+
+    actual_scores = [
+        result.scores[str(label)]
+        for label in classes
+    ]
+
+    np.testing.assert_allclose(
+        expected_scores,
+        actual_scores,
+        rtol=1e-7,
+        atol=1e-9,
+    )
+
+
+def test_v2_svm_runtime_rejects_undeclared_roi(
+    tmp_path,
+):
+
+    fixture = _build_v2_runtime_fixture(
+        tmp_path,
+        family="rbf_svm",
+        allow_roi=False,
+    )
+
+    mask = np.ones(
+        (4, 4),
+        dtype=bool,
+    )
+
+    with pytest.raises(
+        InferenceRuntimeError,
+        match="ROI",
+    ):
+
+        _run_v2_fixture(
+            fixture,
+            roi_mask=mask,
+        )
+
+
+def test_v2_svm_runtime_rejects_tampering(
+    tmp_path,
+):
+
+    fixture = _build_v2_runtime_fixture(
+        tmp_path,
+        family="rbf_svm",
+    )
+
+    path = fixture["artifact"]
+
+    payload = json.loads(
+        path.read_text(encoding="utf-8")
+    )
+
+    payload["estimator"]["gamma"] *= 2.0
+
+    path.write_text(
+        json.dumps(payload),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(
+        InferenceRuntimeError,
+        match="checksum",
+    ):
+
+        _run_v2_fixture(fixture)
+
+
+def test_v2_svm_runtime_rejects_untrusted_artifact(
+    tmp_path,
+):
+
+    fixture = _build_v2_runtime_fixture(
+        tmp_path,
+        family="rbf_svm",
+    )
+
+    fixture["trust"].write_text(
+        json.dumps({
+            "registrations": []
+        }),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(InferenceRuntimeError):
+
+        _run_v2_fixture(fixture)
+
+
+def test_v2_svm_runtime_rejects_framework_mismatch(
+    tmp_path,
+):
+
+    fixture = _build_v2_runtime_fixture(
+        tmp_path,
+        family="rbf_svm",
+        framework_version="999.999.0",
+    )
+
+    with pytest.raises(
+        InferenceRuntimeError,
+        match="incompatible",
+    ):
+
+        _run_v2_fixture(fixture)
+
+
+def test_v2_svm_runtime_rejects_public_execution(
+    tmp_path,
+):
+
+    fixture = _build_v2_runtime_fixture(
+        tmp_path,
+        family="rbf_svm",
     )
 
     public_runtime = InferenceRuntime(
