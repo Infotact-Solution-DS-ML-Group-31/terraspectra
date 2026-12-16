@@ -8,14 +8,14 @@ Visual crop inspection can miss subtle or early changes and is difficult to stan
 
 ## Project objectives and status
 
-The original project brief/assignment document was not found in the repository. The scope below is reconstructed from [Phase F4.1 traceability](docs/phase_f4_1_requirements_traceability.md) and later implementation evidence; it does not replace the original requirements.
+The original project brief/assignment document was not found in the repository during the earlier audit; it is available separately in the project context. The scope below is reconstructed from [Phase F4.1 traceability](docs/phase_f4_1_requirements_traceability.md) and later implementation evidence; it does not replace the original requirements.
 
 | Objective | Current status |
 |---|---|
 | Hyperspectral data ingestion, validation, and spectral analysis | Implemented for the formats and datasets described in [Dataset documentation](docs/DATASET_DOCUMENTATION.md); only a small subset of source data is locally present |
 | Dimensionality reduction and exploratory unsupervised analysis | Per-cube PCA and K-Means workflows implemented; results are exploratory, not disease labels |
-| Classical ML and deep-learning architectures | Training/evaluation software and DummyClassifier, Logistic Regression, RBF SVM, Random Forest, compact 3D-CNN, compact ViT, and hybrid 3D-CNN+ViT implementations exist; no eligible real disease model or real supervised performance result |
-| Disease detection research | Blocked by insufficient validated, class-diverse biological data; public inference integration is also incomplete |
+| Classical ML and deep-learning architectures | Training/evaluation software and DummyClassifier, Logistic Regression, RBF SVM, Random Forest, compact 3D-CNN, compact ViT, and hybrid 3D-CNN+ViT implementations exist; spectral MLP and 1D-CNN also evaluated on real VINIoT features; no publicly eligible model |
+| Disease detection research | Restricted VINIoT training-specimen replay implemented; independent validation and public inference remain unavailable |
 | Geospatial visualization and raster handling | Synthetic and uploaded GeoTIFF workflows implemented; browser verification remains limited |
 | Temporal forecasting | Three-week disease forecasting is not implemented; no validated longitudinal disease target/model |
 | Disease segmentation | Not implemented |
@@ -28,7 +28,7 @@ The original project brief/assignment document was not found in the repository. 
 - Classical ML pipelines and optional PyTorch model/trainer/checkpoint software.
 - Secure, quota-limited temporary uploads and a registry that reports model availability.
 - GeoTIFF metadata, windowed reads, tiling/stitching, GeoJSON validation, area calculation, preview overlays, exploratory cosine-dissimilarity maps, and georeferenced exports.
-- React analytics dashboard. The prediction view intentionally displays an unavailable state.
+- React analytics dashboard. Disease Prediction supports nine restricted fitted VINIoT models when explicitly enabled.
 
 These are engineering capabilities; they do not establish predictive accuracy or validated agricultural outcomes.
 
@@ -122,7 +122,7 @@ The navigation views are Overview, Dataset Explorer, Spectral Analytics, ROI Com
 
 ## Testing and verification
 
-The latest F4.7 recorded baseline was **133 Python tests passed** (including **70 focused regression tests**), TypeScript and production frontend build passed, and `npm audit` reported zero vulnerabilities. The frontend build emitted advisory large-chunk warnings. Browser verification confirmed key views and GIS interactions, but not visual map alignment, reduced-viewport behavior, or browser-side download saving. Passing software tests do **not** measure disease-prediction accuracy. See the [Testing report](docs/TESTING_REPORT.md).
+The historical F4.7 recorded baseline was **133 Python tests passed** (including **70 focused regression tests**), TypeScript and production frontend build passed, and `npm audit` reported zero vulnerabilities. The frontend build emitted advisory large-chunk warnings. Browser verification confirmed key views and GIS interactions, but not visual map alignment, reduced-viewport behavior, or browser-side download saving. Passing software tests do **not** measure disease-prediction accuracy. See the [Testing report](docs/TESTING_REPORT.md).
 
 ## Application preview
 
@@ -154,7 +154,7 @@ Additional captured application views and the evidence inventory are listed in [
 ## Limitations
 
 - Insufficient validated, class-diverse biological data; **zero eligible real trained disease models**.
-- No validated supervised disease-classification result is available; model implementations do not constitute an evaluated classifier.
+- Exploratory grouped VINIoT evaluation exists; final fitted artifacts lack independent validation.
 - Public model-to-artifact-to-preprocessing-to-route inference integration is incomplete.
 - Disease segmentation and a historical disease-progression timeline are not implemented.
 - Three-week disease forecasting and five-acre disease-risk assessment are unsupported.
@@ -173,3 +173,8 @@ Scientifically justified next steps include acquiring calibrated, labelled data;
 Git author metadata identifies **Kuldeep Katre** as a repository contributor; it does not establish individual ownership of every project task. TerraSpectra was undertaken in the **Infotact Solutions** Data Science and Machine Learning internship context.
 
 Dataset source attribution and citation details are listed in [Dataset documentation](docs/DATASET_DOCUMENTATION.md), including DataverseLV records, Zenodo DOI `10.5281/zenodo.15800414`, and the USDA Ag Data Commons candidate. No repository software license file is present; no software license is asserted here.
+
+
+## F6.11 current checkpoint
+
+25 registry entries, nine model families, nine real evaluated configurations and nine verified fitted artifacts. Zero public eligible models. Latest recorded full suite: 785 passed, one skipped, two warnings (before final Model Explorer corrections). See [methodology](docs/phase_f6_11_spectral_neural_models.md), [results](docs/phase_f6_11_neural_evaluation_results.md), and [restricted inference](docs/phase_f6_11_neural_inference_integration.md). To enable local replay, set `$env:TERRASPECTRA_ENABLE_VINIOT_EXPERIMENTS="true"` before backend startup; install optional PyTorch for neural models. The tracked derived VINIoT feature CSV is distinct from ignored raw data. Historical screenshots and final report/presentation predate this checkpoint and will be refreshed at final delivery.

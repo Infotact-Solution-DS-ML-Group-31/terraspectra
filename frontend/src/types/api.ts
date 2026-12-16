@@ -322,6 +322,13 @@ export interface ModelEvaluation {
   dataset_domain: string | null;
   protocol: string | null;
   training_curves: Record<string, number[]> | null;
+  aggregation_method?: 'mean_seed_pooled_metrics' | null;
+  evaluation_seed_count?: number | null;
+  evaluation_prediction_count?: number | null;
+  evaluation_seeds?: number[] | null;
+  seed_metrics?: Record<string, ModelMetrics> | null;
+  seed_confusion_matrices?: Record<string, number[][]> | null;
+  seed_macro_f1_std?: number | null;
   reason: string | null;
   synthetic_metrics_are_not_reported: boolean;
   comparison_compatible: boolean;
@@ -392,11 +399,14 @@ export type ExperimentalModelFamily =
   | 'dummy_classifier'
   | 'logistic_regression'
   | 'random_forest'
-  | 'rbf_svm';
+  | 'rbf_svm'
+  | 'spectral_mlp'
+  | 'spectral_cnn1d';
 
 export type ExperimentalArtifactFormat =
   | 'safe-classical-json-v1'
-  | 'safe-classical-json-v2';
+  | 'safe-classical-json-v2'
+  | 'safe-spectral-neural-json-v1';
 
 export type ExperimentalScoreType =
   | 'uncalibrated_class_probabilities'
@@ -425,7 +435,7 @@ export interface ExperimentalModelSummary {
   model_version: '1.0.0';
   display_name: string;
   model_family: ExperimentalModelFamily;
-  configuration: 'baseline' | 'optimized';
+  configuration: 'baseline' | 'optimized' | 'final_spectral';
   artifact_format: ExperimentalArtifactFormat;
   artifact_checksum_sha256: string;
   spectral_features: number;

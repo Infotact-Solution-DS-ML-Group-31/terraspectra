@@ -124,7 +124,7 @@ def test_list_experimental_models(service):
 
     models = service.list_models()
 
-    assert len(models) == 7
+    assert len(models) == 9
 
     assert {
         model.model_id
@@ -162,7 +162,7 @@ def test_specimen_listing(real_data_service):
 
 @pytest.mark.parametrize(
     "model_id",
-    list(MODEL_PINS),
+    list(EXPECTED_PREDICTIONS),
 )
 def test_actual_prediction_regression(
     real_data_service,

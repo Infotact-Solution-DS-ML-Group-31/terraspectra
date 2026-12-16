@@ -28,7 +28,7 @@ PyTorch is kept separate from `requirements.txt`. To install the optional CPU/de
 
 The checked environment used `torch 2.15.0+cpu`. Before using CUDA, select the wheel/index command for the exact operating system, Python, driver, and CUDA runtime using the official [PyTorch installation selector](https://pytorch.org/get-started/locally/); do not assume the CPU manifest enables a GPU. GPU behavior has not been certified.
 
-Deep-learning model modules, training helpers, checkpoint tests, and `tests/test_deep_learning.py` require PyTorch. The entire Python suite imports those tests, so install the optional dependency to reproduce the full test run. Real disease inference is unavailable even when PyTorch is installed.
+Deep-learning model modules, training helpers, checkpoint tests, and `tests/test_deep_learning.py` require PyTorch. The entire Python suite imports those tests, so install the optional dependency to reproduce the full test run. Public scientific disease inference is unavailable even when PyTorch is installed; restricted neural training-specimen replay is supported.
 
 ## Generate local demonstration fixtures
 
@@ -89,8 +89,18 @@ Use **Ctrl+C** in each terminal to stop its server.
 
 ## Restore real datasets separately
 
-A fresh Git clone does not include ignored `data/raw/` files, saved analytical artifacts, or generated fixtures. The currently available local datasets and provenance are described in [Dataset documentation](DATASET_DOCUMENTATION.md). Obtain real data only from the cited official repositories, preserve source licenses and checksums, and keep pathogen/source/calibration namespaces separate. Do not fabricate missing cubes or controls. The Botrytis repository's full collection requires separate access; the USDA candidate was not downloaded.
+A fresh Git clone does not include ignored `data/raw/` files, saved analytical artifacts, or generated fixtures. The currently available local datasets and provenance are described in [Dataset documentation](DATASET_DOCUMENTATION.md). Obtain real data only from the cited official repositories, preserve source licenses and checksums, and keep pathogen/source/calibration namespaces separate. Do not fabricate missing cubes or controls. The Botrytis repository's full collection requires separate access; the USDA candidate was not fully acquired; a later partial download was discontinued.
 
 ## Reproducibility status
 
 The F4.7 maintained environment verified fixture generation, actual backend/frontend local startup, `npm ci --dry-run`, frontend production build, and the 133-test Python suite. During F5.1, a separate shallow clone successfully installed core Python requirements and optional CPU PyTorch, generated all three fixtures, ran clean `npm ci` and the production build, and passed FastAPI TestClient health/GIS smoke requests. This clean-clone check used the in-process TestClient; a separate Uvicorn process was not started from that clone. See the [Testing report](TESTING_REPORT.md) for outcomes and warnings.
+
+
+## F6.11 experimental replay and verification
+
+Install optional PyTorch as above. From the repository root set `$env:TERRASPECTRA_ENABLE_VINIOT_EXPERIMENTS="true"` before starting the backend. The tracked VINIoT feature CSV and fitted artifacts are required; raw datasets are not required for replay. Keep exact byte fingerprints intact. Run the read-only verification commands in [neural methodology](phase_f6_11_spectral_neural_models.md), then `python -m pytest tests/ -q`. Frontend: `npm ci`, `npx tsc --noEmit`, `npm run build` from frontend. See the subsequent isolated staged snapshot results in the Testing report; dependency ranges are not a fully locked Python environment.
+
+
+### Portable tests and original-data integration checks
+
+The full test command can be run without restoring raw datasets. Tests explicitly requiring original Botrytis metadata, cubes, headers or previews report a skip when those prerequisites are missing. Restore the original data and preview assets for the corresponding scientific integration checks; do not substitute synthetic biological labels. GIS API tests generate temporary deterministic fixtures independently of the optional dashboard demonstration files. Use `python -m pytest tests/ -q -rs` to see skip reasons. The F6.11 staged snapshot verified neural replay and clean frontend compilation using the existing Python environment; the initial full isolated regression run failed 16 tests (see Testing report). Corrective verification remains pending.

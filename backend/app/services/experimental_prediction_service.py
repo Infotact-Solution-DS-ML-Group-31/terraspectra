@@ -319,6 +319,35 @@ class ExperimentalPredictionService:
                     )
                 )
 
+            elif model.pin.artifact_format == "safe-spectral-neural-json-v1":
+                try:
+                    from src.ml.deep_learning.neural_runtime import predict_neural
+                    from backend.app.services.viniot_specimen_repository import SPECTRAL_COLUMNS
+                    result = predict_neural(
+                        model.neural_loaded, spectrum.reshape(1, 204),
+                        feature_columns=SPECTRAL_COLUMNS,
+                    )
+                    probabilities = np.asarray(result["probabilities"])
+                    ids = np.asarray(result["predicted_ids"])
+                    classes = ("non", "oui", "sain")
+                    if (
+                        probabilities.shape != (1, 3)
+                        or ids.shape != (1,)
+                        or ids.dtype.kind not in "iu"
+                        or not np.isfinite(probabilities).all()
+                        or not np.all((probabilities >= 0) & (probabilities <= 1))
+                        or not np.allclose(probabilities.sum(axis=1), 1, atol=1e-6, rtol=0)
+                        or not np.array_equal(ids, probabilities.argmax(axis=1))
+                    ):
+                        raise ValueError("Invalid neural prediction output.")
+                    label = classes[int(ids[0])]
+                    scores = dict(zip(classes, map(float, probabilities[0])))
+                    score_type = "uncalibrated_class_probabilities"
+                except (ImportError, ValueError, TypeError, KeyError, RuntimeError, ArithmeticError) as exc:
+                    raise ExperimentalPredictionError(
+                        "invalid_experimental_output", "Neural prediction could not be verified."
+                    ) from exc
+
             else:
 
                 raise ExperimentalPredictionError(

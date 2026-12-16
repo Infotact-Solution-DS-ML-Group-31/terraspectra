@@ -487,13 +487,13 @@ def build_markdown_report(df, plant_df, cube_records, confounders, ml_tasks, ran
 **Project**: TerraSpectra: Hyperspectral Crop Disease Forecasting  
 **Dataset Analyzed**: Tomato *Botrytis* Hyperspectral Dataset (Specim IQ)  
 **Document Type**: Scientific Architecture & Feasibility Report (Phase C)  
-**Status**: Completed Assessment — No Models Trained  
+**Status**: Historical Phase C assessment — no models trained in this assessment
 
 ---
 
 ## 1. Executive Summary
 
-This assessment provides a rigorous audit of the experimental dataset associated with the TerraSpectra project. While the metadata catalog contains **904 hyperspectral image records**, exactly **3 calibrated hyperspectral cubes** (`2436.npz`, `2973.npz`, `3079.npz`) are present in the local workspace, and **100% of the available cubes belong to a single pathogen class** (*Botrytis pseudocinerea*).
+This assessment provides a rigorous audit of the experimental dataset associated with the TerraSpectra project. While the metadata catalog contains **904 hyperspectral image records**, exactly **3 hyperspectral cubes (only 2436 has verified wavelength metadata)** (`2436.npz`, `2973.npz`, `3079.npz`) are present in the local workspace, and **100% of the available cubes belong to a single pathogen class** (*Botrytis pseudocinerea*).
 
 Crucially, the 904 image observations in the experiment are derived from only **49 unique biological plants** tracked across repeated dates (averaging {avg_obs:.1f} images per plant). A naive image-level random train/test split suffers from **{avg_leakage:.1f}% data leakage**, where virtually all test plants are already represented in the training set. Furthermore, longitudinal trials lasted between 12 and 27 days total, rendering proposed claims of "three-week epidemic forecasting" scientifically unsupported.
 
@@ -577,11 +577,11 @@ The metadata establishes three distinct levels of observation:
 ## 7. Data Leakage and Validation Strategy
 
 ### The Pseudoreplication Pitfall
-In hyperspectral plant analysis, individual pixels from the same image share identical illumination, leaf angle, and optical sensor noise. Furthermore, multiple images of the same plant share plant-specific genetics and pot background.
+In hyperspectral plant analysis, individual pixels from the same image may share correlated illumination, leaf geometry, and sensor effects. Furthermore, multiple images of the same plant share plant-specific genetics and pot background.
 
 When a standard 5-fold random cross-validation was simulated on the 904 image records:
 - **100% of test plants appeared in the training set in every fold.**
-- A classifier evaluated on random splits will achieve high artificial accuracy by identifying individual plant idiosyncrasies rather than pathogen spectral responses.
+- A classifier evaluated on random splits may achieve spuriously high accuracy by identifying individual plant idiosyncrasies rather than pathogen spectral responses.
 
 ### Mandatory Validation Protocol
 1. **GroupKFold by Plant Identity**: Splits must group by `plant_id` (`replicate_pathogen_sample`). No plant may appear in both train and test partitions.
@@ -603,10 +603,10 @@ When a standard 5-fold random cross-validation was simulated on the 904 image re
 ## 9. Recommended Next Project Phase
 
 ### Primary Recommendation:
-**Do NOT attempt to train deep learning classifiers (3D-CNN or Vision Transformers) or claim disease forecasting on the current repository state.**
+**Do NOT attempt to train deep learning classifiers (3D-CNN or Vision Transformers) or claim disease forecasting on this local Botrytis subset.**
 
 Instead:
-1. **Option A (If external data download is possible)**: Download the remaining calibrated NPZ cubes from the Dataverse repository to obtain the 9 Control and 20 *B. cinerea* plants before attempting classical baseline ML.
+1. **Option A (If external data download is possible)**: Acquire the remaining NPZ cubes and independently verify their calibration metadata from the Dataverse repository to obtain the 9 Control and 20 *B. cinerea* plants before attempting classical baseline ML.
 2. **Option B (Recommended for immediate engineering focus)**: Continue TerraSpectra as a rigorous **exploratory hyperspectral processing, feature engineering, and robust software architecture platform**:
    - Build the complete data ingestion and spectral index extraction library.
    - Implement the GroupKFold cross-validation infrastructure.

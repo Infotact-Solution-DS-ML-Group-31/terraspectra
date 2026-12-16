@@ -51,39 +51,372 @@ class EvaluationMetrics(BaseModel):
         return self
 
 
+
 class EvaluationEvidence(BaseModel):
+
     model_config = ConfigDict(extra="forbid")
 
     dataset_id: str | None = None
+
     dataset_domain: str | None = None
+
     protocol: str | None = None
-    evaluation_sample_count: int | None = Field(default=None, ge=0)
-    independent_biological_group_count: int | None = Field(default=None, ge=0)
+
+    evaluation_sample_count: int | None = Field(
+        default=None,
+        ge=0,
+    )
+
+    independent_biological_group_count: int | None = Field(
+        default=None,
+        ge=0,
+    )
+
     metrics: EvaluationMetrics | None = None
+
     confusion_matrix: list[list[int]] | None = None
+
     confusion_matrix_labels: list[str] | None = None
+
     training_curves: dict[str, list[float]] | None = None
+
+    aggregation_method: Literal[
+        "mean_seed_pooled_metrics"
+    ] | None = None
+
+    evaluation_seed_count: int | None = Field(
+        default=None,
+        ge=2,
+        le=100,
+        strict=True,
+    )
+
+    evaluation_prediction_count: int | None = Field(
+        default=None,
+        gt=0,
+        strict=True,
+    )
+
+    evaluation_seeds: list[int] | None = None
+
+    seed_metrics: dict[
+        str,
+        EvaluationMetrics
+    ] | None = None
+
+    seed_confusion_matrices: dict[
+        str,
+        list[list[int]]
+    ] | None = None
+
+    seed_macro_f1_std: float | None = Field(
+        default=None,
+        ge=0,
+        le=1,
+    )
 
     @model_validator(mode="after")
     def validate_confusion_matrix(self):
+
         matrix = self.confusion_matrix
         labels = self.confusion_matrix_labels
+
         if matrix is not None:
-            if not matrix or any(len(row) != len(matrix) for row in matrix):
-                raise ValueError("confusion_matrix must be a non-empty square matrix")
-            if any(not isinstance(value, int) or value < 0 for row in matrix for value in row):
-                raise ValueError("confusion_matrix values must be non-negative integers")
-            if labels is None or len(labels) != len(matrix) or len(set(labels)) != len(labels):
-                raise ValueError("confusion_matrix_labels must uniquely match matrix dimensions")
-            if self.evaluation_sample_count is not None and sum(map(sum, matrix)) != self.evaluation_sample_count:
-                raise ValueError("confusion_matrix total must equal evaluation_sample_count")
-        elif labels is not None:
-            raise ValueError("confusion_matrix_labels require a confusion_matrix")
-        for series, values in (self.training_curves or {}).items():
-            if not series or any(not math.isfinite(value) for value in values):
-                raise ValueError("training_curves must contain finite values")
+
+            if (
+                not matrix
+                or any(
+                    len(row) != len(matrix)
+                    for row in matrix
+                )
+            ):
+                raise ValueError(
+                    "confusion_matrix must be a non-empty square matrix"
+                )
+
+            if any(
+                not isinstance(value, int)
+                or value < 0
+                for row in matrix
+                for value in row
+            ):
+                raise ValueError(
+                    "confusion_matrix values must be non-negative integers"
+                )
+
+            if (
+                labels is None
+                or len(labels) != len(matrix)
+                or len(set(labels)) != len(labels)
+            ):
+                raise ValueError(
+                    "confusion_matrix_labels must uniquely match matrix dimensions"
+                )
+
+            if (
+                self.evaluation_sample_count is not None
+                and sum(map(sum, matrix))
+                != self.evaluation_sample_count
+            ):
+                raise ValueError(
+                    "confusion_matrix total must equal evaluation_sample_count"
+                )
+
+        elif (
+            labels is not None
+            and self.aggregation_method is None
+            and self.seed_confusion_matrices is None
+        ):
+            raise ValueError(
+                "confusion_matrix_labels require a confusion_matrix"
+            )
+
+        for series, values in (
+            self.training_curves or {}
+        ).items():
+
+            if (
+                not series
+                or any(
+                    not math.isfinite(value)
+                    for value in values
+                )
+            ):
+                raise ValueError(
+                    "training_curves must contain finite values"
+                )
+
         return self
 
+
+    @model_validator(mode="after")
+    def validate_repeated_seed_evaluation(self):
+
+        repeated_fields = (
+            self.evaluation_seed_count,
+            self.evaluation_prediction_count,
+            self.evaluation_seeds,
+            self.seed_metrics,
+            self.seed_confusion_matrices,
+            self.seed_macro_f1_std,
+        )
+
+        if self.aggregation_method is None:
+
+            if any(
+                value is not None
+                for value in repeated_fields
+            ):
+                raise ValueError(
+                    "Repeated-seed evidence requires an aggregation method."
+                )
+
+            return self
+
+        if any(
+            value is None
+            for value in repeated_fields
+        ):
+            raise ValueError(
+                "Incomplete repeated-seed evaluation evidence."
+            )
+
+        if (
+            self.evaluation_sample_count is None
+            or self.evaluation_sample_count <= 0
+        ):
+            raise ValueError(
+                "Repeated-seed evaluation requires a positive sample count."
+            )
+
+        if self.metrics is None:
+
+            raise ValueError(
+                "Repeated-seed evaluation requires aggregate metrics."
+            )
+
+        if self.confusion_matrix is not None:
+
+            raise ValueError(
+                "Repeated-seed evaluation must use separate seed confusion matrices."
+            )
+
+        seeds = self.evaluation_seeds
+
+        if (
+            len(seeds) != self.evaluation_seed_count
+            or len(set(seeds)) != len(seeds)
+            or any(
+                type(seed) is not int
+                or not 0 <= seed < 2**32
+                for seed in seeds
+            )
+        ):
+            raise ValueError(
+                "Invalid evaluation seeds."
+            )
+
+        expected_predictions = (
+            self.evaluation_sample_count
+            * self.evaluation_seed_count
+        )
+
+        if (
+            self.evaluation_prediction_count
+            != expected_predictions
+        ):
+            raise ValueError(
+                "Repeated-seed prediction count mismatch."
+            )
+
+        expected_keys = {
+            str(seed)
+            for seed in seeds
+        }
+
+        if (
+            set(self.seed_metrics) != expected_keys
+            or set(self.seed_confusion_matrices)
+            != expected_keys
+        ):
+            raise ValueError(
+                "Seed evidence keys do not match evaluation seeds."
+            )
+
+        labels = self.confusion_matrix_labels
+
+        if (
+            not labels
+            or len(set(labels)) != len(labels)
+        ):
+            raise ValueError(
+                "Repeated-seed confusion matrix labels are invalid."
+            )
+
+        class_count = len(labels)
+        reference_support = None
+
+        for seed in seeds:
+
+            matrix = self.seed_confusion_matrices[
+                str(seed)
+            ]
+
+            if (
+                len(matrix) != class_count
+                or any(
+                    len(row) != class_count
+                    for row in matrix
+                )
+                or any(
+                    type(value) is not int
+                    or value < 0
+                    for row in matrix
+                    for value in row
+                )
+            ):
+                raise ValueError(
+                    "Invalid seed confusion matrix."
+                )
+
+            if (
+                sum(map(sum, matrix))
+                != self.evaluation_sample_count
+            ):
+                raise ValueError(
+                    "Seed confusion matrix total mismatch."
+                )
+
+            support = [
+                sum(row)
+                for row in matrix
+            ]
+
+            if reference_support is None:
+
+                reference_support = support
+
+            elif support != reference_support:
+
+                raise ValueError(
+                    "Class support differs across evaluation seeds."
+                )
+
+        required_metrics = (
+            "accuracy",
+            "balanced_accuracy",
+            "macro_precision",
+            "macro_recall",
+            "macro_f1",
+        )
+
+        for name in required_metrics:
+
+            values = [
+                getattr(
+                    self.seed_metrics[str(seed)],
+                    name,
+                )
+                for seed in seeds
+            ]
+
+            aggregate = getattr(
+                self.metrics,
+                name,
+            )
+
+            if (
+                aggregate is None
+                or any(
+                    value is None
+                    for value in values
+                )
+            ):
+                raise ValueError(
+                    f"Missing repeated-seed metric: {name}"
+                )
+
+            expected = sum(values) / len(values)
+
+            if not math.isclose(
+                aggregate,
+                expected,
+                rel_tol=0,
+                abs_tol=1e-10,
+            ):
+                raise ValueError(
+                    f"Aggregate seed metric mismatch: {name}"
+                )
+
+        f1_values = [
+            self.seed_metrics[str(seed)].macro_f1
+            for seed in seeds
+        ]
+
+        mean_f1 = (
+            sum(f1_values)
+            / len(f1_values)
+        )
+
+        expected_std = math.sqrt(
+            sum(
+                (value - mean_f1) ** 2
+                for value in f1_values
+            )
+            / (len(f1_values) - 1)
+        )
+
+        if not math.isclose(
+            self.seed_macro_f1_std,
+            expected_std,
+            rel_tol=0,
+            abs_tol=1e-10,
+        ):
+            raise ValueError(
+                "Seed macro F1 standard deviation mismatch."
+            )
+
+        return self
 
 class ModelArtifactManifest(BaseModel):
     """Portable manifest describing model provenance and evaluation evidence."""
@@ -123,7 +456,10 @@ class ModelArtifactManifest(BaseModel):
         "mean_spectrum_v1", "spectral_spatial_patch_v1",
     ] | None = None
     artifact_format: Literal[
-        "safe-classical-json-v1","safe-classical-json-v2", "torch-state-dict-v1",
+        "safe-classical-json-v1",
+        "safe-classical-json-v2",
+        "torch-state-dict-v1",
+        "safe-spectral-neural-json-v1",
     ] | None = None
     preprocessing_config: dict[str, Any] = Field(default_factory=dict)
     artifact_path: str | None = None
@@ -170,6 +506,55 @@ class ModelArtifactManifest(BaseModel):
     )
         if self.artifact_format == "torch-state-dict-v1" and self.framework not in {None, "pytorch"}:
             raise ValueError("torch-state-dict-v1 artifacts require the pytorch framework")
+        if self.artifact_format == "safe-spectral-neural-json-v1":
+            if self.framework != "pytorch":
+                raise ValueError(
+                    "Safe spectral neural artifacts require PyTorch."
+                )
+
+            if self.model_family not in {
+                "spectral_mlp",
+                "spectral_cnn1d",
+            }:
+                raise ValueError(
+                    "Unsupported spectral neural model family."
+                )
+
+            if self.input_representation != "mean_spectrum_v1":
+                raise ValueError(
+                    "Spectral neural artifacts require mean spectra."
+                )
+
+            if (
+                self.required_spectral_bands != 204
+                or self.input_dimensions != [204]
+                or self.disease_classes != ["non", "oui", "sain"]
+            ):
+                raise ValueError(
+                    "Invalid spectral neural model dimensions or classes."
+                )
+
+            if (
+                self.training_status != "trained_not_validated"
+                or self.validation_status != "not_validated"
+                or self.synthetic_data
+                or self.inference_eligible
+                or self.evaluation is not None
+            ):
+                raise ValueError(
+                    "Spectral neural artifacts are restricted to "
+                    "unvalidated experimental final models."
+                )
+
+            if (
+                not self.artifact_path
+                or not self.artifact_checksum_sha256
+                or not self.framework_version
+                or self.training_sample_count != 204
+            ):
+                raise ValueError(
+                    "Incomplete spectral neural artifact provenance."
+                )
         if self.evaluation is None:
             return self
         if (
@@ -309,6 +694,14 @@ def discover_model_artifacts(manifest_root: Path = MANIFEST_ROOT) -> tuple[list[
             record = manifest.model_dump(mode="json")
             record.update({
                 "architecture_type": manifest.model_family,
+                "parameter_count": (
+                          manifest.architecture_config.get("parameter_count")
+                          if type(
+                          manifest.architecture_config.get("parameter_count")
+                          ) is int
+                          and manifest.architecture_config["parameter_count"] > 0
+                          else None
+                  ),
                 "expected_spectral_dimensions": manifest.input_dimensions,
                 "manifest_sha256": sha256_file(path),
                 "availability_status": (
@@ -375,4 +768,11 @@ def evaluation_compatibility(left: dict[str, Any], right: dict[str, Any]) -> tup
         return False, "evaluation dataset domains differ"
     if left_eval.get("protocol") != right_eval.get("protocol"):
         return False, "evaluation protocols differ"
+    if left_eval.get("aggregation_method") != right_eval.get("aggregation_method"):
+        return False, "evaluation aggregation methods differ"
+    if left_eval.get("aggregation_method") is not None:
+        if left_eval.get("evaluation_seed_count") != right_eval.get("evaluation_seed_count"):
+            return False, "evaluation seed counts differ"
+        if left_eval.get("evaluation_seeds") != right_eval.get("evaluation_seeds"):
+            return False, "evaluation seed sets differ"
     return True, None

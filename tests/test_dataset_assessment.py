@@ -19,7 +19,24 @@ from src.data.assess_dataset_suitability import (
 )
 
 
-def test_metadata_parsing_and_schema():
+@pytest.fixture
+def original_metadata():
+    from src.data.assess_dataset_suitability import METADATA_PATH
+    if not METADATA_PATH.is_file():
+        pytest.skip("Original Botrytis metadata.tsv required")
+
+
+@pytest.fixture
+def original_cubes():
+    from src.data.assess_dataset_suitability import RAW_DIR
+    required = [RAW_DIR / f"{name}.npz" for name in ("2436", "2973", "3079")]
+    required.append(RAW_DIR / "raw_2436/2436/capture/2436.hdr")
+    missing = [path.name for path in required if not path.is_file()]
+    if missing:
+        pytest.skip("Original Botrytis cube/header prerequisites: " + ", ".join(missing))
+
+
+def test_metadata_parsing_and_schema(original_metadata):
     """Verify that metadata.tsv loads with expected 904 rows and required columns."""
     df = load_and_audit_metadata()
     assert len(df) == 904
@@ -37,14 +54,14 @@ def test_metadata_parsing_and_schema():
     assert df["pathogen"].isnull().sum() == 0
 
 
-def test_duplicate_image_detection():
+def test_duplicate_image_detection(original_metadata):
     """Verify that every image_id is unique and no duplicate records exist."""
     df = load_and_audit_metadata()
     assert df["image_id"].nunique() == 904
     assert df["image_id"].duplicated().sum() == 0
 
 
-def test_plant_identity_grouping():
+def test_plant_identity_grouping(original_metadata):
     """Verify resolution of biological plant identities (replicate_pathogen_sample)."""
     df = load_and_audit_metadata()
     plant_df = perform_biological_analysis(df)
@@ -62,7 +79,7 @@ def test_plant_identity_grouping():
     assert int(plant_df["observation_count"].max()) == 39
 
 
-def test_class_distribution_image_and_plant_level():
+def test_class_distribution_image_and_plant_level(original_metadata):
     """Verify class balance at both image observation and plant level."""
     df = load_and_audit_metadata()
     plant_df = perform_biological_analysis(df)
@@ -80,7 +97,7 @@ def test_class_distribution_image_and_plant_level():
     assert plant_counts["K"] == 9
 
 
-def test_missing_cube_detection():
+def test_missing_cube_detection(original_metadata, original_cubes):
     """Verify that exactly 3 cubes exist locally and 901 are missing."""
     cube_records = audit_available_cubes()
     assert len(cube_records) == 3
@@ -92,7 +109,7 @@ def test_missing_cube_detection():
     assert (df["local_cube_available"] == False).sum() == 901
 
 
-def test_calibration_availability_classification():
+def test_calibration_availability_classification(original_cubes):
     """Verify that cubes are correctly classified into calibration tiers."""
     cube_records = audit_available_cubes()
     record_map = {c["image_id"]: c for c in cube_records}
@@ -109,7 +126,7 @@ def test_calibration_availability_classification():
     assert record_map["3079"]["envi_raw_header_available"] is False
 
 
-def test_repeated_plant_split_leakage_detection():
+def test_repeated_plant_split_leakage_detection(original_metadata):
     """Verify that random KFold causes severe leakage, while GroupKFold prevents it."""
     df = load_and_audit_metadata()
     random_leakage, group_leakage = simulate_split_leakage(df)
@@ -148,3 +165,37 @@ def test_generated_reports_integrity():
     assert ml["independent_biological_units"] == 49
     assert "binary_disease_classification" in ml["tasks_evaluation"]
     assert ml["tasks_evaluation"]["time_series_disease_risk_forecasting"]["local_feasibility"] == "SCIENTIFICALLY INVALID"
+
+
+def test_missing_original_metadata_is_explicit(tmp_path, monkeypatch):
+    from src.data import assess_dataset_suitability as module
+    monkeypatch.setattr(module, "METADATA_PATH", tmp_path / "missing.tsv")
+    monkeypatch.setattr(module, "RAW_DIR", tmp_path)
+    with pytest.raises(FileNotFoundError, match="Missing metadata file"):
+        module.load_and_audit_metadata()
+    assert module.audit_available_cubes() == []
+
+
+def test_synthetic_grouping_and_leakage(tmp_path, monkeypatch):
+    from src.data import assess_dataset_suitability as module
+    records = []
+    for plant in range(10):
+        for observation in range(10):
+            records.append({"image_id": plant * 10 + observation,
+                            "replicate": 1, "pathogen": "synthetic",
+                            "sample": plant, "part": "ST-1",
+                            "date": "2026-01-01"})
+    metadata = tmp_path / "synthetic.tsv"
+    pd.DataFrame(records).to_csv(metadata, sep="\t", index=False)
+    monkeypatch.setattr(module, "METADATA_PATH", metadata)
+    monkeypatch.setattr(module, "RAW_DIR", tmp_path)
+    frame = module.load_and_audit_metadata()
+    assert len(frame) == 100
+    assert not frame["local_cube_available"].any()
+    plants = module.perform_biological_analysis(frame)
+    assert len(plants) == 10
+    assert (plants["observation_count"] == 10).all()
+    random, grouped = module.simulate_split_leakage(frame)
+    assert len(random) == len(grouped) == 5
+    assert all(fold["leakage_percentage"] > 0 for fold in random)
+    assert all(fold["leakage_percentage"] == 0 for fold in grouped)

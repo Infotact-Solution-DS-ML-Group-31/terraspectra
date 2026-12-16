@@ -28,6 +28,8 @@ ExperimentalModelFamily = Literal[
     "logistic_regression",
     "random_forest",
     "rbf_svm",
+    "spectral_mlp",
+    "spectral_cnn1d",
 ]
 
 SHA256_PATTERN = r"^[a-f0-9]{64}$"
@@ -117,11 +119,13 @@ class ExperimentalModelSummary(BaseModel):
     configuration: Literal[
         "baseline",
         "optimized",
+        "final_spectral",
     ]
 
     artifact_format: Literal[
         "safe-classical-json-v1",
         "safe-classical-json-v2",
+        "safe-spectral-neural-json-v1",
     ]
 
     artifact_checksum_sha256: str = Field(
@@ -292,6 +296,7 @@ class ExperimentalPredictionResult(BaseModel):
     artifact_format: Literal[
         "safe-classical-json-v1",
         "safe-classical-json-v2",
+        "safe-spectral-neural-json-v1",
     ]
 
     artifact_checksum_sha256: str = Field(

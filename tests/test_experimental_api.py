@@ -213,7 +213,7 @@ def test_verified_model_listing(client):
 
     models = response.json()
 
-    assert len(models) == 7
+    assert len(models) == 9
 
     assert {
         model["model_id"]
@@ -267,7 +267,7 @@ def test_specimen_listing(
 
 @pytest.mark.parametrize(
     "model_id",
-    list(MODEL_PINS),
+    list(EXPECTED_PREDICTIONS),
 )
 def test_actual_http_prediction(
     real_data_client,

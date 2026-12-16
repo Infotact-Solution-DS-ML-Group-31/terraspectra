@@ -2,7 +2,7 @@
 
 ## Scope and scientific interpretation
 
-This report combines the F4.7 software baseline and the F5.1 documentation/reproducibility checks. Test results are evidence that specified software paths behave as tested; they **do not measure disease-prediction accuracy**. Synthetic forward passes, fixtures, and checkpoint round trips are software tests, not biological evidence.
+The historical sections below describe F4.7 and F5.1. The F6.11 checkpoint is appended separately. Test results are evidence that specified software paths behave as tested; they **do not measure disease-prediction accuracy**. Synthetic forward passes, fixtures, and checkpoint round trips are software tests, not biological evidence.
 
 ## F4.7 automated test baseline
 
@@ -32,7 +32,7 @@ These are exploratory real-cube analyses, separate from software-test results:
 
 - Real-data PCA was independently fitted to image 2436 and image 3079; image 2973 was skipped because no appropriate ROI mask was available. Reported PC1/PC2/PC3 variance was 57.66%/21.65%/5.53% for 2436 and 73.22%/21.41%/3.65% for 3079. These values describe within-cube dimensionality, not disease prediction.
 - Per-cube exploratory K-Means and normalization-sensitivity investigations are documented in the phase reports. Clusters and visual ROI comparisons are not disease labels.
-- No real supervised disease classifier was trained/evaluated, and no accuracy, F1, AUC, disease probability, forecast, or segmentation result is claimed.
+- At the F4.7 checkpoint no real supervised classifier was trained/evaluated; later VINIoT exploratory results are described below.
 
 ## Frontend and dependency verification
 
@@ -76,3 +76,53 @@ A shallow clone at F4.7 commit `5a2b700b5ee8c666628aaf096f8b5ebace316687` was re
 - A Uvicorn process was not started from the fresh clone; actual local backend/frontend startup was verified separately in the F4.7 maintained environment. No browser run was performed from this clean clone.
 
 The structured record is in [`phase_f5_1_summary.json`](../data/processed/reports/phase_f5_1_summary.json).
+
+
+## F6.11 checkpoint
+
+See [integration verification](phase_f6_11_neural_inference_integration.md). Full suite 785 passed, one skipped (symbolic-link creation unavailable), two warnings, 73.15 s before final Model Explorer corrections. Warnings: Starlette TestClient/httpx deprecation and deliberate duplicate ZIP entry fixture. Nine successful prediction requests, ten rejected requests and five disabled-flag checks; 422 parity comparisons. Build passed before final corrections; subsequent build completion reported but log not supplied. Screenshot presence does not prove every browser interaction. No new npm audit or fresh dependency installation verified. Subsequent isolated Git snapshot results are recorded below.
+
+
+### F6.11 staged snapshot verification (2026-12-16)
+
+The maintained workspace passed 785 tests, with one environment-related skip and two warnings (69.85 s). The 120-file Git index snapshot exported 570 files, with 32/32 pinned fingerprints intact. The focused suite passed 487 tests (one skip); the full isolated suite returned **769 passed, 16 failed, one skipped** (56.72 s). Failures exposed local Botrytis data/preview prerequisites, an untracked suitability report, missing generated GIS fixtures and a missing-metadata API exception. Both neural artifact parity checks passed (422 model-vector comparisons); the model list contained nine fitted entries. The isolated backend audit reported success, although only eight individual prediction lines were retained. Clean npm ci installed 240 packages, reported zero vulnerabilities, and TypeScript/Vite build succeeded in 15.41 s. Python dependencies were reused, not freshly installed. The Recharts deprecation and large-chunk warnings remain.
+
+F6.11.9N introduces explicit original-data prerequisites, temporary GIS fixtures and missing-data regression checks. The revised test results are recorded in the following section.; the above failed baseline is retained.
+
+## F6.11.9N final robustness verification — 16 December 2026
+
+| Verification | Passed | Skipped | Failed | Runtime |
+|---|---:|---:|---:|---:|
+| Affected regression modules | 55 | 0 | 0 | 23.10 s |
+| Maintained workspace | 792 | 1 | 0 | 69.79 s |
+| Corrected isolated snapshot | 779 | 14 | 0 | 57.75 s |
+
+The initial isolated snapshot produced 16 failures caused
+by unavailable local datasets, generated GIS fixtures,
+an untracked report, and missing-metadata handling.
+
+The corrective implementation resolved these failures
+without removing the original scientific assertions.
+
+The corrected isolated snapshot excludes original raw
+datasets and previously generated GIS fixtures.
+
+Thirteen real-data integration tests are explicitly
+skipped when their required original files are absent.
+All thirteen passed in the maintained workspace.
+
+One symbolic-link security test remains skipped because
+symbolic-link creation is unavailable in the tested
+Windows environment.
+
+Both neural evaluation registration and artifact export
+dry runs passed. All 422 numerical parity comparisons
+produced zero differences and zero prediction mismatches.
+
+The existing Python environment was reused. Fresh Python
+dependency installation and cross-platform compatibility
+were not verified by this checkpoint.
+
+These results establish software reproducibility within
+the tested environment, not independent scientific
+disease validation.

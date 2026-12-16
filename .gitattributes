@@ -8,3 +8,22 @@ data/processed/reports/viniot_optimized/optimization_summary.json -text whitespa
 
 # Preserve local training feature fingerprints if tracked in future.
 data/processed/features/viniot_specimen_features.csv -text whitespace=cr-at-eol
+
+# Preserve exact bytes of frozen neural evaluation reports.
+data/processed/reports/viniot_spectral/*.json -text whitespace=cr-at-eol
+data/processed/reports/viniot_spectral/*.csv -text whitespace=cr-at-eol
+
+# Preserve final neural fitting evidence and parity references.
+data/processed/reports/viniot_spectral_final_candidates/*.json -text whitespace=cr-at-eol
+data/processed/reports/viniot_spectral_artifact_export.json -text whitespace=cr-at-eol
+
+# Preserve source fingerprints used by frozen neural experiments.
+src/ml/deep_learning/spectral_*.py -text whitespace=cr-at-eol
+src/ml/train_viniot_spectral.py -text whitespace=cr-at-eol
+
+# Preserve individual neural outer-fold evaluation results.
+data/processed/reports/viniot_spectral/fold_results/*.json -text whitespace=cr-at-eol
+
+# Preserve final fitting source fingerprints.
+src/ml/deep_learning/final_spectral_fit.py -text whitespace=cr-at-eol
+src/ml/fit_viniot_spectral_final.py -text whitespace=cr-at-eol

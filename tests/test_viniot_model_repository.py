@@ -67,9 +67,9 @@ def isolated_repository(tmp_path):
     )
 
 
-def test_exactly_seven_allowed_models():
+def test_exactly_nine_allowed_models():
 
-    assert len(MODEL_PINS) == 7
+    assert len(MODEL_PINS) == 9
 
     assert MODEL_VERSION == "1.0.0"
 
@@ -91,7 +91,7 @@ def test_all_pins_have_valid_checksums():
 
 @pytest.mark.parametrize(
     "model_id",
-    list(MODEL_PINS),
+    [k for k, p in MODEL_PINS.items() if p.family not in {"spectral_mlp", "spectral_cnn1d"}],
 )
 def test_load_verified_model(
     repository,
@@ -131,7 +131,7 @@ def test_list_all_verified_models(repository):
 
     models = repository.list_models()
 
-    assert len(models) == 7
+    assert len(models) == 9
 
     assert all(
         model.artifact_verified

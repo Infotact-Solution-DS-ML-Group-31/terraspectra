@@ -1,0 +1,76 @@
+{
+  "class_order": [
+    "non",
+    "oui",
+    "sain"
+  ],
+  "classical_report_fingerprints": {
+    "baseline": "774cca7b7dd7a0e2b6be2cb62a85942598d2ca4c4fb9f155979acc90a758f1df",
+    "optimized": "fc79309f51ce594b8e602c5b1c4fb3c072b44f68567c932707717837cc13c614"
+  },
+  "config": {
+    "architectures": [
+      "mlp",
+      "cnn1d"
+    ],
+    "batch_size": 16,
+    "dropout": 0.25,
+    "learning_rate": 0.001,
+    "max_epochs": 100,
+    "normalizations": [
+      "identity",
+      "l2",
+      "snv"
+    ],
+    "patience": 15,
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "weight_decay": 0.0001
+  },
+  "cpu_threads": 4,
+  "dataset": "VINIoT grapevine",
+  "device": "cpu",
+  "epoch_selection": "median_best_epoch_round_half_up",
+  "evaluation_protocol": "nested_leave_one_vineyard_out",
+  "experiment_version": "1.0.0",
+  "feature_count": 204,
+  "feature_sha256": "77dd1a08fff84ba42c96349d9db24cae7fde673fbbe38b1ab43d3abfdd336611",
+  "feature_standardization": true,
+  "gradient_clip_norm": 1.0,
+  "independent_validation": false,
+  "mode": "full",
+  "public_inference_eligible": false,
+  "sample_count": 204,
+  "selection_metric": "mean_inner_best_macro_f1",
+  "selection_tie_policy": "configured_normalization_order",
+  "software": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.14.6",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cpu"
+  },
+  "source_doi": "10.17632/b33r2dzng8.1",
+  "source_fingerprints": {
+    "src/ml/deep_learning/spectral_config.py": "ef1793c9244896682ffe5eef36278d5a25351a7a42f0299d91018c9813096ed4",
+    "src/ml/deep_learning/spectral_dataset.py": "bd9c48d9da5c4655f9f3c95b4d0a6360d9783ab1e54e63b74ac9187256c34237",
+    "src/ml/deep_learning/spectral_experiment.py": "19c2a3d2dd066a7abb3ff2afb197089054d3c2511d661a9e280832761392c4e1",
+    "src/ml/deep_learning/spectral_loaders.py": "b9f19bbfca1088463755253be025a4d419920f50024754bb4e409ab13b9a1210",
+    "src/ml/deep_learning/spectral_models.py": "af39abb0e691f5ed78d1b92eec5a41d8fc8fbf9ab571160877e15c38b9eda9c4",
+    "src/ml/deep_learning/spectral_preprocessing.py": "6a9b543c1c95a6b39786289d6b7edbc3d0d56454d346fa2f393c3cf575c507c0",
+    "src/ml/deep_learning/spectral_trainer.py": "d98049903b1135aeb44fbeb59031672c2b0ba404131c58918a6279eda2c25f5c",
+    "src/ml/train_viniot_spectral.py": "b3859c3d76762aed5f11bb390aba69a68faecd922346f69d45ccd7f167bb78a2"
+  },
+  "synthetic_data": false,
+  "workload": {
+    "expected_oof_predictions": 1224,
+    "inner_training_runs": 360,
+    "maximum_possible_epochs": 39000,
+    "outer_training_runs": 30,
+    "total_training_runs": 390
+  }
+}

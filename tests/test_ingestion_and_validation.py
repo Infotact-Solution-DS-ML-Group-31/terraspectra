@@ -284,11 +284,6 @@ def test_ingestion_api_endpoints():
     assert meta["wavelength_available"] is True
     assert meta["spectral_band_count"] == 204
 
-    res_val = client.get("/api/ingestion/datasets/botrytis_3079/validate")
-    assert res_val.status_code == 200
-    val = res_val.json()
-    assert val["is_valid"] is True
-    assert val["values_exceeding_1_count"] > 0
 
     # Unknown or traversal IDs must return 404
     assert client.get("/api/ingestion/datasets/nonexistent/metadata").status_code == 404
@@ -404,3 +399,22 @@ def test_api_handles_malformed_inventory_and_missing_file(tmp_path: Path):
         body = res.json()
         assert body["is_valid"] is False
         assert len(body["validation_errors"]) == 1
+
+
+def test_original_botrytis_live_validation():
+    from backend.app.config import RAW_DATA_DIR
+    if not (RAW_DATA_DIR / "3079.npz").is_file():
+        pytest.skip("Original Botrytis 3079.npz required for live validation")
+    res = client.get("/api/ingestion/datasets/botrytis_3079/validate")
+    assert res.status_code == 200
+    assert res.json()["is_valid"] is True
+    assert res.json()["values_exceeding_1_count"] > 0
+
+
+def test_cataloged_botrytis_missing_file(tmp_path, monkeypatch):
+    from backend.app.services import ingestion_service as module
+    monkeypatch.setattr(module, "PROJECT_ROOT", tmp_path)
+    res = client.get("/api/ingestion/datasets/botrytis_3079/validate")
+    assert res.status_code == 200
+    assert res.json()["is_valid"] is False
+    assert any("missing on disk" in error for error in res.json()["validation_errors"])

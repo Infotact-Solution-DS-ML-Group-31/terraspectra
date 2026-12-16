@@ -56,3 +56,8 @@ Original class meanings and exact wavelength mappings
 remain unverified.
 
 No endorsement by the original dataset author is implied.
+
+
+## F6.11 derived evidence attribution
+
+The same source credit and license reference apply to source-derived spectral data in `data/processed/reports/viniot_spectral/` and `data/processed/reports/viniot_spectral_final_candidates/`. TerraSpectra changes include grouping, training-only normalization/standardization, model fitting, out-of-fold predictions, metrics and numerical parity references (including transformed specimen spectra). Fitted artifacts and manifests are under `data/processed/models/`; export evidence is `data/processed/reports/viniot_spectral_artifact_export.json`. No raw source archive is included. Preserve attribution and indicate modifications when redistributing source-derived data. The recorded source license does not declare a software license for TerraSpectra or imply endorsement. Research-only execution restrictions describe application behavior, not additional restrictions on the source CC BY license. Confirm publication authorization and source license before redistribution.

@@ -2,9 +2,9 @@
 
 ## Status at a glance
 
-The repository contains classical ML training/evaluation infrastructure and three PyTorch model families. The current model registry has **zero eligible real trained disease models**. Classical models are untrained/unavailable; deep-learning models are labelled synthetic software smoke-test only. There are no real supervised performance metrics and no public model-to-inference execution path.
+The current registry contains 25 entries in nine families, including nine real-data evaluated configurations and nine fitted experimental artifacts. Zero publicly eligible models. See the F6.11 section below; the original architecture inventory is historical.
 
-## Model families
+## Historical F4.7 model families
 
 | Model | Input and output | Software/preprocessing | Training/evaluation and availability |
 |---|---|---|---|
@@ -16,7 +16,7 @@ The repository contains classical ML training/evaluation infrastructure and thre
 | Compact Vision Transformer | Same tensor convention → class logits | 3D volumetric patch projection, class token, learned positional embedding, multi-head attention/MLP blocks and classifier | Synthetic software tests only; registry status `synthetic_smoke_test_only`. Default registry parameter count: 149,314 |
 | Hybrid 3D-CNN + ViT | Same tensor convention → class logits | CNN and ViT embeddings concatenated then projected through fusion head | Synthetic software tests only; registry status `synthetic_smoke_test_only`. Default registry parameter count: 190,534 |
 
-Deep model parameter counts above are the values recorded by the current default registry/configuration. They are configuration-specific, not statements about trained performance. No class mapping is registered for the current model records.
+Deep model parameter counts above are the values recorded by the current default registry/configuration. They are configuration-specific, not statements about trained performance. This statement applies to the historical architecture-only entries, not the fitted VINIoT records.
 
 ## Features, preprocessing, and splits
 
@@ -44,6 +44,11 @@ This helper is isolated software; it is **not wired end-to-end to the public API
 
 ## Eligibility and evaluation requirements
 
-Public eligibility is represented by registry state `evaluated_on_real_data`, but no current entry has that state. Before a model could be eligible, the project would need source-verified labels, calibration and biological identity; plant-level/duplicate-aware splits; preprocessing fit only on training data; a pinned compatible artifact and trusted checksum; independent real-data evaluation and metrics; an explicit class mapping; and complete public inference serialization with operational safeguards.
+The state `evaluated_on_real_data` alone does not establish public eligibility. Nine current configurations have exploratory real-data evaluation but no public eligibility. Before a model could be eligible, the project would need source-verified labels, calibration and biological identity; plant-level/duplicate-aware splits; preprocessing fit only on training data; a pinned compatible artifact and trusted checksum; independent real-data evaluation and metrics; an explicit class mapping; and complete public inference serialization with operational safeguards.
 
 No accuracy, precision, recall, F1, AUC, disease probability, or prediction outcome from synthetic smoke tests should be presented as real model performance. There is no disease segmentation model or temporal forecasting model.
+
+
+## Current VINIoT model families and evidence
+
+Seven fitted classical configurations (dummy, baseline/optimized LR, RF, RBF SVM) and two fitted spectral neural models (MLP 7,139 parameters; CNN 755) support restricted replay. Final models are `trained_not_validated`; evaluation records are separate. See [methodology](phase_f6_11_spectral_neural_models.md), [comparison](phase_f6_11_neural_evaluation_results.md) and [integration](phase_f6_11_neural_inference_integration.md). The spatial 3D-CNN/ViT/hybrid remain synthetic-only. Public inference remains unavailable.

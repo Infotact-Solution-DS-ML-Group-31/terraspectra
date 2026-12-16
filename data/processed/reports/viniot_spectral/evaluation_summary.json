@@ -1,0 +1,404 @@
+{
+  "class_order": [
+    "non",
+    "oui",
+    "sain"
+  ],
+  "classical_report_fingerprints": {
+    "baseline": "774cca7b7dd7a0e2b6be2cb62a85942598d2ca4c4fb9f155979acc90a758f1df",
+    "optimized": "fc79309f51ce594b8e602c5b1c4fb3c072b44f68567c932707717837cc13c614"
+  },
+  "completed": true,
+  "completed_inner_epochs": 12253,
+  "completed_inner_training_runs": 360,
+  "completed_outer_epochs": 700,
+  "completed_outer_training_runs": 30,
+  "completed_total_epochs": 12953,
+  "config": {
+    "architectures": [
+      "mlp",
+      "cnn1d"
+    ],
+    "batch_size": 16,
+    "dropout": 0.25,
+    "learning_rate": 0.001,
+    "max_epochs": 100,
+    "normalizations": [
+      "identity",
+      "l2",
+      "snv"
+    ],
+    "patience": 15,
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "weight_decay": 0.0001
+  },
+  "cpu_threads": 4,
+  "dataset": "VINIoT grapevine",
+  "device": "cpu",
+  "epoch_selection": "median_best_epoch_round_half_up",
+  "evaluation_protocol": "nested_leave_one_vineyard_out",
+  "evaluation_status": "exploratory",
+  "experiment_version": "1.0.0",
+  "feature_count": 204,
+  "feature_sha256": "77dd1a08fff84ba42c96349d9db24cae7fde673fbbe38b1ab43d3abfdd336611",
+  "feature_standardization": true,
+  "final_model_fitted": false,
+  "gradient_clip_norm": 1.0,
+  "independent_validation": false,
+  "limitations": [
+    "Only 204 candidate specimens.",
+    "Only five vineyard groups.",
+    "Biological independence is unverified.",
+    "Wavelength mapping is unverified.",
+    "Measurement units and calibration are unverified.",
+    "No external validation dataset.",
+    "Repeated seeds evaluate initialization variability, not independent populations.",
+    "No spatial or temporal disease prediction.",
+    "Softmax outputs are uncalibrated.",
+    "Smoke mode is for software verification and not final performance comparison."
+  ],
+  "mode": "full",
+  "model_artifacts_exported": false,
+  "model_count": 2,
+  "model_ranking_metric": "mean_seed_pooled_macro_f1",
+  "models": {
+    "cnn1d": {
+      "seeds": [
+        {
+          "architecture": "cnn1d",
+          "evaluation_status": "exploratory",
+          "maximum_fold_macro_f1": 0.6835058661145617,
+          "mean_fold_macro_f1": 0.43835869656464616,
+          "minimum_fold_macro_f1": 0.27263802263802267,
+          "out_of_fold_metrics": {
+            "accuracy": 0.45588235294117646,
+            "balanced_accuracy": 0.5170454545454546,
+            "class_order": [
+              "non",
+              "oui",
+              "sain"
+            ],
+            "confusion_matrix": [
+              [
+                30,
+                25,
+                25
+              ],
+              [
+                45,
+                25,
+                10
+              ],
+              [
+                3,
+                3,
+                38
+              ]
+            ],
+            "f1_macro": 0.46841977821324926,
+            "f1_weighted": 0.4364516244439433,
+            "precision_macro": 0.45895381434280375,
+            "recall_macro": 0.5170454545454546
+          },
+          "prediction_count": 204,
+          "public_inference_eligible": false,
+          "runtime_seconds": 205.765,
+          "seed": 42,
+          "std_fold_macro_f1": 0.16345991950335795
+        },
+        {
+          "architecture": "cnn1d",
+          "evaluation_status": "exploratory",
+          "maximum_fold_macro_f1": 0.696951524237881,
+          "mean_fold_macro_f1": 0.4379690981829912,
+          "minimum_fold_macro_f1": 0.22626262626262628,
+          "out_of_fold_metrics": {
+            "accuracy": 0.46568627450980393,
+            "balanced_accuracy": 0.49810606060606055,
+            "class_order": [
+              "non",
+              "oui",
+              "sain"
+            ],
+            "confusion_matrix": [
+              [
+                34,
+                22,
+                24
+              ],
+              [
+                45,
+                31,
+                4
+              ],
+              [
+                7,
+                7,
+                30
+              ]
+            ],
+            "f1_macro": 0.4802436637305525,
+            "f1_weighted": 0.46118631719165337,
+            "precision_macro": 0.47641896106210463,
+            "recall_macro": 0.49810606060606055
+          },
+          "prediction_count": 204,
+          "public_inference_eligible": false,
+          "runtime_seconds": 186.953,
+          "seed": 123,
+          "std_fold_macro_f1": 0.17428540106214774
+        },
+        {
+          "architecture": "cnn1d",
+          "evaluation_status": "exploratory",
+          "maximum_fold_macro_f1": 0.6328808446455505,
+          "mean_fold_macro_f1": 0.4489734512154463,
+          "minimum_fold_macro_f1": 0.2716755443416503,
+          "out_of_fold_metrics": {
+            "accuracy": 0.45588235294117646,
+            "balanced_accuracy": 0.5136363636363637,
+            "class_order": [
+              "non",
+              "oui",
+              "sain"
+            ],
+            "confusion_matrix": [
+              [
+                32,
+                20,
+                28
+              ],
+              [
+                43,
+                24,
+                13
+              ],
+              [
+                1,
+                6,
+                37
+              ]
+            ],
+            "f1_macro": 0.4620148521787866,
+            "f1_weighted": 0.4365073477898936,
+            "precision_macro": 0.4584705353126406,
+            "recall_macro": 0.5136363636363637
+          },
+          "prediction_count": 204,
+          "public_inference_eligible": false,
+          "runtime_seconds": 189.692,
+          "seed": 2026,
+          "std_fold_macro_f1": 0.13969809247874185
+        }
+      ],
+      "summary": {
+        "accuracy": 0.4591503267973856,
+        "balanced_accuracy": 0.5095959595959596,
+        "configuration": "nested_spectral",
+        "evaluation_status": "exploratory",
+        "f1_macro": 0.4702260980408628,
+        "f1_weighted": 0.4447150964751634,
+        "maximum_seed_macro_f1": 0.4802436637305525,
+        "mean_fold_macro_f1": 0.4417670819876946,
+        "minimum_seed_macro_f1": 0.4620148521787866,
+        "model": "cnn1d",
+        "model_category": "deep_learning",
+        "parameter_count": 755,
+        "precision_macro": 0.46461443690584964,
+        "recall_macro": 0.5095959595959596,
+        "seed_count": 3,
+        "seed_std_macro_f1": 0.00924767463404563
+      }
+    },
+    "mlp": {
+      "seeds": [
+        {
+          "architecture": "mlp",
+          "evaluation_status": "exploratory",
+          "maximum_fold_macro_f1": 0.9112698412698412,
+          "mean_fold_macro_f1": 0.6447414228183297,
+          "minimum_fold_macro_f1": 0.5368191721132898,
+          "out_of_fold_metrics": {
+            "accuracy": 0.6568627450980392,
+            "balanced_accuracy": 0.684469696969697,
+            "class_order": [
+              "non",
+              "oui",
+              "sain"
+            ],
+            "confusion_matrix": [
+              [
+                33,
+                28,
+                19
+              ],
+              [
+                8,
+                64,
+                8
+              ],
+              [
+                5,
+                2,
+                37
+              ]
+            ],
+            "f1_macro": 0.6482089643009182,
+            "f1_weighted": 0.6416837488507536,
+            "precision_macro": 0.6587891227258711,
+            "recall_macro": 0.684469696969697
+          },
+          "prediction_count": 204,
+          "public_inference_eligible": false,
+          "runtime_seconds": 108.255,
+          "seed": 42,
+          "std_fold_macro_f1": 0.1600579319065831
+        },
+        {
+          "architecture": "mlp",
+          "evaluation_status": "exploratory",
+          "maximum_fold_macro_f1": 0.8838383838383838,
+          "mean_fold_macro_f1": 0.7012607329969758,
+          "minimum_fold_macro_f1": 0.5773809523809524,
+          "out_of_fold_metrics": {
+            "accuracy": 0.7009803921568627,
+            "balanced_accuracy": 0.721969696969697,
+            "class_order": [
+              "non",
+              "oui",
+              "sain"
+            ],
+            "confusion_matrix": [
+              [
+                41,
+                22,
+                17
+              ],
+              [
+                7,
+                65,
+                8
+              ],
+              [
+                3,
+                4,
+                37
+              ]
+            ],
+            "f1_macro": 0.6947671080497023,
+            "f1_weighted": 0.6941766199030904,
+            "precision_macro": 0.704993825487184,
+            "recall_macro": 0.721969696969697
+          },
+          "prediction_count": 204,
+          "public_inference_eligible": false,
+          "runtime_seconds": 124.585,
+          "seed": 123,
+          "std_fold_macro_f1": 0.11207140199011155
+        },
+        {
+          "architecture": "mlp",
+          "evaluation_status": "exploratory",
+          "maximum_fold_macro_f1": 0.7941285767372723,
+          "mean_fold_macro_f1": 0.6462508161533231,
+          "minimum_fold_macro_f1": 0.5399610136452242,
+          "out_of_fold_metrics": {
+            "accuracy": 0.6568627450980392,
+            "balanced_accuracy": 0.6878787878787879,
+            "class_order": [
+              "non",
+              "oui",
+              "sain"
+            ],
+            "confusion_matrix": [
+              [
+                35,
+                26,
+                19
+              ],
+              [
+                11,
+                61,
+                8
+              ],
+              [
+                3,
+                3,
+                38
+              ]
+            ],
+            "f1_macro": 0.6525101413867588,
+            "f1_weighted": 0.6446152769687719,
+            "precision_macro": 0.658892958892959,
+            "recall_macro": 0.6878787878787879
+          },
+          "prediction_count": 204,
+          "public_inference_eligible": false,
+          "runtime_seconds": 109.951,
+          "seed": 2026,
+          "std_fold_macro_f1": 0.09869212270497858
+        }
+      ],
+      "summary": {
+        "accuracy": 0.6715686274509803,
+        "balanced_accuracy": 0.6981060606060606,
+        "configuration": "nested_spectral",
+        "evaluation_status": "exploratory",
+        "f1_macro": 0.6651620712457932,
+        "f1_weighted": 0.6601585485742053,
+        "maximum_seed_macro_f1": 0.6947671080497023,
+        "mean_fold_macro_f1": 0.6640843239895429,
+        "minimum_seed_macro_f1": 0.6482089643009182,
+        "model": "mlp",
+        "model_category": "deep_learning",
+        "parameter_count": 7139,
+        "precision_macro": 0.6742253023686714,
+        "recall_macro": 0.6981060606060606,
+        "seed_count": 3,
+        "seed_std_macro_f1": 0.02572875209180488
+      }
+    }
+  },
+  "prediction_count": 1224,
+  "public_inference_eligible": false,
+  "sample_count": 204,
+  "score_type": "uncalibrated_class_probabilities",
+  "selection_metric": "mean_inner_best_macro_f1",
+  "selection_tie_policy": "configured_normalization_order",
+  "session_runtime_seconds": 1.239,
+  "software": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.14.6",
+    "sklearn": "1.9.1",
+    "torch": "2.15.0+cpu"
+  },
+  "source_doi": "10.17632/b33r2dzng8.1",
+  "source_fingerprints": {
+    "src/ml/deep_learning/spectral_config.py": "ef1793c9244896682ffe5eef36278d5a25351a7a42f0299d91018c9813096ed4",
+    "src/ml/deep_learning/spectral_dataset.py": "bd9c48d9da5c4655f9f3c95b4d0a6360d9783ab1e54e63b74ac9187256c34237",
+    "src/ml/deep_learning/spectral_experiment.py": "19c2a3d2dd066a7abb3ff2afb197089054d3c2511d661a9e280832761392c4e1",
+    "src/ml/deep_learning/spectral_loaders.py": "b9f19bbfca1088463755253be025a4d419920f50024754bb4e409ab13b9a1210",
+    "src/ml/deep_learning/spectral_models.py": "af39abb0e691f5ed78d1b92eec5a41d8fc8fbf9ab571160877e15c38b9eda9c4",
+    "src/ml/deep_learning/spectral_preprocessing.py": "6a9b543c1c95a6b39786289d6b7edbc3d0d56454d346fa2f393c3cf575c507c0",
+    "src/ml/deep_learning/spectral_trainer.py": "d98049903b1135aeb44fbeb59031672c2b0ba404131c58918a6279eda2c25f5c",
+    "src/ml/train_viniot_spectral.py": "b3859c3d76762aed5f11bb390aba69a68faecd922346f69d45ccd7f167bb78a2"
+  },
+  "synthetic_data": false,
+  "total_fold_runtime_seconds": 925.201,
+  "verified_biological_identity": false,
+  "verified_calibration": false,
+  "verified_wavelengths": false,
+  "workload": {
+    "expected_oof_predictions": 1224,
+    "inner_training_runs": 360,
+    "maximum_possible_epochs": 39000,
+    "outer_training_runs": 30,
+    "total_training_runs": 390
+  }
+}

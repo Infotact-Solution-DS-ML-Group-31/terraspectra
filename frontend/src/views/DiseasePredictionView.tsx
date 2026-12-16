@@ -283,6 +283,11 @@ function PredictionResult({
           </span>
         </div>
 
+        <p className="mt-2 text-xs text-slate-400">
+          {result.model_family === 'spectral_mlp' ? 'Spectral MLP · PyTorch CPU'
+            : result.model_family === 'spectral_cnn1d' ? 'Spectral 1D-CNN · PyTorch CPU'
+              : 'Classical classifier'}
+        </p>
         <p className="mt-2 break-all text-xs text-slate-400">
           {result.model_id} · v{result.model_version}
         </p>
@@ -480,12 +485,14 @@ export const DiseasePredictionView: React.FC = () => {
 
   const mounted = useRef(false);
   const requestInFlight = useRef(false);
+  const predictionGeneration = useRef(0);
 
   useEffect(() => {
     mounted.current = true;
 
     return () => {
       mounted.current = false;
+      predictionGeneration.current += 1;
     };
   }, []);
 
@@ -493,6 +500,7 @@ export const DiseasePredictionView: React.FC = () => {
     let active = true;
 
     async function loadExperiment() {
+      predictionGeneration.current += 1;
       setLoading(true);
       setLoadError(null);
       setPredictionError(null);
@@ -624,6 +632,10 @@ export const DiseasePredictionView: React.FC = () => {
       )
     ) {
       setSpecimenId('');
+      setAcknowledged(false);
+      predictionGeneration.current += 1;
+      setResult(null);
+      setPredictionError(null);
     }
   }, [filteredSpecimens, specimenId]);
 
@@ -647,11 +659,13 @@ export const DiseasePredictionView: React.FC = () => {
   );
 
   function clearPrediction() {
+    predictionGeneration.current += 1;
     setResult(null);
     setPredictionError(null);
   }
 
   function resetFilters() {
+    setAcknowledged(false);
     setSearch('');
     setLabelFilter('all');
     setPlotFilter('all');
@@ -671,6 +685,9 @@ export const DiseasePredictionView: React.FC = () => {
     }
 
     requestInFlight.current = true;
+    const generation = ++predictionGeneration.current;
+    const isCurrent = () => mounted.current
+      && predictionGeneration.current === generation;
 
     setPredicting(true);
     setPredictionError(null);
@@ -685,8 +702,21 @@ export const DiseasePredictionView: React.FC = () => {
           acknowledge_research_only: true,
         });
 
+      if (!isCurrent()) return;
+
       if (
-        prediction.model_id !== selectedModel.model_id
+        !prediction
+        || prediction.model_family !== selectedModel.model_family
+        || prediction.artifact_format !== selectedModel.artifact_format
+        || prediction.dataset_id !== dataset?.dataset_id
+        || prediction.source_doi !== dataset?.source_doi
+        || prediction.input_feature_count !== selectedSpecimen.spectral_features
+        || prediction.plot !== selectedSpecimen.plot
+        || prediction.variety !== selectedSpecimen.variety
+        || prediction.verified_wavelengths !== false
+        || prediction.verified_measurement_units !== false
+        || prediction.verified_calibration !== false
+        || prediction.model_id !== selectedModel.model_id
         || prediction.model_version !== selectedModel.model_version
         || prediction.specimen_id !== selectedSpecimen.specimen_id
         || prediction.recorded_label !== selectedSpecimen.original_label
@@ -707,11 +737,34 @@ export const DiseasePredictionView: React.FC = () => {
         );
       }
 
-      if (mounted.current) {
+      const scores = prediction.scores;
+      const expectedScoreType = selectedModel.model_family === 'dummy_classifier'
+        ? null
+        : selectedModel.model_family === 'rbf_svm'
+          ? 'decision_scores'
+          : 'uncalibrated_class_probabilities';
+      if (
+        !LABELS.includes(prediction.predicted_class)
+        || prediction.matches_recorded_label !== (prediction.predicted_class === prediction.recorded_label)
+        || prediction.score_type !== expectedScoreType
+        || !Number.isFinite(prediction.inference_duration_ms)
+        || prediction.inference_duration_ms < 0
+        || (expectedScoreType === null
+          ? scores !== null
+          : !scores || Object.keys(scores).length !== LABELS.length
+            || LABELS.some((label) => !Number.isFinite(scores[label])))
+        || (expectedScoreType === 'uncalibrated_class_probabilities' && scores !== null
+          && (LABELS.some((label) => scores[label] < 0 || scores[label] > 1)
+            || Math.abs(LABELS.reduce((total, label) => total + scores[label], 0) - 1) > 1e-6))
+      ) {
+        throw new Error('The response contains invalid experimental scores or labels.');
+      }
+
+      if (isCurrent()) {
         setResult(prediction);
       }
     } catch (error: unknown) {
-      if (mounted.current) {
+      if (isCurrent()) {
         setPredictionError(errorMessage(error));
       }
     } finally {
@@ -919,17 +972,24 @@ export const DiseasePredictionView: React.FC = () => {
                   value={modelId}
                   onChange={(event) => {
                     setModelId(event.target.value);
+                  setAcknowledged(false);
                     clearPrediction();
                   }}
                 >
-                  {models.map((model) => (
-                    <option
-                      key={model.model_id}
-                      value={model.model_id}
-                    >
-                      {model.display_name}
-                    </option>
-                  ))}
+                  {(['Classical models', 'Spectral neural models'] as const).map((group) => {
+                    const entries = models.filter((model) =>
+                      (model.configuration === 'final_spectral') === (group === 'Spectral neural models'),
+                    );
+                    return entries.length > 0 ? (
+                      <optgroup key={group} label={group}>
+                        {entries.map((model) => (
+                          <option key={model.model_id} value={model.model_id}>
+                            {model.display_name}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ) : null;
+                  })}
                 </select>
 
                 {selectedModel && (
@@ -943,7 +1003,7 @@ export const DiseasePredictionView: React.FC = () => {
                     <div className="mt-3 grid grid-cols-2 gap-3">
                       <Detail
                         label="Configuration"
-                        value={selectedModel.configuration}
+                        value={selectedModel.configuration === 'final_spectral' ? 'Final spectral' : selectedModel.configuration}
                       />
 
                       <Detail
@@ -987,6 +1047,7 @@ export const DiseasePredictionView: React.FC = () => {
                     className={`${inputClass} pl-9`}
                     onChange={(event) => {
                       setSearch(event.target.value);
+                  setAcknowledged(false);
                       clearPrediction();
                     }}
                   />
@@ -1008,6 +1069,7 @@ export const DiseasePredictionView: React.FC = () => {
                     value={labelFilter}
                     onChange={(event) => {
                       setLabelFilter(event.target.value);
+                    setAcknowledged(false);
                       clearPrediction();
                     }}
                   >
@@ -1035,6 +1097,7 @@ export const DiseasePredictionView: React.FC = () => {
                     value={plotFilter}
                     onChange={(event) => {
                       setPlotFilter(event.target.value);
+                    setAcknowledged(false);
                       clearPrediction();
                     }}
                   >
@@ -1063,6 +1126,7 @@ export const DiseasePredictionView: React.FC = () => {
                   value={varietyFilter}
                   onChange={(event) => {
                     setVarietyFilter(event.target.value);
+                  setAcknowledged(false);
                     clearPrediction();
                   }}
                 >
@@ -1104,6 +1168,7 @@ export const DiseasePredictionView: React.FC = () => {
                   value={selectedSpecimen?.specimen_id ?? ''}
                   onChange={(event) => {
                     setSpecimenId(event.target.value);
+                  setAcknowledged(false);
                     clearPrediction();
                   }}
                 >

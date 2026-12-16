@@ -39,3 +39,8 @@ These screenshots are actual browser captures of the running application. Most w
 | `14_api_documentation.png` | 1400 | 900 | 25,053 bytes |
 
 No screenshot contains fabricated disease predictions or edited analytical results.
+
+
+## F6.11 evidence inventory
+
+Local `outputs/` contains `verification_spectral_mlp_evaluation.png`, `verification_spectral_mlp_seed123.png`, `verification_spectral_cnn1d_evaluation.png`, `verification_spectral_cnn1d_seed2026.png`, `verification_neural_classical_compatibility.png`, `verification_neural_mlp_prediction.png`, `verification_neural_cnn1d_prediction.png`, `verification_neural_compatibility_lr.png`, `verification_neural_compatibility_svm.png`, `verification_neural_compatibility_dummy.png`, `verification_neural_prediction_provenance.png`, and `verification_neural_prediction_disabled.png`. Presence and nonzero sizes were reported; visual content has not been independently reviewed. These are proposed evidence, not proof of every interaction. Historical screenshots above remain historical.

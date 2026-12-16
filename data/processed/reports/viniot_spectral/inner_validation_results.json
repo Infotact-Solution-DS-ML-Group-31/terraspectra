@@ -1,0 +1,4352 @@
+[
+  {
+    "architecture": "mlp",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 13,
+            "best_validation_macro_f1": 0.7399065732399066,
+            "epochs_completed": 28,
+            "held_out_group": "DEVT",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 21,
+            "best_validation_macro_f1": 0.941870882740448,
+            "epochs_completed": 36,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 56,
+            "best_validation_macro_f1": 0.45270679141646886,
+            "epochs_completed": 71,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 34,
+            "best_validation_macro_f1": 0.815873015873016,
+            "epochs_completed": 49,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.7468887956692836,
+            "epochs_completed": 17,
+            "held_out_group": "DEVT",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.9710144927536232,
+            "epochs_completed": 17,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 22,
+            "best_validation_macro_f1": 0.4849206349206349,
+            "epochs_completed": 37,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 15,
+            "best_validation_macro_f1": 0.6744588744588745,
+            "epochs_completed": 30,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 42,
+            "best_validation_macro_f1": 0.7701836290071583,
+            "epochs_completed": 57,
+            "held_out_group": "DEVT",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.8505523066926576,
+            "epochs_completed": 17,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 3,
+            "best_validation_macro_f1": 0.27518796992481204,
+            "epochs_completed": 18,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 3,
+            "best_validation_macro_f1": 0.7040404040404039,
+            "epochs_completed": 18,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "Couffouleux",
+    "outer_fold": 1,
+    "seed": 42,
+    "selected_epochs": 28,
+    "selected_normalization": "identity"
+  },
+  {
+    "architecture": "mlp",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 9,
+            "best_validation_macro_f1": 0.6640896710664153,
+            "epochs_completed": 24,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 27,
+            "best_validation_macro_f1": 0.8505523066926576,
+            "epochs_completed": 42,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 28,
+            "best_validation_macro_f1": 0.7564593301435406,
+            "epochs_completed": 43,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 26,
+            "best_validation_macro_f1": 0.7749287749287749,
+            "epochs_completed": 41,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 13,
+            "best_validation_macro_f1": 0.6065584854631508,
+            "epochs_completed": 28,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 3,
+            "best_validation_macro_f1": 0.731342462739922,
+            "epochs_completed": 18,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 27,
+            "best_validation_macro_f1": 0.7196864111498259,
+            "epochs_completed": 42,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.6101135190918473,
+            "epochs_completed": 16,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 17,
+            "best_validation_macro_f1": 0.6445221445221446,
+            "epochs_completed": 32,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 21,
+            "best_validation_macro_f1": 0.7968574635241302,
+            "epochs_completed": 36,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 13,
+            "best_validation_macro_f1": 0.6259259259259259,
+            "epochs_completed": 28,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.6353276353276353,
+            "epochs_completed": 16,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "DEVT",
+    "outer_fold": 2,
+    "seed": 42,
+    "selected_epochs": 27,
+    "selected_normalization": "identity"
+  },
+  {
+    "architecture": "mlp",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 9,
+            "best_validation_macro_f1": 0.6335834896810507,
+            "epochs_completed": 24,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 33,
+            "best_validation_macro_f1": 0.5806277056277056,
+            "epochs_completed": 48,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 40,
+            "best_validation_macro_f1": 0.7641325536062378,
+            "epochs_completed": 55,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 30,
+            "best_validation_macro_f1": 0.6695906432748537,
+            "epochs_completed": 45,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 4,
+            "best_validation_macro_f1": 0.5542111019961716,
+            "epochs_completed": 19,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 4,
+            "best_validation_macro_f1": 0.5664488017429194,
+            "epochs_completed": 19,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 24,
+            "best_validation_macro_f1": 0.7424242424242425,
+            "epochs_completed": 39,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.6148148148148148,
+            "epochs_completed": 17,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 4,
+            "best_validation_macro_f1": 0.6111259754738015,
+            "epochs_completed": 19,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 23,
+            "best_validation_macro_f1": 0.6141812865497076,
+            "epochs_completed": 38,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 17,
+            "best_validation_macro_f1": 0.6720647773279351,
+            "epochs_completed": 32,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 9,
+            "best_validation_macro_f1": 0.6148148148148148,
+            "epochs_completed": 24,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "LISLE SUR TARN",
+    "outer_fold": 3,
+    "seed": 42,
+    "selected_epochs": 32,
+    "selected_normalization": "identity"
+  },
+  {
+    "architecture": "mlp",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 15,
+            "best_validation_macro_f1": 0.25545469023729894,
+            "epochs_completed": 30,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 18,
+            "best_validation_macro_f1": 0.6797385620915032,
+            "epochs_completed": 33,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 5,
+            "best_validation_macro_f1": 0.9440559440559441,
+            "epochs_completed": 20,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 48,
+            "best_validation_macro_f1": 0.860233918128655,
+            "epochs_completed": 63,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 44,
+            "best_validation_macro_f1": 0.4809941520467836,
+            "epochs_completed": 59,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 17,
+            "best_validation_macro_f1": 0.7054298642533937,
+            "epochs_completed": 32,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.9153439153439153,
+            "epochs_completed": 16,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.6101135190918473,
+            "epochs_completed": 16,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 49,
+            "best_validation_macro_f1": 0.46316646316646315,
+            "epochs_completed": 64,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 11,
+            "best_validation_macro_f1": 0.7023328974548487,
+            "epochs_completed": 26,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.8603495270161936,
+            "epochs_completed": 16,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.7752072488914594,
+            "epochs_completed": 16,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "Rabastens",
+    "outer_fold": 4,
+    "seed": 42,
+    "selected_epochs": 6,
+    "selected_normalization": "snv"
+  },
+  {
+    "architecture": "mlp",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 10,
+            "best_validation_macro_f1": 0.6381068951448389,
+            "epochs_completed": 25,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 52,
+            "best_validation_macro_f1": 0.7178649237472766,
+            "epochs_completed": 67,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 30,
+            "best_validation_macro_f1": 0.9419191919191919,
+            "epochs_completed": 45,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 17,
+            "best_validation_macro_f1": 0.6734892787524366,
+            "epochs_completed": 32,
+            "held_out_group": "Rabastens",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 46
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 26,
+            "best_validation_macro_f1": 0.5600804424333836,
+            "epochs_completed": 41,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.6758653390232338,
+            "epochs_completed": 17,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.9440559440559441,
+            "epochs_completed": 16,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 16,
+            "best_validation_macro_f1": 0.6705564817019924,
+            "epochs_completed": 31,
+            "held_out_group": "Rabastens",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 46
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 11,
+            "best_validation_macro_f1": 0.5955260672241804,
+            "epochs_completed": 26,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.6402638474744736,
+            "epochs_completed": 17,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.7912716574043804,
+            "epochs_completed": 17,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 10,
+            "best_validation_macro_f1": 0.6950191570881227,
+            "epochs_completed": 25,
+            "held_out_group": "Rabastens",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 46
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "Terral",
+    "outer_fold": 5,
+    "seed": 42,
+    "selected_epochs": 24,
+    "selected_normalization": "identity"
+  },
+  {
+    "architecture": "mlp",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 33,
+            "best_validation_macro_f1": 0.737966537966538,
+            "epochs_completed": 48,
+            "held_out_group": "DEVT",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 17,
+            "best_validation_macro_f1": 0.9112698412698412,
+            "epochs_completed": 32,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.31982527899813157,
+            "epochs_completed": 16,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 50,
+            "best_validation_macro_f1": 0.7686202686202687,
+            "epochs_completed": 65,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 35,
+            "best_validation_macro_f1": 0.7582257974414836,
+            "epochs_completed": 50,
+            "held_out_group": "DEVT",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 11,
+            "best_validation_macro_f1": 0.785910931174089,
+            "epochs_completed": 26,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 13,
+            "best_validation_macro_f1": 0.46465949820788527,
+            "epochs_completed": 28,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.5158730158730159,
+            "epochs_completed": 16,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 4,
+            "best_validation_macro_f1": 0.7333333333333334,
+            "epochs_completed": 19,
+            "held_out_group": "DEVT",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 9,
+            "best_validation_macro_f1": 0.7152918638719855,
+            "epochs_completed": 24,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 43,
+            "best_validation_macro_f1": 0.5895125895125896,
+            "epochs_completed": 58,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 3,
+            "best_validation_macro_f1": 0.5701525054466231,
+            "epochs_completed": 18,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "Couffouleux",
+    "outer_fold": 1,
+    "seed": 123,
+    "selected_epochs": 25,
+    "selected_normalization": "identity"
+  },
+  {
+    "architecture": "mlp",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.6558922558922559,
+            "epochs_completed": 17,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 18,
+            "best_validation_macro_f1": 0.8227745289148798,
+            "epochs_completed": 33,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 41,
+            "best_validation_macro_f1": 0.7268518518518517,
+            "epochs_completed": 56,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 39,
+            "best_validation_macro_f1": 0.7749287749287749,
+            "epochs_completed": 54,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 20,
+            "best_validation_macro_f1": 0.6561695385224797,
+            "epochs_completed": 35,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 11,
+            "best_validation_macro_f1": 0.7649350649350649,
+            "epochs_completed": 26,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 36,
+            "best_validation_macro_f1": 0.6597955421484833,
+            "epochs_completed": 51,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 15,
+            "best_validation_macro_f1": 0.6148148148148148,
+            "epochs_completed": 30,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 24,
+            "best_validation_macro_f1": 0.5994976452119309,
+            "epochs_completed": 39,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 22,
+            "best_validation_macro_f1": 0.7409986504723346,
+            "epochs_completed": 37,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 31,
+            "best_validation_macro_f1": 0.6407407407407407,
+            "epochs_completed": 46,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 7,
+            "best_validation_macro_f1": 0.5399610136452242,
+            "epochs_completed": 22,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "DEVT",
+    "outer_fold": 2,
+    "seed": 123,
+    "selected_epochs": 29,
+    "selected_normalization": "identity"
+  },
+  {
+    "architecture": "mlp",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 53,
+            "best_validation_macro_f1": 0.65,
+            "epochs_completed": 68,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 44,
+            "best_validation_macro_f1": 0.6203208556149732,
+            "epochs_completed": 59,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 46,
+            "best_validation_macro_f1": 0.7545667839785487,
+            "epochs_completed": 61,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 32,
+            "best_validation_macro_f1": 0.6372549019607843,
+            "epochs_completed": 47,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 4,
+            "best_validation_macro_f1": 0.5698757763975155,
+            "epochs_completed": 19,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 11,
+            "best_validation_macro_f1": 0.6140322140322141,
+            "epochs_completed": 26,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 50,
+            "best_validation_macro_f1": 0.7724397676959347,
+            "epochs_completed": 65,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 3,
+            "best_validation_macro_f1": 0.6148148148148148,
+            "epochs_completed": 18,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 7,
+            "best_validation_macro_f1": 0.5641025641025641,
+            "epochs_completed": 22,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 3,
+            "best_validation_macro_f1": 0.5990440115440115,
+            "epochs_completed": 18,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 25,
+            "best_validation_macro_f1": 0.6545209176788124,
+            "epochs_completed": 40,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 5,
+            "best_validation_macro_f1": 0.6148148148148148,
+            "epochs_completed": 20,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "LISLE SUR TARN",
+    "outer_fold": 3,
+    "seed": 123,
+    "selected_epochs": 45,
+    "selected_normalization": "identity"
+  },
+  {
+    "architecture": "mlp",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 10,
+            "best_validation_macro_f1": 0.25545469023729894,
+            "epochs_completed": 25,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 3,
+            "best_validation_macro_f1": 0.7227272727272728,
+            "epochs_completed": 18,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 13,
+            "best_validation_macro_f1": 0.9112698412698412,
+            "epochs_completed": 28,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 14,
+            "best_validation_macro_f1": 0.6101135190918473,
+            "epochs_completed": 29,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 72,
+            "best_validation_macro_f1": 0.45030303030303037,
+            "epochs_completed": 87,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 36,
+            "best_validation_macro_f1": 0.7385658914728683,
+            "epochs_completed": 51,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 4,
+            "best_validation_macro_f1": 0.8838383838383838,
+            "epochs_completed": 19,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 4,
+            "best_validation_macro_f1": 0.5701525054466231,
+            "epochs_completed": 19,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.4162412720765123,
+            "epochs_completed": 16,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 21,
+            "best_validation_macro_f1": 0.7023328974548487,
+            "epochs_completed": 36,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 16,
+            "best_validation_macro_f1": 0.785910931174089,
+            "epochs_completed": 31,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 4,
+            "best_validation_macro_f1": 0.5701525054466231,
+            "epochs_completed": 19,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "Rabastens",
+    "outer_fold": 4,
+    "seed": 123,
+    "selected_epochs": 20,
+    "selected_normalization": "l2"
+  },
+  {
+    "architecture": "mlp",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 31,
+            "best_validation_macro_f1": 0.6011695906432748,
+            "epochs_completed": 46,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 29,
+            "best_validation_macro_f1": 0.6597222222222222,
+            "epochs_completed": 44,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 17,
+            "best_validation_macro_f1": 0.9123809523809524,
+            "epochs_completed": 32,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 44,
+            "best_validation_macro_f1": 0.6982305117168819,
+            "epochs_completed": 59,
+            "held_out_group": "Rabastens",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 46
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 31,
+            "best_validation_macro_f1": 0.5784811679548522,
+            "epochs_completed": 46,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 8,
+            "best_validation_macro_f1": 0.6399286987522282,
+            "epochs_completed": 23,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 10,
+            "best_validation_macro_f1": 0.820940170940171,
+            "epochs_completed": 25,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 18,
+            "best_validation_macro_f1": 0.6642030056664203,
+            "epochs_completed": 33,
+            "held_out_group": "Rabastens",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 46
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 18,
+            "best_validation_macro_f1": 0.590628507295174,
+            "epochs_completed": 33,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 12,
+            "best_validation_macro_f1": 0.6200980392156863,
+            "epochs_completed": 27,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 16,
+            "best_validation_macro_f1": 0.7568993281137208,
+            "epochs_completed": 31,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 16,
+            "best_validation_macro_f1": 0.6645658263305322,
+            "epochs_completed": 31,
+            "held_out_group": "Rabastens",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 46
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "Terral",
+    "outer_fold": 5,
+    "seed": 123,
+    "selected_epochs": 30,
+    "selected_normalization": "identity"
+  },
+  {
+    "architecture": "mlp",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 18,
+            "best_validation_macro_f1": 0.7401466629536806,
+            "epochs_completed": 33,
+            "held_out_group": "DEVT",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 40,
+            "best_validation_macro_f1": 0.941870882740448,
+            "epochs_completed": 55,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.29269592172817976,
+            "epochs_completed": 17,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 31,
+            "best_validation_macro_f1": 0.7643467643467643,
+            "epochs_completed": 46,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.7226551226551227,
+            "epochs_completed": 17,
+            "held_out_group": "DEVT",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 14,
+            "best_validation_macro_f1": 0.8237788513150832,
+            "epochs_completed": 29,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 7,
+            "best_validation_macro_f1": 0.353968253968254,
+            "epochs_completed": 22,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.6082621082621084,
+            "epochs_completed": 16,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.6960784313725491,
+            "epochs_completed": 16,
+            "held_out_group": "DEVT",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 11,
+            "best_validation_macro_f1": 0.7568993281137208,
+            "epochs_completed": 26,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.3248190719455087,
+            "epochs_completed": 17,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.5730388773867036,
+            "epochs_completed": 16,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "Couffouleux",
+    "outer_fold": 1,
+    "seed": 2026,
+    "selected_epochs": 25,
+    "selected_normalization": "identity"
+  },
+  {
+    "architecture": "mlp",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 13,
+            "best_validation_macro_f1": 0.6006761325219744,
+            "epochs_completed": 28,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 41,
+            "best_validation_macro_f1": 0.8505523066926576,
+            "epochs_completed": 56,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 38,
+            "best_validation_macro_f1": 0.7741952478794584,
+            "epochs_completed": 53,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 19,
+            "best_validation_macro_f1": 0.7749287749287749,
+            "epochs_completed": 34,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 36,
+            "best_validation_macro_f1": 0.6294524189261032,
+            "epochs_completed": 51,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 16,
+            "best_validation_macro_f1": 0.6968737853295575,
+            "epochs_completed": 31,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 21,
+            "best_validation_macro_f1": 0.6860885275519423,
+            "epochs_completed": 36,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.688888888888889,
+            "epochs_completed": 16,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 14,
+            "best_validation_macro_f1": 0.6190476190476191,
+            "epochs_completed": 29,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 15,
+            "best_validation_macro_f1": 0.7715617715617715,
+            "epochs_completed": 30,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 10,
+            "best_validation_macro_f1": 0.6050925925925926,
+            "epochs_completed": 25,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.6503496503496504,
+            "epochs_completed": 16,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "DEVT",
+    "outer_fold": 2,
+    "seed": 2026,
+    "selected_epochs": 29,
+    "selected_normalization": "identity"
+  },
+  {
+    "architecture": "mlp",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 11,
+            "best_validation_macro_f1": 0.6657097288676237,
+            "epochs_completed": 26,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 42,
+            "best_validation_macro_f1": 0.6140322140322141,
+            "epochs_completed": 57,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 43,
+            "best_validation_macro_f1": 0.7215608465608465,
+            "epochs_completed": 58,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 18,
+            "best_validation_macro_f1": 0.6372549019607843,
+            "epochs_completed": 33,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 14,
+            "best_validation_macro_f1": 0.6211670928652061,
+            "epochs_completed": 29,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.6920672393818174,
+            "epochs_completed": 16,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 40,
+            "best_validation_macro_f1": 0.6757703081232492,
+            "epochs_completed": 55,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.688888888888889,
+            "epochs_completed": 16,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 11,
+            "best_validation_macro_f1": 0.6183876500857632,
+            "epochs_completed": 26,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.7512856474988312,
+            "epochs_completed": 16,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 23,
+            "best_validation_macro_f1": 0.6644110275689222,
+            "epochs_completed": 38,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.61010101010101,
+            "epochs_completed": 16,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "LISLE SUR TARN",
+    "outer_fold": 3,
+    "seed": 2026,
+    "selected_epochs": 8,
+    "selected_normalization": "l2"
+  },
+  {
+    "architecture": "mlp",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.26256038647343,
+            "epochs_completed": 17,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 4,
+            "best_validation_macro_f1": 0.6928571428571427,
+            "epochs_completed": 19,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 33,
+            "best_validation_macro_f1": 0.941870882740448,
+            "epochs_completed": 48,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 57,
+            "best_validation_macro_f1": 0.860233918128655,
+            "epochs_completed": 72,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 28,
+            "best_validation_macro_f1": 0.3968358723349649,
+            "epochs_completed": 43,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.7476190476190476,
+            "epochs_completed": 17,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 22,
+            "best_validation_macro_f1": 0.8237788513150832,
+            "epochs_completed": 37,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.6795986622073579,
+            "epochs_completed": 16,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 5,
+            "best_validation_macro_f1": 0.2411038489469862,
+            "epochs_completed": 20,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.744829244829245,
+            "epochs_completed": 16,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 8,
+            "best_validation_macro_f1": 0.820940170940171,
+            "epochs_completed": 23,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.6795986622073579,
+            "epochs_completed": 16,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "Rabastens",
+    "outer_fold": 4,
+    "seed": 2026,
+    "selected_epochs": 19,
+    "selected_normalization": "identity"
+  },
+  {
+    "architecture": "mlp",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 21,
+            "best_validation_macro_f1": 0.5863247863247864,
+            "epochs_completed": 36,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.6443621737739385,
+            "epochs_completed": 16,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 47,
+            "best_validation_macro_f1": 0.941870882740448,
+            "epochs_completed": 62,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 28,
+            "best_validation_macro_f1": 0.6704204204204204,
+            "epochs_completed": 43,
+            "held_out_group": "Rabastens",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 46
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 15,
+            "best_validation_macro_f1": 0.5504980842911877,
+            "epochs_completed": 30,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.7691072384464402,
+            "epochs_completed": 16,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 14,
+            "best_validation_macro_f1": 0.82,
+            "epochs_completed": 29,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 15,
+            "best_validation_macro_f1": 0.6434071604350242,
+            "epochs_completed": 30,
+            "held_out_group": "Rabastens",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 46
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 25,
+            "best_validation_macro_f1": 0.590628507295174,
+            "epochs_completed": 40,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.7055095933814469,
+            "epochs_completed": 16,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 21,
+            "best_validation_macro_f1": 0.7568993281137208,
+            "epochs_completed": 36,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 36,
+            "best_validation_macro_f1": 0.7155860934930702,
+            "epochs_completed": 51,
+            "held_out_group": "Rabastens",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 46
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "Terral",
+    "outer_fold": 5,
+    "seed": 2026,
+    "selected_epochs": 25,
+    "selected_normalization": "identity"
+  },
+  {
+    "architecture": "cnn1d",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 11,
+            "best_validation_macro_f1": 0.3514696685428393,
+            "epochs_completed": 26,
+            "held_out_group": "DEVT",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.39730639730639733,
+            "epochs_completed": 17,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 34,
+            "best_validation_macro_f1": 0.28572120507604376,
+            "epochs_completed": 49,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 3,
+            "best_validation_macro_f1": 0.3,
+            "epochs_completed": 18,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 64,
+            "best_validation_macro_f1": 0.5994661450373902,
+            "epochs_completed": 79,
+            "held_out_group": "DEVT",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 4,
+            "best_validation_macro_f1": 0.25793650793650796,
+            "epochs_completed": 19,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 73,
+            "best_validation_macro_f1": 0.3692248062015504,
+            "epochs_completed": 88,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 24,
+            "best_validation_macro_f1": 0.6474074074074073,
+            "epochs_completed": 39,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 19,
+            "best_validation_macro_f1": 0.6668109668109669,
+            "epochs_completed": 34,
+            "held_out_group": "DEVT",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 3,
+            "best_validation_macro_f1": 0.21424501424501421,
+            "epochs_completed": 18,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 23,
+            "best_validation_macro_f1": 0.5150375939849624,
+            "epochs_completed": 38,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 39,
+            "best_validation_macro_f1": 0.5341880341880342,
+            "epochs_completed": 54,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "Couffouleux",
+    "outer_fold": 1,
+    "seed": 42,
+    "selected_epochs": 21,
+    "selected_normalization": "snv"
+  },
+  {
+    "architecture": "cnn1d",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 26,
+            "best_validation_macro_f1": 0.45069745069745076,
+            "epochs_completed": 41,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 8,
+            "best_validation_macro_f1": 0.4134615384615385,
+            "epochs_completed": 23,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 31,
+            "best_validation_macro_f1": 0.41690336953494844,
+            "epochs_completed": 46,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 13,
+            "best_validation_macro_f1": 0.3111111111111111,
+            "epochs_completed": 28,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 16,
+            "best_validation_macro_f1": 0.42273504273504275,
+            "epochs_completed": 31,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 7,
+            "best_validation_macro_f1": 0.32679738562091504,
+            "epochs_completed": 22,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 39,
+            "best_validation_macro_f1": 0.3524027459954233,
+            "epochs_completed": 54,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 13,
+            "best_validation_macro_f1": 0.5399610136452242,
+            "epochs_completed": 28,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 19,
+            "best_validation_macro_f1": 0.5166121112929624,
+            "epochs_completed": 34,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 34,
+            "best_validation_macro_f1": 0.5283643892339545,
+            "epochs_completed": 49,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 15,
+            "best_validation_macro_f1": 0.45411134404845094,
+            "epochs_completed": 30,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 22,
+            "best_validation_macro_f1": 0.6072727272727273,
+            "epochs_completed": 37,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "DEVT",
+    "outer_fold": 2,
+    "seed": 42,
+    "selected_epochs": 21,
+    "selected_normalization": "snv"
+  },
+  {
+    "architecture": "cnn1d",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 23,
+            "best_validation_macro_f1": 0.45600325600325603,
+            "epochs_completed": 38,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 55,
+            "best_validation_macro_f1": 0.45375667429443167,
+            "epochs_completed": 70,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 16,
+            "best_validation_macro_f1": 0.3194616977225673,
+            "epochs_completed": 31,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 12,
+            "best_validation_macro_f1": 0.3111111111111111,
+            "epochs_completed": 27,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 28,
+            "best_validation_macro_f1": 0.39023569023569027,
+            "epochs_completed": 43,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 14,
+            "best_validation_macro_f1": 0.4069444444444445,
+            "epochs_completed": 29,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 49,
+            "best_validation_macro_f1": 0.6311078262297775,
+            "epochs_completed": 64,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 14,
+            "best_validation_macro_f1": 0.4698412698412698,
+            "epochs_completed": 29,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 14,
+            "best_validation_macro_f1": 0.4606286959228136,
+            "epochs_completed": 29,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 41,
+            "best_validation_macro_f1": 0.7730158730158729,
+            "epochs_completed": 56,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 32,
+            "best_validation_macro_f1": 0.5830532212885154,
+            "epochs_completed": 47,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 28,
+            "best_validation_macro_f1": 0.44272445820433437,
+            "epochs_completed": 43,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "LISLE SUR TARN",
+    "outer_fold": 3,
+    "seed": 42,
+    "selected_epochs": 30,
+    "selected_normalization": "snv"
+  },
+  {
+    "architecture": "cnn1d",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 37,
+            "best_validation_macro_f1": 0.21995464852607707,
+            "epochs_completed": 52,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 23,
+            "best_validation_macro_f1": 0.5059341758516552,
+            "epochs_completed": 38,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 4,
+            "best_validation_macro_f1": 0.39730639730639733,
+            "epochs_completed": 19,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 3,
+            "best_validation_macro_f1": 0.3,
+            "epochs_completed": 18,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.1111111111111111,
+            "epochs_completed": 16,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 19,
+            "best_validation_macro_f1": 0.2955632525152565,
+            "epochs_completed": 34,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 5,
+            "best_validation_macro_f1": 0.25793650793650796,
+            "epochs_completed": 20,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 53,
+            "best_validation_macro_f1": 0.7001424501424501,
+            "epochs_completed": 68,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 36,
+            "best_validation_macro_f1": 0.4000000000000001,
+            "epochs_completed": 51,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 31,
+            "best_validation_macro_f1": 0.6668109668109669,
+            "epochs_completed": 46,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 5,
+            "best_validation_macro_f1": 0.21428571428571427,
+            "epochs_completed": 20,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 23,
+            "best_validation_macro_f1": 0.6903828197945846,
+            "epochs_completed": 38,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "Rabastens",
+    "outer_fold": 4,
+    "seed": 42,
+    "selected_epochs": 27,
+    "selected_normalization": "snv"
+  },
+  {
+    "architecture": "cnn1d",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 21,
+            "best_validation_macro_f1": 0.4293447293447293,
+            "epochs_completed": 36,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 27,
+            "best_validation_macro_f1": 0.4369218500797449,
+            "epochs_completed": 42,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 14,
+            "best_validation_macro_f1": 0.5037095919448861,
+            "epochs_completed": 29,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 30,
+            "best_validation_macro_f1": 0.5138888888888888,
+            "epochs_completed": 45,
+            "held_out_group": "Rabastens",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 46
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 24,
+            "best_validation_macro_f1": 0.5303030303030303,
+            "epochs_completed": 39,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 25,
+            "best_validation_macro_f1": 0.5111129180896623,
+            "epochs_completed": 40,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 17,
+            "best_validation_macro_f1": 0.25661375661375657,
+            "epochs_completed": 32,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 36,
+            "best_validation_macro_f1": 0.4403300600109111,
+            "epochs_completed": 51,
+            "held_out_group": "Rabastens",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 46
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 12,
+            "best_validation_macro_f1": 0.41431261770244826,
+            "epochs_completed": 27,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 21,
+            "best_validation_macro_f1": 0.79010989010989,
+            "epochs_completed": 36,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 31,
+            "best_validation_macro_f1": 0.47222222222222215,
+            "epochs_completed": 46,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 11,
+            "best_validation_macro_f1": 0.6163166650971529,
+            "epochs_completed": 26,
+            "held_out_group": "Rabastens",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 46
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "Terral",
+    "outer_fold": 5,
+    "seed": 42,
+    "selected_epochs": 17,
+    "selected_normalization": "snv"
+  },
+  {
+    "architecture": "cnn1d",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 16,
+            "best_validation_macro_f1": 0.35084140744518105,
+            "epochs_completed": 31,
+            "held_out_group": "DEVT",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 19,
+            "best_validation_macro_f1": 0.3013923013923014,
+            "epochs_completed": 34,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.2987570621468927,
+            "epochs_completed": 17,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 24,
+            "best_validation_macro_f1": 0.3433583959899749,
+            "epochs_completed": 39,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 69,
+            "best_validation_macro_f1": 0.6539912005028284,
+            "epochs_completed": 84,
+            "held_out_group": "DEVT",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.22519509476031216,
+            "epochs_completed": 17,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.2222222222222222,
+            "epochs_completed": 17,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.20202020202020202,
+            "epochs_completed": 16,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 14,
+            "best_validation_macro_f1": 0.7324929971988796,
+            "epochs_completed": 29,
+            "held_out_group": "DEVT",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 15,
+            "best_validation_macro_f1": 0.38857142857142857,
+            "epochs_completed": 30,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 14,
+            "best_validation_macro_f1": 0.4047619047619048,
+            "epochs_completed": 29,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 16,
+            "best_validation_macro_f1": 0.5341880341880342,
+            "epochs_completed": 31,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "Couffouleux",
+    "outer_fold": 1,
+    "seed": 123,
+    "selected_epochs": 15,
+    "selected_normalization": "snv"
+  },
+  {
+    "architecture": "cnn1d",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 51,
+            "best_validation_macro_f1": 0.4407407407407407,
+            "epochs_completed": 66,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 18,
+            "best_validation_macro_f1": 0.2720306513409962,
+            "epochs_completed": 33,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 10,
+            "best_validation_macro_f1": 0.38996865203761755,
+            "epochs_completed": 25,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 8,
+            "best_validation_macro_f1": 0.3572649572649573,
+            "epochs_completed": 23,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 39,
+            "best_validation_macro_f1": 0.4134615384615385,
+            "epochs_completed": 54,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.22519509476031216,
+            "epochs_completed": 16,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 23,
+            "best_validation_macro_f1": 0.4403300600109111,
+            "epochs_completed": 38,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 24,
+            "best_validation_macro_f1": 0.42943722943722945,
+            "epochs_completed": 39,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 15,
+            "best_validation_macro_f1": 0.47618460273409396,
+            "epochs_completed": 30,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.21058201058201056,
+            "epochs_completed": 16,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 21,
+            "best_validation_macro_f1": 0.509692671394799,
+            "epochs_completed": 36,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 60,
+            "best_validation_macro_f1": 0.85,
+            "epochs_completed": 75,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "DEVT",
+    "outer_fold": 2,
+    "seed": 123,
+    "selected_epochs": 18,
+    "selected_normalization": "snv"
+  },
+  {
+    "architecture": "cnn1d",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 73,
+            "best_validation_macro_f1": 0.5312039312039313,
+            "epochs_completed": 88,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 19,
+            "best_validation_macro_f1": 0.3382627910929798,
+            "epochs_completed": 34,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 31,
+            "best_validation_macro_f1": 0.357936507936508,
+            "epochs_completed": 46,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 8,
+            "best_validation_macro_f1": 0.35909822866344604,
+            "epochs_completed": 23,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 49,
+            "best_validation_macro_f1": 0.4717800599058622,
+            "epochs_completed": 64,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 4,
+            "best_validation_macro_f1": 0.41111111111111115,
+            "epochs_completed": 19,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 57,
+            "best_validation_macro_f1": 0.705578355373157,
+            "epochs_completed": 72,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 13,
+            "best_validation_macro_f1": 0.305484512645638,
+            "epochs_completed": 28,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 18,
+            "best_validation_macro_f1": 0.44509421702404156,
+            "epochs_completed": 33,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 3,
+            "best_validation_macro_f1": 0.3915583192010552,
+            "epochs_completed": 18,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 38,
+            "best_validation_macro_f1": 0.5742546747798061,
+            "epochs_completed": 53,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 21,
+            "best_validation_macro_f1": 0.40217864923747276,
+            "epochs_completed": 36,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "LISLE SUR TARN",
+    "outer_fold": 3,
+    "seed": 123,
+    "selected_epochs": 31,
+    "selected_normalization": "l2"
+  },
+  {
+    "architecture": "cnn1d",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 3,
+            "best_validation_macro_f1": 0.24970882832518052,
+            "epochs_completed": 18,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 11,
+            "best_validation_macro_f1": 0.3444444444444444,
+            "epochs_completed": 26,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 8,
+            "best_validation_macro_f1": 0.36274509803921573,
+            "epochs_completed": 23,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 8,
+            "best_validation_macro_f1": 0.31569664902998235,
+            "epochs_completed": 23,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 3,
+            "best_validation_macro_f1": 0.23768939393939395,
+            "epochs_completed": 18,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 26,
+            "best_validation_macro_f1": 0.4503875968992248,
+            "epochs_completed": 41,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.22519509476031216,
+            "epochs_completed": 17,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 16,
+            "best_validation_macro_f1": 0.2602150537634409,
+            "epochs_completed": 31,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 12,
+            "best_validation_macro_f1": 0.3635220125786163,
+            "epochs_completed": 27,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 20,
+            "best_validation_macro_f1": 0.6708238851095994,
+            "epochs_completed": 35,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 57,
+            "best_validation_macro_f1": 0.5808055415898553,
+            "epochs_completed": 72,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 18,
+            "best_validation_macro_f1": 0.5614844093104963,
+            "epochs_completed": 33,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "Rabastens",
+    "outer_fold": 4,
+    "seed": 123,
+    "selected_epochs": 19,
+    "selected_normalization": "snv"
+  },
+  {
+    "architecture": "cnn1d",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 24,
+            "best_validation_macro_f1": 0.326031746031746,
+            "epochs_completed": 39,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 11,
+            "best_validation_macro_f1": 0.35714285714285715,
+            "epochs_completed": 26,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 7,
+            "best_validation_macro_f1": 0.31002331002331,
+            "epochs_completed": 22,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 23,
+            "best_validation_macro_f1": 0.3649083002457932,
+            "epochs_completed": 38,
+            "held_out_group": "Rabastens",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 46
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 22,
+            "best_validation_macro_f1": 0.3590539894887721,
+            "epochs_completed": 37,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 34,
+            "best_validation_macro_f1": 0.5272727272727272,
+            "epochs_completed": 49,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.22519509476031216,
+            "epochs_completed": 16,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 53,
+            "best_validation_macro_f1": 0.55842530435772,
+            "epochs_completed": 68,
+            "held_out_group": "Rabastens",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 46
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 14,
+            "best_validation_macro_f1": 0.44534778681120146,
+            "epochs_completed": 29,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 30,
+            "best_validation_macro_f1": 0.7669191919191919,
+            "epochs_completed": 45,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 20,
+            "best_validation_macro_f1": 0.4855072463768116,
+            "epochs_completed": 35,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 25,
+            "best_validation_macro_f1": 0.5945767195767196,
+            "epochs_completed": 40,
+            "held_out_group": "Rabastens",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 46
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "Terral",
+    "outer_fold": 5,
+    "seed": 123,
+    "selected_epochs": 23,
+    "selected_normalization": "snv"
+  },
+  {
+    "architecture": "cnn1d",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 35,
+            "best_validation_macro_f1": 0.42364437263161947,
+            "epochs_completed": 50,
+            "held_out_group": "DEVT",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 51,
+            "best_validation_macro_f1": 0.35147058823529415,
+            "epochs_completed": 66,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 4,
+            "best_validation_macro_f1": 0.23586744639376214,
+            "epochs_completed": 19,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 4,
+            "best_validation_macro_f1": 0.25677830940988833,
+            "epochs_completed": 19,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 31,
+            "best_validation_macro_f1": 0.5570540411286466,
+            "epochs_completed": 46,
+            "held_out_group": "DEVT",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.1702127659574468,
+            "epochs_completed": 17,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.2522522522522523,
+            "epochs_completed": 16,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 17,
+            "best_validation_macro_f1": 0.5694444444444443,
+            "epochs_completed": 32,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 7,
+            "best_validation_macro_f1": 0.6594771241830065,
+            "epochs_completed": 22,
+            "held_out_group": "DEVT",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 44,
+            "best_validation_macro_f1": 0.4352603917821309,
+            "epochs_completed": 59,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 3,
+            "best_validation_macro_f1": 0.3395061728395062,
+            "epochs_completed": 18,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 34,
+            "best_validation_macro_f1": 0.5341880341880342,
+            "epochs_completed": 49,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "Couffouleux",
+    "outer_fold": 1,
+    "seed": 2026,
+    "selected_epochs": 21,
+    "selected_normalization": "snv"
+  },
+  {
+    "architecture": "cnn1d",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 53,
+            "best_validation_macro_f1": 0.47563352826510724,
+            "epochs_completed": 68,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 14,
+            "best_validation_macro_f1": 0.21058201058201056,
+            "epochs_completed": 29,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 15,
+            "best_validation_macro_f1": 0.44047619047619047,
+            "epochs_completed": 30,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 5,
+            "best_validation_macro_f1": 0.25603864734299514,
+            "epochs_completed": 20,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 26,
+            "best_validation_macro_f1": 0.5247046186895811,
+            "epochs_completed": 41,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 24,
+            "best_validation_macro_f1": 0.2714285714285714,
+            "epochs_completed": 39,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 5,
+            "best_validation_macro_f1": 0.43043884220354806,
+            "epochs_completed": 20,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 28,
+            "best_validation_macro_f1": 0.5702678963548529,
+            "epochs_completed": 43,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 21,
+            "best_validation_macro_f1": 0.39293139293139295,
+            "epochs_completed": 36,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 104,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 25,
+            "best_validation_macro_f1": 0.5283643892339545,
+            "epochs_completed": 40,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 5,
+            "best_validation_macro_f1": 0.4845238095238095,
+            "epochs_completed": 20,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 20,
+            "best_validation_macro_f1": 0.5384615384615384,
+            "epochs_completed": 35,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "DEVT",
+    "outer_fold": 2,
+    "seed": 2026,
+    "selected_epochs": 21,
+    "selected_normalization": "snv"
+  },
+  {
+    "architecture": "cnn1d",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 6,
+            "best_validation_macro_f1": 0.30718954248366015,
+            "epochs_completed": 21,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.3015690776884807,
+            "epochs_completed": 16,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.3102143757881463,
+            "epochs_completed": 16,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 5,
+            "best_validation_macro_f1": 0.23946360153256704,
+            "epochs_completed": 20,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 7,
+            "best_validation_macro_f1": 0.34487734487734484,
+            "epochs_completed": 22,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 23,
+            "best_validation_macro_f1": 0.3621199892386333,
+            "epochs_completed": 38,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 29,
+            "best_validation_macro_f1": 0.5366671018844932,
+            "epochs_completed": 44,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 5,
+            "best_validation_macro_f1": 0.2261904761904762,
+            "epochs_completed": 20,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 4,
+            "best_validation_macro_f1": 0.3924963924963925,
+            "epochs_completed": 19,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 29,
+            "best_validation_macro_f1": 0.6456582633053222,
+            "epochs_completed": 44,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 119,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 29,
+            "best_validation_macro_f1": 0.5048862609838219,
+            "epochs_completed": 44,
+            "held_out_group": "Rabastens",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 46
+          },
+          {
+            "best_epoch": 31,
+            "best_validation_macro_f1": 0.4157239819004525,
+            "epochs_completed": 46,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "LISLE SUR TARN",
+    "outer_fold": 3,
+    "seed": 2026,
+    "selected_epochs": 29,
+    "selected_normalization": "snv"
+  },
+  {
+    "architecture": "cnn1d",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 4,
+            "best_validation_macro_f1": 0.19047619047619047,
+            "epochs_completed": 19,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 12,
+            "best_validation_macro_f1": 0.44711504673554003,
+            "epochs_completed": 27,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 21,
+            "best_validation_macro_f1": 0.2594315245478036,
+            "epochs_completed": 36,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 2,
+            "best_validation_macro_f1": 0.2474916387959866,
+            "epochs_completed": 17,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.2510208467655276,
+            "epochs_completed": 16,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 5,
+            "best_validation_macro_f1": 0.41153074256522526,
+            "epochs_completed": 20,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 56,
+            "best_validation_macro_f1": 0.43355119825708055,
+            "epochs_completed": 71,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 20,
+            "best_validation_macro_f1": 0.562030562030562,
+            "epochs_completed": 35,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 3,
+            "best_validation_macro_f1": 0.3341687552213868,
+            "epochs_completed": 18,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 5,
+            "best_validation_macro_f1": 0.7218855218855219,
+            "epochs_completed": 20,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 108,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 44,
+            "best_validation_macro_f1": 0.46538461538461534,
+            "epochs_completed": 59,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 123,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 23,
+            "best_validation_macro_f1": 0.6096969696969697,
+            "epochs_completed": 38,
+            "held_out_group": "Terral",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 23
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "Rabastens",
+    "outer_fold": 4,
+    "seed": 2026,
+    "selected_epochs": 14,
+    "selected_normalization": "snv"
+  },
+  {
+    "architecture": "cnn1d",
+    "candidates": [
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 5,
+            "best_validation_macro_f1": 0.3069520491123279,
+            "epochs_completed": 20,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 61,
+            "best_validation_macro_f1": 0.47032395804325616,
+            "epochs_completed": 76,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.1702127659574468,
+            "epochs_completed": 16,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 25,
+            "best_validation_macro_f1": 0.34848484848484845,
+            "epochs_completed": 40,
+            "held_out_group": "Rabastens",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 46
+          }
+        ],
+        "normalization": "identity"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 17,
+            "best_validation_macro_f1": 0.4723809523809524,
+            "epochs_completed": 32,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 5,
+            "best_validation_macro_f1": 0.4725369376532167,
+            "epochs_completed": 20,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 1,
+            "best_validation_macro_f1": 0.1702127659574468,
+            "epochs_completed": 16,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 19,
+            "best_validation_macro_f1": 0.5084527035746548,
+            "epochs_completed": 34,
+            "held_out_group": "Rabastens",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 46
+          }
+        ],
+        "normalization": "l2"
+      },
+      {
+        "inner_folds": [
+          {
+            "best_epoch": 13,
+            "best_validation_macro_f1": 0.4464226220223222,
+            "epochs_completed": 28,
+            "held_out_group": "Couffouleux",
+            "inner_fold": 1,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 15,
+            "best_validation_macro_f1": 0.6372694334650856,
+            "epochs_completed": 30,
+            "held_out_group": "DEVT",
+            "inner_fold": 2,
+            "stopped_early": true,
+            "train_count": 131,
+            "validation_count": 50
+          },
+          {
+            "best_epoch": 26,
+            "best_validation_macro_f1": 0.4291358024691358,
+            "epochs_completed": 41,
+            "held_out_group": "LISLE SUR TARN",
+            "inner_fold": 3,
+            "stopped_early": true,
+            "train_count": 146,
+            "validation_count": 35
+          },
+          {
+            "best_epoch": 44,
+            "best_validation_macro_f1": 0.5716775599128541,
+            "epochs_completed": 59,
+            "held_out_group": "Rabastens",
+            "inner_fold": 4,
+            "stopped_early": true,
+            "train_count": 135,
+            "validation_count": 46
+          }
+        ],
+        "normalization": "snv"
+      }
+    ],
+    "held_out_group": "Terral",
+    "outer_fold": 5,
+    "seed": 2026,
+    "selected_epochs": 21,
+    "selected_normalization": "snv"
+  }
+]

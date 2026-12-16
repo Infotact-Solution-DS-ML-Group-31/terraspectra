@@ -49,6 +49,13 @@ class ModelService:
                 "dataset_domain": evidence.get("dataset_domain"),
                 "protocol": evidence.get("protocol"),
                 "training_curves": evidence.get("training_curves"),
+                "aggregation_method": evidence.get("aggregation_method"),
+                "evaluation_seed_count": evidence.get("evaluation_seed_count"),
+                "evaluation_prediction_count": evidence.get("evaluation_prediction_count"),
+                "evaluation_seeds": evidence.get("evaluation_seeds"),
+                "seed_metrics": evidence.get("seed_metrics"),
+                "seed_confusion_matrices": evidence.get("seed_confusion_matrices"),
+                "seed_macro_f1_std": evidence.get("seed_macro_f1_std"),
                 "reason": (
                     "Synthetic fixture metrics describe software behavior only, not agricultural performance."
                     if model.get("synthetic_data") else None
@@ -69,6 +76,13 @@ class ModelService:
             "dataset_domain": None,
             "protocol": None,
             "training_curves": None,
+            "aggregation_method": None,
+            "evaluation_seed_count": None,
+            "evaluation_prediction_count": None,
+            "evaluation_seeds": None,
+            "seed_metrics": None,
+            "seed_confusion_matrices": None,
+            "seed_macro_f1_std": None,
             "reason": (
                 "Synthetic evaluation evidence is not reported as agricultural performance."
                 if model.get("synthetic_data")

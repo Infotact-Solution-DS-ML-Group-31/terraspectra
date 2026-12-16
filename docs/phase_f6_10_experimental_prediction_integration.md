@@ -306,8 +306,7 @@ software functionality and scientific model validity.
 
 ## 13. Final Manual Browser Acceptance
 
-All ten manual browser acceptance checks were reported
-as passed during local browser testing:
+The following ten manual browser acceptance checks were listed in the historical record. The retained evidence establishes four reviewed model-result screenshots, but does not independently substantiate every interaction below:
 
 - Prediction disabled without specimen selection.
 - Prediction disabled without research acknowledgement.
@@ -320,8 +319,7 @@ as passed during local browser testing:
 - No unexpected browser console errors.
 - Interface remains usable at 100% browser zoom.
 
-These are manually verified interaction results,
-not automated browser test results.
+Treat the individual checks as requiring explicit local confirmation where evidence is missing; they are not automated browser test results.
 
 
 ## 14. Isolated Git Index Snapshot Verification
@@ -369,3 +367,8 @@ verify dependency installation or cross-platform
 compatibility.
 
 Independent scientific validation remains outstanding.
+
+
+## Later F6.11 checkpoint
+
+The seven-model count above is historical. See [neural integration](phase_f6_11_neural_inference_integration.md) for the current nine-model workflow.

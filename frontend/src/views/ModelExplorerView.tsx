@@ -1,6 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 import { api } from '../api/client';
-import type { ModelEntry, ModelEvaluation, ModelStatus } from '../types/api';
+import type { ModelEntry, ModelEvaluation, ModelMetrics, ModelStatus } from '../types/api';
 
 const selectionKey = (model: ModelEntry) => `${model.model_id}::${model.model_version ?? ''}`;
 type ScalarMetric = Exclude<keyof NonNullable<ModelEvaluation['metrics']>, 'per_class'>;
@@ -17,7 +26,108 @@ const metricLabels: Array<[ScalarMetric, string]> = [
 ];
 
 function MetricValue({ value }: { value: number | null | undefined }) {
-  return <>{typeof value === 'number' ? `${(value * 100).toFixed(1)}%` : 'Not evaluated'}</>;
+  return <>{typeof value === 'number' ? `${(value * 100).toFixed(2)}%` : 'Not evaluated'}</>;
+}
+
+function ConfusionMatrixTable({
+  matrix,
+  labels,
+  title,
+  subtitle,
+}: {
+  matrix: number[][];
+  labels: string[];
+  title: string;
+  subtitle?: string;
+}) {
+  const total = matrix.reduce((acc, row) => acc + row.reduce((rAcc, v) => rAcc + v, 0), 0);
+  return (
+    <div className="mt-4 overflow-x-auto">
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+        <h4 className="text-sm text-slate-300">{title}</h4>
+        <span className="text-xs text-slate-500">
+          {subtitle ? `${subtitle} · ` : ''}{total} predictions
+        </span>
+      </div>
+      <table className="text-center text-xs">
+        <thead>
+          <tr>
+            <th className="p-2 text-slate-500">Actual / predicted</th>
+            {labels.map((label) => (
+              <th key={label} className="p-2 text-slate-400">{label}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {matrix.map((row, i) => (
+            <tr key={labels[i] ?? i}>
+              <th className="p-2 text-left text-slate-400">{labels[i] ?? i}</th>
+              {row.map((count, j) => (
+                <td
+                  key={j}
+                  className="min-w-16 rounded border border-slate-900 p-2 text-slate-100"
+                  style={{
+                    backgroundColor: `rgba(14, 165, 233, ${
+                      Math.max(...row, 1) ? 0.08 + (0.6 * count) / Math.max(...row, 1) : 0.08
+                    })`,
+                  }}
+                >
+                  {count}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function PerClassTable({ perClass, title }: { perClass: Record<string, Record<string, number | null>>; title: string }) {
+  if (!Object.keys(perClass).length) return null;
+  return (
+    <div className="mt-4 overflow-x-auto">
+      <h4 className="mb-2 text-sm text-slate-300">{title}</h4>
+      <table className="w-full text-left text-xs">
+        <thead className="text-slate-500">
+          <tr>
+            <th className="p-2">Class</th>
+            <th className="p-2">Precision</th>
+            <th className="p-2">Recall</th>
+            <th className="p-2">F1</th>
+          </tr>
+        </thead>
+        <tbody>
+          {Object.entries(perClass).map(([name, values]) => (
+            <tr key={name} className="border-t border-slate-800 text-slate-300">
+              <td className="p-2">{name}</td>
+              <td className="p-2"><MetricValue value={values.precision} /></td>
+              <td className="p-2"><MetricValue value={values.recall} /></td>
+              <td className="p-2"><MetricValue value={values.f1} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function SeedMacroF1Tooltip({
+  active,
+  payload,
+  label,
+}: {
+  active?: boolean;
+  payload?: Array<{ value?: number }>;
+  label?: string | number;
+}) {
+  if (!active || !payload?.length) return null;
+  return (
+    <div className="rounded-md border border-slate-700 bg-slate-900 px-3 py-2 text-xs shadow-lg">
+      <p className="font-mono text-slate-300">Seed {label}</p>
+      <p className="font-mono text-cyan-300">Macro F1: {Number(payload[0].value ?? 0).toFixed(2)}%</p>
+    </div>
+  );
 }
 
 function CurveChart({ curves }: { curves: Record<string, number[]> }) {
@@ -55,7 +165,8 @@ export const ModelExplorerView: React.FC = () => {
   const [models, setModels] = useState<ModelEntry[]>([]);
   const [status, setStatus] = useState<ModelStatus | null>(null);
   const [selectedKey, setSelectedKey] = useState('');
-  const [evaluation, setEvaluation] = useState<ModelEvaluation | null>(null);
+  const [loadedEvaluation, setEvaluation] = useState<ModelEvaluation | null>(null);
+  const [selectedSeed, setSelectedSeed] = useState<number>(42);
   const [loading, setLoading] = useState(true);
   const [detailLoading, setDetailLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -104,13 +215,23 @@ export const ModelExplorerView: React.FC = () => {
   useEffect(() => {
     if (!selectedModel) {
       setEvaluation(null);
+      setSelectedSeed(42);
       return;
     }
     let active = true;
+    setEvaluation(null);
+    setSelectedSeed(42);
     setDetailLoading(true);
     setDetailError(null);
     api.getModelEvaluation(selectedModel.model_id, selectedModel.model_version ?? undefined)
-      .then((result) => { if (active) setEvaluation(result); })
+      .then((result) => {
+        if (!active) return;
+        setEvaluation(result);
+        const seeds = result.evaluation_seeds ?? [];
+        if (seeds.length > 0) {
+          setSelectedSeed(seeds.includes(42) ? 42 : seeds[0]);
+        }
+      })
       .catch((caught: unknown) => {
         if (active) {
           setEvaluation(null);
@@ -121,7 +242,32 @@ export const ModelExplorerView: React.FC = () => {
     return () => { active = false; };
   }, [selectedModel?.model_id, selectedModel?.model_version]);
 
-  const metrics = evaluation?.metrics;
+  const evaluation =
+  selectedModel &&
+  loadedEvaluation &&
+  loadedEvaluation.model_id === selectedModel.model_id &&
+  loadedEvaluation.model_version === selectedModel.model_version
+    ? loadedEvaluation
+    : null;
+
+const metrics = evaluation?.metrics;
+  const isRepeatedSeed =
+    evaluation?.aggregation_method === 'mean_seed_pooled_metrics' &&
+    Boolean(evaluation.evaluation_seeds?.length);
+  const activeSeedKey = String(selectedSeed);
+  const activeSeedMetrics: ModelMetrics | null =
+    isRepeatedSeed && evaluation?.seed_metrics ? (evaluation.seed_metrics[activeSeedKey] ?? null) : null;
+  const activeSeedMatrix: number[][] | null =
+    isRepeatedSeed && evaluation?.seed_confusion_matrices
+      ? (evaluation.seed_confusion_matrices[activeSeedKey] ?? null)
+      : null;
+  const seedChartData = useMemo(() => {
+    if (!isRepeatedSeed || !evaluation?.evaluation_seeds || !evaluation.seed_metrics) return [];
+    return evaluation.evaluation_seeds.map((seed) => ({
+      seed: String(seed),
+      macroF1Pct: Number((((evaluation.seed_metrics?.[String(seed)]?.macro_f1 ?? 0) * 100)).toFixed(2)),
+    }));
+  }, [evaluation, isRepeatedSeed]);
 
   return (
     <section className="space-y-6">
@@ -262,43 +408,181 @@ export const ModelExplorerView: React.FC = () => {
               </article>
 
               <article className="rounded-lg border border-slate-800 bg-slate-900 p-5">
-                <div className="flex items-center justify-between gap-3">
-                  <h3 className="font-medium text-slate-100">Evaluation evidence</h3>
-                  {evaluation?.evaluation_sample_count != null && <span className="text-xs text-slate-500">{evaluation.evaluation_sample_count} samples · {evaluation.independent_biological_group_count ?? 'Unknown'} independent biological groups</span>}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h3 className="font-medium text-slate-100">
+                    {isRepeatedSeed ? 'Repeated-seed evaluation evidence' : 'Evaluation evidence'}
+                  </h3>
+                  {evaluation?.evaluation_sample_count != null && (
+                    <span className="text-xs text-slate-500">
+                      {evaluation.evaluation_sample_count} unique specimens ·{' '}
+                      {isRepeatedSeed && evaluation.evaluation_seed_count
+                        ? `${evaluation.evaluation_seed_count} seeds · ${evaluation.evaluation_prediction_count ?? ''} repeated predictions · `
+                        : ''}
+                      {evaluation.independent_biological_group_count ?? 'Unknown'} independent biological groups
+                    </span>
+                  )}
                 </div>
                 {detailLoading && <p className="mt-3 text-sm text-slate-400">Loading evaluation…</p>}
                 {detailError && <p role="alert" className="mt-3 text-sm text-red-300">Evaluation unavailable: {detailError}</p>}
                 {!detailLoading && !detailError && (
                   <>
-                    {evaluation && <p className="mt-2 text-xs text-slate-500">Dataset: {evaluation.dataset_id ?? 'Unavailable'} · Domain: {evaluation.dataset_domain ?? 'Unavailable'} · Protocol: {evaluation.protocol ?? 'Unavailable'}</p>}
+                    {evaluation && (
+                      <p className="mt-2 text-xs text-slate-500">
+                        Dataset: {evaluation.dataset_id ?? 'Unavailable'} · Domain: {evaluation.dataset_domain ?? 'Unavailable'} · Protocol: {evaluation.protocol ?? 'Unavailable'}
+                        {isRepeatedSeed ? ` · Aggregation: ${evaluation.aggregation_method}` : ''}
+                      </p>
+                    )}
                     {!metrics && <p className="mt-3 rounded bg-slate-950 p-3 text-sm text-slate-400">{evaluation?.reason ?? 'Not evaluated'}</p>}
-                    {metrics && evaluation?.synthetic_metrics_are_not_reported && <p className="mt-3 rounded border border-violet-900 bg-violet-950/30 p-3 text-xs text-violet-200">Synthetic fixture metrics — software/UI verification only; not agricultural performance evidence.</p>}
+                    {metrics && evaluation?.synthetic_metrics_are_not_reported && (
+                      <p className="mt-3 rounded border border-violet-900 bg-violet-950/30 p-3 text-xs text-violet-200">
+                        Synthetic fixture metrics — software/UI verification only; not agricultural performance evidence.
+                      </p>
+                    )}
+                    {isRepeatedSeed && (
+                      <div className="mt-3 rounded border border-amber-800/70 bg-amber-950/25 p-3 text-xs text-amber-200">
+{evaluation?.evaluation_sample_count ?? 'Unknown'} unique candidate specimens evaluated across{' '}
+{evaluation?.evaluation_seed_count ?? 'Unknown'} random seeds, producing{' '}
+{evaluation?.evaluation_prediction_count ?? 'Unknown'} repeated predictions.
+Repeated predictions do not represent independent biological samples.                      </div>
+                    )}
+                    {isRepeatedSeed && (
+                      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                        <div className="rounded bg-slate-950 p-3">
+                          <p className="text-[11px] text-slate-500">Unique specimens</p>
+                          <p className="mt-1 text-sm font-medium text-slate-200">{evaluation?.evaluation_sample_count ?? 'Unavailable'}</p>
+                        </div>
+                        <div className="rounded bg-slate-950 p-3">
+                          <p className="text-[11px] text-slate-500">Evaluation seeds</p>
+                          <p className="mt-1 text-sm font-medium text-slate-200">{evaluation?.evaluation_seed_count ?? 'Unavailable'}</p>
+                        </div>
+                        <div className="rounded bg-slate-950 p-3">
+                          <p className="text-[11px] text-slate-500">Repeated predictions</p>
+                          <p className="mt-1 text-sm font-medium text-slate-200">{evaluation?.evaluation_prediction_count ?? 'Unavailable'}</p>
+                        </div>
+                        <div className="rounded bg-slate-950 p-3">
+                          <p className="text-[11px] text-slate-500">Seed Macro F1 SD</p>
+                          <p className="mt-1 text-sm font-medium text-amber-300">
+                            {typeof evaluation?.seed_macro_f1_std === 'number'
+                              ? `± ${(evaluation.seed_macro_f1_std * 100).toFixed(2)} pp`
+                              : 'Unavailable'}
+                          </p>
+                        </div>
+                      </div>
+                    )}
                     <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                       {metricLabels.map(([key, label]) => (
                         <div key={key} className="rounded bg-slate-950 p-3">
-                          <p className="text-[11px] text-slate-500">{label}</p>
+                          <p className="text-[11px] text-slate-500">
+{isRepeatedSeed
+  ? `Mean ${label.toLowerCase()} (${evaluation?.evaluation_seed_count ?? 'Unknown'} seeds)`
+  : label}                          </p>
                           <p className="mt-1 text-sm font-medium text-slate-200"><MetricValue value={metrics?.[key]} /></p>
                         </div>
                       ))}
                     </div>
-                    {metrics?.per_class && Object.keys(metrics.per_class).length > 0 && (
-                      <div className="mt-4 overflow-x-auto">
-                        <h4 className="mb-2 text-sm text-slate-300">Per-class metrics</h4>
-                        <table className="w-full text-left text-xs">
-                          <thead className="text-slate-500"><tr><th className="p-2">Class</th><th className="p-2">Precision</th><th className="p-2">Recall</th><th className="p-2">F1</th></tr></thead>
-                          <tbody>{Object.entries(metrics.per_class).map(([name, values]) => <tr key={name} className="border-t border-slate-800 text-slate-300"><td className="p-2">{name}</td><td className="p-2"><MetricValue value={values.precision} /></td><td className="p-2"><MetricValue value={values.recall} /></td><td className="p-2"><MetricValue value={values.f1} /></td></tr>)}</tbody>
-                        </table>
-                      </div>
+                    {metrics?.per_class && (
+                      <PerClassTable
+                        perClass={metrics.per_class}
+                        title={isRepeatedSeed ? 'Mean per-class metrics across seeds' : 'Per-class metrics'}
+                      />
                     )}
                     {evaluation?.confusion_matrix && evaluation.confusion_matrix_labels && (
-                      <div className="mt-4 overflow-x-auto">
-                        <h4 className="mb-2 text-sm text-slate-300">Confusion matrix · actual rows, predicted columns</h4>
-                        <table className="text-center text-xs">
-                          <thead><tr><th className="p-2 text-slate-500">Actual / predicted</th>{evaluation.confusion_matrix_labels.map((label) => <th key={label} className="p-2 text-slate-400">{label}</th>)}</tr></thead>
-                          <tbody>{evaluation.confusion_matrix.map((row, i) => <tr key={evaluation.confusion_matrix_labels?.[i]}><th className="p-2 text-left text-slate-400">{evaluation.confusion_matrix_labels?.[i]}</th>{row.map((count, j) => <td key={j} className="min-w-16 rounded border border-slate-900 p-2 text-slate-100" style={{ backgroundColor: `rgba(14, 165, 233, ${Math.max(...row, 1) ? 0.08 + 0.6 * count / Math.max(...row, 1) : 0.08})` }}>{count}</td>)}</tr>)}</tbody>
-                        </table>
+                      <ConfusionMatrixTable
+                        matrix={evaluation.confusion_matrix}
+                        labels={evaluation.confusion_matrix_labels}
+                        title="Confusion matrix · actual rows, predicted columns"
+                      />
+                    )}
+
+                    {isRepeatedSeed && evaluation?.evaluation_seeds && (
+                      <div className="mt-5 space-y-4 border-t border-slate-800 pt-4">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <div>
+                            <h4 className="text-sm font-medium text-slate-200">Per-seed evaluation analysis</h4>
+                            <p className="text-xs text-slate-500">
+                              Inspect individual predefined random seeds (default seed 42).
+                            </p>
+                          </div>
+                          <div className="flex flex-wrap gap-2" role="group" aria-label="Evaluation seed selector">
+                            {evaluation.evaluation_seeds.map((seed) => {
+                              const active = selectedSeed === seed;
+                              return (
+                                <button
+                                  key={seed}
+                                  type="button"
+                                  aria-pressed={active}
+                                  onClick={() => setSelectedSeed(seed)}
+                                  className={`rounded-md border px-3 py-1.5 text-xs font-medium transition focus:outline-none focus:ring-2 focus:ring-cyan-500 ${
+                                    active
+                                      ? 'border-cyan-500 bg-cyan-950/50 text-cyan-200'
+                                      : 'border-slate-700 bg-slate-950 text-slate-300 hover:border-slate-500'
+                                  }`}
+                                >
+                                  Seed {seed}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+
+                        {seedChartData.length > 0 && (
+                          <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-4">
+                            <h5 className="mb-2 text-xs font-medium text-slate-300">
+                              Macro F1 (%) across predefined seeds
+                            </h5>
+                            <div className="h-44 w-full">
+                              <ResponsiveContainer width="100%" height="100%">
+                                <BarChart data={seedChartData} margin={{ top: 8, right: 16, left: 0, bottom: 4 }}>
+                                  <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
+                                  <XAxis dataKey="seed" stroke="#94a3b8" tick={{ fontSize: 12 }} />
+                                  <YAxis domain={[0, 100]} stroke="#94a3b8" tick={{ fontSize: 11 }} unit="%" />
+                                  <Tooltip content={<SeedMacroF1Tooltip />} />
+                                  <Bar dataKey="macroF1Pct" name="Macro F1 (%)" fill="#22d3ee" radius={[4, 4, 0, 0]} />
+                                </BarChart>
+                              </ResponsiveContainer>
+                            </div>
+                          </div>
+                        )}
+
+                        {activeSeedMetrics && (
+                          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+                            {(
+                              [
+                                ['accuracy', 'Accuracy'],
+                                ['balanced_accuracy', 'Balanced accuracy'],
+                                ['macro_precision', 'Macro precision'],
+                                ['macro_recall', 'Macro recall'],
+                                ['macro_f1', 'Macro F1'],
+                              ] as Array<[ScalarMetric, string]>
+                            ).map(([key, label]) => (
+                              <div key={key} className="rounded bg-slate-950 p-3">
+                                <p className="text-[11px] text-slate-500">Seed {selectedSeed} · {label}</p>
+                                <p className="mt-1 text-sm font-medium text-slate-200">
+                                  <MetricValue value={activeSeedMetrics[key]} />
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        {activeSeedMatrix && evaluation.confusion_matrix_labels && (
+                          <ConfusionMatrixTable
+                            matrix={activeSeedMatrix}
+                            labels={evaluation.confusion_matrix_labels}
+                            title={`Seed ${selectedSeed} confusion matrix · actual rows, predicted columns`}
+                            subtitle={`Seed ${selectedSeed}`}
+                          />
+                        )}
+
+                        {activeSeedMetrics?.per_class && (
+                          <PerClassTable
+                            perClass={activeSeedMetrics.per_class}
+                            title={`Seed ${selectedSeed} per-class metrics`}
+                          />
+                        )}
                       </div>
                     )}
+
                     {evaluation?.training_curves && <div className="mt-4"><CurveChart curves={evaluation.training_curves} /></div>}
                   </>
                 )}

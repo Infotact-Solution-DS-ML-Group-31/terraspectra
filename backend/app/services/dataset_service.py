@@ -33,7 +33,7 @@ class DatasetService:
             df["organ_id"] = df["plant_id"] + "_" + df["part"]
             self._metadata_df = df
         else:
-            self._metadata_df = pd.DataFrame()
+            self._metadata_df = pd.DataFrame(columns=["image_id"])
 
     def list_datasets(self) -> List[DatasetSummary]:
         results = []
@@ -66,7 +66,7 @@ class DatasetService:
                 part = str(r["part"])
                 date = str(r["date"])
             else:
-                pathogen, replicate, sample, part, date = "B. pseudo", 0, 0, "Unknown", "Unknown"
+                pathogen, replicate, sample, part, date = "Unknown", 0, 0, "Unknown", "Unknown"
 
             results.append(DatasetSummary(
                 image_id=img_id,

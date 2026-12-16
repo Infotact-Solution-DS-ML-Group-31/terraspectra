@@ -4,10 +4,34 @@ Automated tests for TerraSpectra FastAPI endpoints.
 
 from fastapi.testclient import TestClient
 import pytest
+from backend.app.config import RAW_DATA_DIR, METADATA_PATH, FIGURES_DIR
 
 from backend.app.main import app
 
 client = TestClient(app)
+
+@pytest.fixture
+def local_cubes():
+    missing = [name for name in ("2436", "2973", "3079")
+               if not (RAW_DATA_DIR / f"{name}.npz").is_file()]
+    if missing:
+        pytest.skip("Original Botrytis cubes required: " + ", ".join(missing))
+
+
+@pytest.fixture
+def local_metadata():
+    if not METADATA_PATH.is_file():
+        pytest.skip("Original Botrytis metadata.tsv required")
+
+
+@pytest.fixture
+def local_previews():
+    missing = [name for name in ("2436", "2973", "3079")
+               if not (FIGURES_DIR / f"{name}_pseudo_rgb_preview.png").is_file()
+               and not (RAW_DATA_DIR / f"raw_{name}" / name / f"{name}.png").is_file()]
+    if missing:
+        pytest.skip("Local preview assets required: " + ", ".join(missing))
+
 
 
 def test_api_health():
@@ -20,7 +44,7 @@ def test_api_health():
     assert "platform" in data
 
 
-def test_list_datasets():
+def test_list_datasets(local_cubes, local_metadata):
     """Verify GET /api/datasets lists all 3 local cubes with attributes."""
     response = client.get("/api/datasets")
     assert response.status_code == 200
@@ -42,7 +66,7 @@ def test_list_datasets():
             assert "Spectral-band indexed only" in d["calibration_status"]
 
 
-def test_dataset_metadata():
+def test_dataset_metadata(local_metadata):
     """Verify GET /api/datasets/{image_id}/metadata returns accurate metadata."""
     # Test valid image 2436
     res_2436 = client.get("/api/datasets/2436/metadata")
@@ -67,7 +91,7 @@ def test_dataset_metadata():
     assert res_invalid.status_code == 404
 
 
-def test_dataset_preview():
+def test_dataset_preview(local_previews):
     """Verify GET /api/datasets/{image_id}/preview serves false-color PNGs."""
     for img_id in ["2436", "2973", "3079"]:
         res = client.get(f"/api/datasets/{img_id}/preview")
@@ -80,7 +104,7 @@ def test_dataset_preview():
     assert res_invalid.status_code == 404
 
 
-def test_spectral_profile_calibration_enforcement():
+def test_spectral_profile_calibration_enforcement(local_cubes):
     """Verify that wavelengths are only returned for 2436 and None for others."""
     # Image 2436: Must have wavelength_nm
     res_2436 = client.get("/api/datasets/2436/spectral-profile")
@@ -133,7 +157,7 @@ def test_3079_roi_analysis():
     assert len(roi["scientific_disclaimers"]) > 0
 
 
-def test_quality_metrics():
+def test_quality_metrics(local_cubes):
     """Verify GET /api/datasets/{image_id}/quality flags uncalibrated exceedances."""
     # Image 3079: Has exceedances in comparison stem
     res_3079 = client.get("/api/datasets/3079/quality")
@@ -244,3 +268,34 @@ def test_reports_endpoints():
     # Invalid report ID
     res_inv = client.get("/api/reports/nonexistent_report")
     assert res_inv.status_code == 404
+
+
+def test_dataset_api_without_local_data(tmp_path, monkeypatch):
+    from backend.app.services import dataset_service as module
+    monkeypatch.setattr(module, "RAW_DATA_DIR", tmp_path)
+    monkeypatch.setattr(module, "METADATA_PATH", tmp_path / "metadata.tsv")
+    monkeypatch.setattr(module, "FIGURES_DIR", tmp_path)
+    service = module.dataset_service
+    monkeypatch.setattr(service, "_metadata_df", module.DatasetService()._metadata_df)
+    response = client.get("/api/datasets")
+    assert response.status_code == 200
+    assert response.json() == []
+    for endpoint in ("metadata", "preview", "quality"):
+        assert client.get(f"/api/datasets/2436/{endpoint}").status_code == 404
+
+
+def test_dataset_listing_without_metadata_does_not_invent_label(tmp_path, monkeypatch):
+    import numpy as np
+    from backend.app.services import dataset_service as module
+    monkeypatch.setattr(module, "RAW_DATA_DIR", tmp_path)
+    monkeypatch.setattr(module, "METADATA_PATH", tmp_path / "metadata.tsv")
+    np.savez(tmp_path / "3079.npz", cube=np.ones((4, 4, 204), dtype=np.float32))
+    service = module.dataset_service
+    monkeypatch.setattr(service, "_metadata_df", module.DatasetService()._metadata_df)
+    response = client.get("/api/datasets")
+    assert response.status_code == 200
+    records = response.json()
+    assert len(records) == 1
+    assert records[0]["pathogen"] == "Unknown"
+    assert records[0]["image_id"] == "3079"
+    assert client.get("/api/datasets/3079/metadata").status_code == 404

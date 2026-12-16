@@ -193,6 +193,22 @@ MODEL_PINS = MappingProxyType({
         ),
     ),
 
+    "viniot-spectral-mlp-fitted": ModelPin(
+        model_id="viniot-spectral-mlp-fitted",
+        family="spectral_mlp",
+        configuration="final_spectral",
+        artifact_format="safe-spectral-neural-json-v1",
+        manifest_sha256="bb398bf0afdfffeb0d0c22de6a0c5bf976be41a5cf32e69ab43c720dcb5a6eb9",
+        artifact_sha256="f7d847c9f11a54f6be403bf22cf6886d22be026e6d91e439b2b7f6ae3ae3df77",
+    ),
+    "viniot-spectral-cnn1d-fitted": ModelPin(
+        model_id="viniot-spectral-cnn1d-fitted",
+        family="spectral_cnn1d",
+        configuration="final_spectral",
+        artifact_format="safe-spectral-neural-json-v1",
+        manifest_sha256="5e13e24022176712c22653be8bc38159594ad2f5637175048d4338afb683783e",
+        artifact_sha256="fe5e15a0ee1ff4265e23b322e468342f236534f1daaff5f5d9bed02d77bd8907",
+    ),
 })
 
 
@@ -208,6 +224,7 @@ class VerifiedExperimentalModel:
     manifest_sha256: str
 
     artifact_sha256: str
+    neural_loaded: tuple | None = None
 
 
 class VINIoTModelRepository:
@@ -433,6 +450,9 @@ class VINIoTModelRepository:
             else "artifact_preprocessing_v2"
         )
 
+        if pin.artifact_format == "safe-spectral-neural-json-v1":
+            expected_scaler = "artifact_spectral_neural_v1"
+
         if preprocessing.get("scaler") != expected_scaler:
 
             raise ExperimentalModelError(
@@ -468,6 +488,13 @@ class VINIoTModelRepository:
                 "The model must preserve all original VINIoT labels.",
             )
 
+        if pin.artifact_format == "safe-spectral-neural-json-v1":
+            if manifest.framework != "pytorch" or not manifest.framework_version:
+                raise ExperimentalModelError(
+                    "experimental_framework_incompatible", "PyTorch provenance is required."
+                )
+            return
+
         if (
             manifest.framework != "scikit-learn"
             or not manifest.framework_version
@@ -500,6 +527,9 @@ class VINIoTModelRepository:
             self.artifact_root,
             pin.filename,
         )
+
+        if pin.artifact_format == "safe-spectral-neural-json-v1":
+            return self._load_neural(pin, manifest, path)
 
         try:
 
@@ -565,6 +595,52 @@ class VINIoTModelRepository:
             manifest_sha256=pin.manifest_sha256,
 
             artifact_sha256=pin.artifact_sha256,
+        )
+
+    @staticmethod
+    def _load_neural(pin, manifest, path):
+        # Keep torch optional for ordinary application startup and classical replay.
+        try:
+            from src.ml.deep_learning.neural_artifact import load_neural_artifact
+            loaded = load_neural_artifact(path, pin.artifact_sha256)
+        except ImportError as exc:
+            raise ExperimentalModelError(
+                "experimental_framework_incompatible", "PyTorch neural support is unavailable."
+            ) from exc
+        except (ValueError, OSError, RuntimeError, OverflowError) as exc:
+            raise ExperimentalModelError(
+                "invalid_neural_artifact", "Neural artifact verification failed."
+            ) from exc
+
+        payload, _, _, _, norm = loaded
+        config = manifest.architecture_config
+        pre = manifest.preprocessing_config
+        if (
+            pin.family != "spectral_" + payload["architecture"]
+            or payload["architecture"] != config.get("architecture")
+            or payload["architecture_version"] != config.get("architecture_version")
+            or payload["model_version"] != manifest.model_version
+            or payload["framework_version"] != manifest.framework_version
+            or payload["seed"] != config.get("seed")
+            or payload["dropout"] != config.get("dropout")
+            or payload["selected_epochs"] != config.get("selected_epochs")
+            or payload["provenance"] != config.get("fitting_provenance")
+            or payload["feature_sha256"] != pre.get("feature_sha256")
+            or payload["feature_columns"] != pre.get("feature_columns")
+            or payload["class_order"] != manifest.disease_classes
+            or norm != pre.get("normalization")
+            or pre.get("scaling") != "standard_scaler"
+            or pre.get("dimensionality") != "identity"
+            or pre.get("classifier_input_features") != 204
+            or sum(p.numel() for p in loaded[1].parameters()) != config.get("parameter_count")
+        ):
+            raise ExperimentalModelError(
+                "experimental_neural_provenance_mismatch", "Neural artifact and manifest disagree."
+            )
+        return VerifiedExperimentalModel(
+            pin=pin, manifest=manifest, artifact=payload,
+            manifest_sha256=pin.manifest_sha256, artifact_sha256=pin.artifact_sha256,
+            neural_loaded=loaded,
         )
 
     def list_models(

@@ -175,7 +175,19 @@ def test_geojson_validation_and_known_area():
     assert abs(area["hectares"] - area["square_metres"] / 10_000) < 1e-9
 
 
-def test_geospatial_api_success_and_failure():
+@pytest.fixture
+def synthetic_gis(tmp_path, monkeypatch):
+    from backend.app.api import geospatial as geospatial_api
+    from src.data.create_synthetic_geotiff import create_synthetic_geotiff
+    raster = tmp_path / "synthetic_geotiff.tif"
+    boundary = tmp_path / "synthetic_geotiff_boundary.geojson"
+    create_synthetic_geotiff(str(raster), str(boundary))
+    monkeypatch.setattr(geospatial_api, "SYNTHETIC_RASTER", raster)
+    monkeypatch.setattr(geospatial_api, "SYNTHETIC_BOUNDARY", boundary)
+    monkeypatch.setattr(geospatial_api, "PROJECT_ROOT", tmp_path)
+
+
+def test_geospatial_api_success_and_failure(synthetic_gis):
     response = client.get("/api/geospatial/status")
     assert response.status_code == 200
     assert response.json()["disease_risk_mapping"] == "unavailable"
@@ -198,7 +210,7 @@ def test_geospatial_api_success_and_failure():
     assert client.post("/api/geospatial/geometry/validate", json=demo_boundary.json()).json()["valid"]
 
 
-def test_export_api_download_is_contained_and_valid(tmp_path, monkeypatch):
+def test_export_api_download_is_contained_and_valid(tmp_path, monkeypatch, synthetic_gis):
     from backend.app.api import geospatial as geospatial_api
 
     monkeypatch.setattr(geospatial_api, "PROJECT_ROOT", tmp_path)
@@ -273,3 +285,12 @@ def test_geotiff_upload_security_and_metadata(tmp_path):
     assert payload["spectral_bands"] == 204
     assert payload["georeferencing"]["crs"] == "EPSG:32643"
     assert client.delete(f"/api/uploads/{upload_id}").status_code == 204
+
+
+def test_missing_synthetic_gis_fixture(tmp_path, monkeypatch):
+    from backend.app.api import geospatial as geospatial_api
+    monkeypatch.setattr(geospatial_api, "SYNTHETIC_RASTER", tmp_path / "missing.tif")
+    monkeypatch.setattr(geospatial_api, "SYNTHETIC_BOUNDARY", tmp_path / "missing.geojson")
+    assert client.get("/api/geospatial/status").json()["synthetic_fixture_available"] is False
+    assert client.get("/api/geospatial/rasters/synthetic-geotiff/metadata").status_code == 404
+    assert client.get("/api/geospatial/geometry/demo").status_code == 404

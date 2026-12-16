@@ -1,6 +1,6 @@
 # TerraSpectra API Reference
 
-This inventory was derived from the FastAPI OpenAPI schema at the F4.7 source checkpoint (`5a2b700b5ee8c666628aaf096f8b5ebace316687`). It contains **47 HTTP operations: 46 under `/api` and the root `/` operation**. Open the running service's Swagger UI at `/docs` for the live schema.
+This inventory was derived from the FastAPI OpenAPI schema at the F4.7 source checkpoint (`5a2b700b5ee8c666628aaf096f8b5ebace316687`). That historical inventory contained **47 HTTP operations: 46 under `/api` and the root `/` operation**. The F6.11 additions below are not a fresh complete OpenAPI count. Open the running service's Swagger UI at `/docs` for the live schema.
 
 All responses are JSON except preview and download routes. The API has no authentication layer and is intended for local development. Do not expose it directly to an untrusted network.
 
@@ -121,3 +121,8 @@ Configured CORS origins are localhost/127.0.0.1 on ports 5173, 3000, and 8000, w
 - `TERRASPECTRA_MAX_STORED_UPLOAD_BYTES`: temporary upload storage quota; default 1 GiB.
 
 No secrets are required for local development. Avoid putting server paths, credentials, or raw data in API examples or logs intended for publication.
+
+
+## Restricted experimental VINIoT API (F6.11)
+
+See [integration reference](phase_f6_11_neural_inference_integration.md) for request example, routes and rejection behavior. Four endpoints under `/api/experimental/viniot`: GET status, models, specimens and POST predict. Nine fitted models, original labels, provenance and restricted scores. Feature flag `TERRASPECTRA_ENABLE_VINIOT_EXPERIMENTS=true` required. No arbitrary uploaded spectrum or evaluation-only model execution. Public inference remains disabled. Model evaluation responses additionally expose `aggregation_method`, `evaluation_seed_count`, `evaluation_prediction_count`, `evaluation_seeds`, `seed_metrics`, `seed_confusion_matrices`, `seed_macro_f1_std` for repeated-seed evidence; legacy configurations may omit or return null for these fields.

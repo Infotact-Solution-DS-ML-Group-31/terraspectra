@@ -13,7 +13,8 @@
 | Vision Transformer | PARTIALLY IMPLEMENTED | Architecture and synthetic smoke tests; no real eligibility |
 | Hybrid model | PARTIALLY IMPLEMENTED | Architecture and synthetic smoke tests; no real eligibility |
 | Model training infrastructure | IMPLEMENTED AND VERIFIED | Existing ML/deep-learning modules |
-| Real model inference | BLOCKED BY DATA | No eligible real model or real labelled dataset |
+| Restricted real model replay | IMPLEMENTED | Nine fitted VINIoT artifacts; training specimens only |
+| Public scientific inference | BLOCKED | No publicly eligible independently validated model |
 | FastAPI backend | IMPLEMENTED AND VERIFIED | Full API test suite |
 | React frontend | IMPLEMENTED AND VERIFIED | Production build |
 | GeoTIFF processing | IMPLEMENTED AND VERIFIED | Adapter and 204-band tests |
@@ -23,7 +24,10 @@
 | Acreage calculations | IMPLEMENTED AND VERIFIED | Synthetic area tests |
 | Anomaly visualization | IMPLEMENTED, LIMITED VERIFICATION | Browser/API smoke returned cosine-dissimilarity scores; export nodata and georeferencing verified; not scientifically validated |
 | Export | IMPLEMENTED AND VERIFIED | Reopened GeoTIFF round-trip tests |
-| Real disease classification | BLOCKED BY DATA | No real eligible model; public endpoint remains HTTP 503 |
+| Exploratory spectral classification | IMPLEMENTED, LIMITED VALIDATION | Nine evaluated VINIoT configurations; public endpoint remains gated |
 | Disease segmentation | NOT IMPLEMENTED | No real spatial labels/model |
 | Three-week temporal forecasting | NOT IMPLEMENTED | Unsupported scientific workflow |
 | Five-acre disease-risk assessment | BLOCKED BY DATA | No real validated disease risk model |
+
+
+F6.11 update: spectral MLP and 1D-CNN evaluated on real VINIoT features. Original assignment traceability will be revisited in F7; this is not proof of full original requirement completion.

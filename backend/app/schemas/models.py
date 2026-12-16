@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict
 
@@ -75,6 +75,13 @@ class ModelEvaluationResponse(BaseModel):
     dataset_domain: str | None = None
     protocol: str | None = None
     training_curves: dict[str, list[float]] | None = None
+    aggregation_method: Literal["mean_seed_pooled_metrics"] | None = None
+    evaluation_seed_count: int | None = None
+    evaluation_prediction_count: int | None = None
+    evaluation_seeds: list[int] | None = None
+    seed_metrics: dict[str, EvaluationMetrics] | None = None
+    seed_confusion_matrices: dict[str, list[list[int]]] | None = None
+    seed_macro_f1_std: float | None = None
     reason: str | None = None
     synthetic_metrics_are_not_reported: bool
     comparison_compatible: bool = False

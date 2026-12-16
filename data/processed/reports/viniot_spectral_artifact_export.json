@@ -1,0 +1,73 @@
+{
+  "candidate_report_sha256": {
+    "cnn1d_candidate_state.json": "69d96143f292bde274b671f04aed83d41b22db1a102ddb169126ed5656f1a455",
+    "cnn1d_fitting_evidence.json": "6b86ee635644e1b957bf5673806213ffc936ab1a3e050adc58d6dc671bd2ff92",
+    "cnn1d_parity_reference.json": "bcfce8ed9e524649b9ae88b506d274082764a06bedf73062e1fbda9200efa559",
+    "fitting_config.json": "7a303af2ae130df135ed46961f4ef9a318b2a12924184be4d319897fa1ad59d5",
+    "fitting_summary.json": "6d885f80ac7df18cff8fac880eaf2c10fff4484d49480d8c6a5b8597e7f96007",
+    "mlp_candidate_state.json": "4a39f6d989531d35eb7dd6f61a7b8e3b9b62da7b434245a087a9aef33c1db4ab",
+    "mlp_fitting_evidence.json": "e416b45b0830b13adc6d9b411a448cea2df1d2b0a0d20380444be97eb2eb06aa",
+    "mlp_parity_reference.json": "71653cfcd31aba904ee7c2f5f09e7170fe8c7b245f861b1030e5482287ea29a9"
+  },
+  "format": "safe-spectral-neural-json-v1",
+  "independent_validation": false,
+  "models": [
+    {
+      "artifact_bytes": 228791,
+      "artifact_sha256": "f7d847c9f11a54f6be403bf22cf6886d22be026e6d91e439b2b7f6ae3ae3df77",
+      "manifest_sha256": "bb398bf0afdfffeb0d0c22de6a0c5bf976be41a5cf32e69ab43c720dcb5a6eb9",
+      "model_id": "viniot-spectral-mlp-fitted",
+      "normalization": "identity",
+      "parameter_count": 7139,
+      "parity": {
+        "synthetic_probes": {
+          "max_abs_logits_difference": 0.0,
+          "max_abs_preprocessed_difference": 0.0,
+          "max_abs_probabilities_difference": 0.0,
+          "prediction_mismatches": 0,
+          "tested_vectors": 7
+        },
+        "training_vectors": {
+          "max_abs_logits_difference": 0.0,
+          "max_abs_preprocessed_difference": 0.0,
+          "max_abs_probabilities_difference": 0.0,
+          "prediction_mismatches": 0,
+          "tested_vectors": 204
+        }
+      },
+      "parity_passed": true,
+      "public_inference_eligible": false,
+      "selected_epochs": 23
+    },
+    {
+      "artifact_bytes": 37816,
+      "artifact_sha256": "fe5e15a0ee1ff4265e23b322e468342f236534f1daaff5f5d9bed02d77bd8907",
+      "manifest_sha256": "5e13e24022176712c22653be8bc38159594ad2f5637175048d4338afb683783e",
+      "model_id": "viniot-spectral-cnn1d-fitted",
+      "normalization": "snv",
+      "parameter_count": 755,
+      "parity": {
+        "synthetic_probes": {
+          "max_abs_logits_difference": 0.0,
+          "max_abs_preprocessed_difference": 0.0,
+          "max_abs_probabilities_difference": 0.0,
+          "prediction_mismatches": 0,
+          "tested_vectors": 7
+        },
+        "training_vectors": {
+          "max_abs_logits_difference": 0.0,
+          "max_abs_preprocessed_difference": 0.0,
+          "max_abs_probabilities_difference": 0.0,
+          "prediction_mismatches": 0,
+          "tested_vectors": 204
+        }
+      },
+      "parity_passed": true,
+      "public_inference_eligible": false,
+      "selected_epochs": 20
+    }
+  ],
+  "note": "Numerical parity is not disease accuracy.",
+  "public_inference_eligible": false,
+  "registered_model_count": 2
+}
