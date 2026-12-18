@@ -1,0 +1,42 @@
+{
+  "experiment_id": "synthetic_temporal",
+  "data_provenance": "synthetic_only",
+  "scientific_validation": false,
+  "independent_real_validation": false,
+  "public_inference_eligible": false,
+  "limitations": [
+    "Observations and stress masks originate from a procedural simulator in scene coordinates.",
+    "The model projects a synthetic stress fraction and does not predict confirmed fungal infection.",
+    "No real disease onset or three-week lead time has been validated.",
+    "Three held-out observations of one simulated scene do not provide independent real-world biological validation.",
+    "The scalar projection provides no future pixel-level risk map or uncertainty interval.",
+    "Do not use the model for agricultural treatment decisions."
+  ],
+  "sequence_id": "synthetic-temporal-v1-seed-42",
+  "seed": 42,
+  "generator_version": "aligned_elliptical_progression_v1",
+  "historical_days": [
+    0,
+    7,
+    14,
+    21,
+    28
+  ],
+  "held_out_days": [
+    35,
+    42,
+    49
+  ],
+  "generator_parameters": {
+    "base_ellipse_radii_pixels": [
+      7.5,
+      5.5
+    ],
+    "radius_growth_divisor_days": 70,
+    "initial_stress_strength": 0.6,
+    "stress_strength_growth_divisor_days": 140,
+    "uniform_noise_absolute_limit": 0.012
+  },
+  "numpy_version": "2.5.4",
+  "matplotlib_version": "3.11.2"
+}

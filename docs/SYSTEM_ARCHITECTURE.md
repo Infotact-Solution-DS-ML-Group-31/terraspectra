@@ -12,14 +12,15 @@ flowchart TD
   FEATURES --> DEEP["Implemented optional PyTorch architectures"]
   CLASSIC --> REG["Model registry / availability gate"]
   DEEP --> REG
-  RAW --> GEO["Operational geospatial demonstration<br/>synthetic/uploaded raster mechanics"]
-  FORECAST["Disease forecasting<br/>unsupported / not implemented"]
+  RAW --> GEO["Geospatial raster tools<br/>preview · spectral anomaly · thresholded area"]
+  SYN --> OFFLINE["Offline synthetic spatial and temporal experiments"]
+  OFFLINE --> EVIDENCE["Pinned derived reports and figures"]
   EXP --> API["FastAPI routers and services"]
   REG --> API
   GEO --> API
+  EVIDENCE --> API
   API --> WEB["React + TypeScript dashboard"]
-  REG -. "No eligible real model today;<br/>public prediction execution incomplete" .-> WEB
-  FORECAST -. "not implemented" .-> WEB
+  REG -. "Restricted VINIoT replay<br/>public inference unavailable" .-> WEB
 ```
 
 ### Backend and frontend communication
@@ -77,7 +78,7 @@ flowchart LR
   GATE -. "Current data fails eligibility;<br/>no real model evaluated" .-> REG["Unavailable model registry"]
 ```
 
-The workflow does not use random pixel-level splits as a substitute for biological replication. The current real-data registry has no fitted, eligible supervised disease model.
+The diagram describes the original offline pipeline. The current registry includes fitted VINIoT training-specimen replay models and exploratory mean-spectrum evaluations. Public eligibility still requires independent biological validation.
 
 ## Deep-learning architecture modules
 
@@ -137,7 +138,11 @@ flowchart TD
   STATUS -- evaluated_on_real_data --> PRIVATE
 ```
 
-The helper is not wired into the registry-to-route execution path. No inference result store or public disease prediction exists. The registry currently lists classical entries as untrained/unavailable and the CNN, ViT, and hybrid entries as synthetic smoke-test only.
+Public requests remain gated with HTTP 503 for registered unavailable models. The dedicated VINIoT experimental routes load verified fitted JSON artifacts and verified training specimens when explicitly enabled. The synthetic classifier results are served through the spatial demonstration API. [Restricted replay](phase_f6_11_neural_inference_integration.md)
+
+## F7 synthetic evidence services
+
+The offline runners write separate spatial and temporal reports. The spatial service verifies seven files and serves evaluation metrics, patch classes and scores, and the approved PNG. The temporal service verifies eight files and serves the historical timeline, procedural masks and spectra, scalar projections and held-out evaluation. Both services verify fixed file allowlists, size and path constraints, and SHA-256 digests before returning evidence. The lazy-loaded React views access these routes through the configured API client. HTTP requests load reports without training models or executing spatial checkpoints. [API routes](API_REFERENCE.md) · [Integrated verification](phase_f7_10_integrated_verification.md)
 
 ## Geospatial workflow
 
@@ -186,4 +191,4 @@ Upload records are held in process memory, files are temporary, and records are 
 
 ## Scientific processing boundaries
 
-Greenhouse image cubes do not acquire field coordinates from the GIS feature. Synthetic geospatial values and boundaries demonstrate mechanics only. ROI descriptions are visual annotations, not validated disease segmentation labels. PCA and clustering are exploratory. Available real data do not support defensible supervised classification or temporal forecasting.
+The synthetic spatial and temporal scenes use scene coordinates. GIS anomaly area remains a planar thresholded measure on supported georeferenced rasters. ROI descriptions are visual annotations, and PCA and clustering are exploratory. Independently validated real spatial classification, validated disease segmentation, verified three-week forecasting and real disease-risk acreage remain unavailable. [GIS integration](phase_f7_9_temporal_frontend_gis_integration.md)

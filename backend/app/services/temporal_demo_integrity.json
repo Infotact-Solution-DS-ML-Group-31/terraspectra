@@ -1,0 +1,13 @@
+{
+  "experiment_id": "synthetic_temporal",
+  "sha256": {
+    "evaluation_summary.json": "a75ec1da5707d4473039c7eee61fa7fffd185eae2c77d7112f990fad7ca2211d",
+    "experiment_config.json": "163f5600adea501ab89c0448e455dd7d29b29394704e3021385adfd33db835fc",
+    "historical_observations.json": "d0e624d4cf1952e9c8bf341d1e2e9b54759ef51072e62efdc687818c8d9509b2",
+    "projection_results.json": "d14125938b5ba25cf2f276e52d87a15ea35a20ed32270fd15eb3e38a24d2ce23",
+    "sequence_summary.json": "8cb6877db58db3b0b25bd1cdd0f43ca9689ec0cb87eac1e74487d1aa90c6b016",
+    "spectral_progression.png": "83a9e6fd0fa6ab2626660c957208ab6c13becf5fee800db205524411aa379578",
+    "temporal_predictions.csv": "da94a0dce36fe48c88d538e8aff880f69b685d1c412c7f5aebebdbd72f08732a",
+    "temporal_projection.png": "e4bfc96e8fb85d86d47b713335f33fffaca5dccd7bd0df279c4c797b8466c78d"
+  }
+}

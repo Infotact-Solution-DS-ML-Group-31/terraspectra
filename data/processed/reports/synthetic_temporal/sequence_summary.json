@@ -1,0 +1,55 @@
+{
+  "experiment_id": "synthetic_temporal",
+  "data_provenance": "synthetic_only",
+  "scientific_validation": false,
+  "independent_real_validation": false,
+  "public_inference_eligible": false,
+  "limitations": [
+    "Observations and stress masks originate from a procedural simulator in scene coordinates.",
+    "The model projects a synthetic stress fraction and does not predict confirmed fungal infection.",
+    "No real disease onset or three-week lead time has been validated.",
+    "Three held-out observations of one simulated scene do not provide independent real-world biological validation.",
+    "The scalar projection provides no future pixel-level risk map or uncertainty interval.",
+    "Do not use the model for agricultural treatment decisions."
+  ],
+  "sequence_id": "synthetic-temporal-v1-seed-42",
+  "scene_id": "synthetic-temporal-v1-seed-42-scene",
+  "seed": 42,
+  "generator_version": "aligned_elliptical_progression_v1",
+  "scene_shape_hwc": [
+    32,
+    32,
+    204
+  ],
+  "spectral_band_count": 204,
+  "cube_dtype": "float32",
+  "coordinate_system": "scene_row_column",
+  "band_axis": "zero_based_band_index",
+  "spectral_measurement_scale": "dimensionless_simulated_values",
+  "mask_method": "procedural_ellipse_boundary",
+  "observation_interval_days": 7,
+  "historical_days": [
+    0,
+    7,
+    14,
+    21,
+    28
+  ],
+  "forecast_origin_day": 28,
+  "projection_horizons_days": [
+    7,
+    14,
+    21
+  ],
+  "spectral_indicator": {
+    "method": "mean_gain_bands_minus_mean_loss_bands",
+    "gain_band_indices_inclusive": [
+      82,
+      101
+    ],
+    "loss_band_indices_inclusive": [
+      153,
+      172
+    ]
+  }
+}

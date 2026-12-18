@@ -1,6 +1,6 @@
 # TerraSpectra API Reference
 
-This inventory was derived from the FastAPI OpenAPI schema at the F4.7 source checkpoint (`5a2b700b5ee8c666628aaf096f8b5ebace316687`). That historical inventory contained **47 HTTP operations: 46 under `/api` and the root `/` operation**. The F6.11 additions below are not a fresh complete OpenAPI count. Open the running service's Swagger UI at `/docs` for the live schema.
+The F4.7 source checkpoint (`5a2b700b5ee8c666628aaf096f8b5ebace316687`) had 47 HTTP operations, including the root `/` operation. The tables below incorporate F6.11 restricted replay and the F7 spatial, temporal and GIS additions. Open the running service's Swagger UI at `/docs` for the live schema. [Integrated F7 route verification](phase_f7_10_integrated_verification.md#api-audit)
 
 All responses are JSON except preview and download routes. The API has no authentication layer and is intended for local development. Do not expose it directly to an untrusted network.
 
@@ -93,7 +93,7 @@ Upload records live in process memory and files are temporary. A successful uplo
 
 The route does not execute classical or deep-learning inference end-to-end. HTTP 503 is the expected current state for unavailable models; no probability or disease label is produced.
 
-## Geospatial and geometry (12 operations)
+## Geospatial and geometry (13 operations)
 
 | Method and route | Inputs | Successful response structure | Errors / notes |
 |---|---|---|---|
@@ -103,6 +103,7 @@ The route does not execute classical or deep-learning inference end-to-end. HTTP
 | `GET /api/geospatial/rasters/{raster_id}/preview` | Path ID; `band` default 1; `max_width` default 512 | JSON with PNG base64, MIME type, geographic bounds, band, width and height | 422 invalid band, CRS/transform, rotated/skewed raster or read failure |
 | `POST /api/geospatial/rasters/{raster_id}/tiles` | JSON `{tile_height: 16, tile_width: 16, overlap: 0}`; heights/widths 1–1024, overlap 0–15 | `{raster_id, tile_count, tiles}`; tile metadata includes source windows and georeferencing | 422 invalid tile/memory limits |
 | `POST /api/geospatial/rasters/{raster_id}/anomaly` | JSON `{}` or `{reference_region: {row0,row1,col0,col1}}` | `{raster_id, method, disclaimer, shape, minimum, maximum, preview}` | 422 invalid region/raster/resource limit; scores are not disease probability |
+| `GET /api/geospatial/rasters/{raster_id}/anomaly-area` | Required finite `threshold` query parameter, 0–1 inclusive | Raster ID and provenance, threshold and comparison rule, score and area methods, CRS, pixel area in m², valid and anomalous pixel counts, coverage fraction, and valid and anomalous area in m², hectares and acres | 422 invalid threshold or unsupported raster, CRS or geometry. Coverage is `null` for zero valid scores. |
 | `POST /api/geospatial/geometry/validate` | GeoJSON object | `{valid, type, bounds}` or `{valid: false, error}` | Invalid geometry is reported in body; inspect `valid`, not only HTTP status |
 | `GET /api/geospatial/geometry/demo` | None | Synthetic GeoJSON Feature | 404 if fixture was not generated |
 | `POST /api/geospatial/geometry/area` | GeoJSON object | `{square_metres, hectares, acres}` | 422 invalid geometry/projection; geometric area is not diseased acreage |
@@ -111,6 +112,8 @@ The route does not execute classical or deep-learning inference end-to-end. HTTP
 | `GET /api/geospatial/exports/{filename}` | Path filename from export response | `image/tiff` file attachment | 404 malformed, missing, or out-of-directory filename |
 
 GeoTIFF export paths are server-controlled. Selected-band exports preserve source georeferencing and nodata. Anomaly exports use float32 with NaN nodata and retain source CRS/transform.
+
+Anomaly area counts finite whole-raster cosine dissimilarity scores greater than or equal to the threshold. The reference is the median valid spectrum. Counts exclude nodata, non-finite inputs and non-finite scores. A valid or anomalous pixel contributes `abs(a * e - b * d)` square metres from the source affine transform. Hectares divide square metres by 10,000 and acres divide by 4,046.8564224. The route supports finite, invertible, axis-aligned grids in two-axis metre-based UTM or recognized equal-area projected CRSs. It reports planar grid area with no correction for projection distortion and rejects geographic degrees, non-metre axes and unsupported projections. The result describes thresholded spectral anomalies, with `provenance="synthetic"` identifying the built-in demo raster. [F7.9 integration record](phase_f7_9_temporal_frontend_gis_integration.md)
 
 ## Development CORS and environment variables
 
@@ -126,3 +129,38 @@ No secrets are required for local development. Avoid putting server paths, crede
 ## Restricted experimental VINIoT API (F6.11)
 
 See [integration reference](phase_f6_11_neural_inference_integration.md) for request example, routes and rejection behavior. Four endpoints under `/api/experimental/viniot`: GET status, models, specimens and POST predict. Nine fitted models, original labels, provenance and restricted scores. Feature flag `TERRASPECTRA_ENABLE_VINIOT_EXPERIMENTS=true` required. No arbitrary uploaded spectrum or evaluation-only model execution. Public inference remains disabled. Model evaluation responses additionally expose `aggregation_method`, `evaluation_seed_count`, `evaluation_prediction_count`, `evaluation_seeds`, `seed_metrics`, `seed_confusion_matrices`, `seed_macro_f1_std` for repeated-seed evidence; legacy configurations may omit or return null for these fields.
+
+## Synthetic spatial demonstration (F7.5)
+
+Four read-only routes serve one approved full experiment. No request payload, file selector, or VINIoT feature flag is needed.
+
+| Route | Success response | Unavailable evidence |
+|---|---|---|
+| `GET /api/spatial-demo/status` | HTTP 200 JSON with `available`, `experiment_id`, `available_architectures`, `report_availability`, provenance and limitations. | HTTP 200 with `available=false`, an empty architecture list, and report availability `missing` or `invalid`. |
+| `GET /api/spatial-demo/evaluation` | HTTP 200 JSON with the saved configuration and scene partitions, model training histories, selected epochs, durations, checkpoint digests, test metrics, class mapping, and training-majority baseline. | HTTP 503 with a sanitized error. |
+| `GET /api/spatial-demo/prediction-map` | HTTP 200 JSON with the separate scene ID, generator seed, HWC dimensions, patch and display shapes, class and probability grids, patch coverage, valid and covered pixel counts, predicted counts and `image_url`. | HTTP 503 with a sanitized error. |
+| `GET /api/spatial-demo/prediction-map/image` | HTTP 200 `image/png` with synthetic provenance and validation headers. | HTTP 503 with a sanitized error. |
+
+Class IDs `0` and `1` correspond to `simulated_normal` and `simulated_stress`. Matrices use that order for true rows and predicted columns. Per-class precision, recall, F1, support and predicted counts come from the saved held-out predictions. Undefined class scores are zero. The baseline predicts the most frequent training patch class on the same held-out targets. Generator seeds are decimal strings in JSON to preserve their full precision in JavaScript.
+
+The map has a 4 × 4 grid of 8 × 8 patches and a 32 × 32 scene display. Each probability pair follows `class_order`. `patch_coverage` identifies scored patches. An unscored cell would have class `-1` and a `null` probability pair. `ground_truth_class_grid` is `null` because the approved files contain only aggregate ground-truth counts and a rendered mask. The PNG provides the synthetic overlay illustration. The response contains no geographic coordinates or independently classified pixel labels.
+
+The server reads a fixed report directory and verifies a file allowlist and pinned SHA-256 manifest before serving data. `detail.error` can be `report_missing`, `report_invalid`, `report_integrity_failed`, `report_oversized`, or `report_unsafe`. A fresh checkout without the approved run has missing evidence. The API loads no model weights and does not invoke PyTorch, training, or live inference.
+
+JSON responses identify `data_provenance="synthetic_only"`, `scientific_validation=false`, `independent_real_validation=false`, and `public_inference_eligible=false`. Evaluation pooled correlated patches from four held-out synthetic scenes. These results provide no validated crop disease accuracy, disease segmentation, or 21-day forecast. [Full experiment record](phase_f7_4_synthetic_spatial_experiment.md)
+
+## Synthetic temporal demonstration (F7.7–F7.8)
+
+Five read-only endpoints serve the approved seed-42 run. No VINIoT feature flag is required.
+
+| Route | Successful response | Other responses |
+| --- | --- | --- |
+| `GET /api/temporal-demo/status` | HTTP 200 with `available=true`, `report_availability="verified"` and `sequence_id`. | HTTP 200 with `available=false`, `sequence_id=null` and status `missing` or `invalid`. |
+| `GET /api/temporal-demo/timeline` | HTTP 200 with sequence identity, generator version, seed, scene shape, band and coordinate semantics, `historical_days=[0,7,14,21,28]`, `forecast_origin_day=28` and `projection_horizons_days=[7,14,21]`. | HTTP 503 if evidence is unavailable. |
+| `GET /api/temporal-demo/observations/{day}` | HTTP 200 with historical scene metadata, pixel counts, stress fraction, three spectral means, spectral contrast and the 32 × 32 procedural boolean stress mask in row order. A class mean is `null` when that class is absent. | HTTP 404 for unscheduled or held-out days, HTTP 422 for malformed day paths, and HTTP 503 if evidence is unavailable. |
+| `GET /api/temporal-demo/projection` | HTTP 200 with the five fitting days, forecast origin, trend coefficients, persistence anchor, and three raw and bounded predictions with clipping flags. | HTTP 503 if evidence is unavailable. |
+| `GET /api/temporal-demo/evaluation` | HTTP 200 with the three held-out simulation days, observed counts and fractions, paired predictions, per-horizon signed and absolute errors, MAE, RMSE and mean signed error. Errors use fraction units, with signed error equal to predicted minus observed. | HTTP 503 if evidence is unavailable. |
+
+Observation, projection and evaluation responses use the evidence types `procedural_synthetic_history`, `model_synthetic_projection`, and `held_out_synthetic_evaluation`. Successful responses include `data_provenance="synthetic_only"` and set `scientific_validation`, `independent_real_validation`, and `public_inference_eligible` to `false`. The timeline uses zero-based band indices and scene row and column coordinates. Projected values represent a scalar simulated-stress fraction. The service does not return a future mask or real-world georeferencing.
+
+The backend verifies a fixed file allowlist, file-size bounds, path containment, pinned SHA-256 digests, strict JSON schemas and cross-report consistency. Evidence failure codes are `report_missing`, `report_invalid`, `report_integrity_failed`, `report_oversized`, or `report_unsafe`. The server reads approved evidence without generating scenes, fitting models or importing PyTorch for these routes. The three observations share a simulator and scene with the fitting period. Results establish no real fungal infection, three-week lead time, or guidance for agricultural treatment. [Sequence record](phase_f7_7_synthetic_temporal_sequence.md) · [Projection experiment](phase_f7_8_temporal_projection_experiment.md)

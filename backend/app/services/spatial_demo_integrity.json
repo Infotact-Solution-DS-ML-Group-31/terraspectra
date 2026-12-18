@@ -1,0 +1,12 @@
+{
+  "experiment_id": "synthetic_spatial",
+  "sha256": {
+    "dataset_summary.json": "622218b58ab1f42b3bd6c24fc4d2bde65c8f907943d0651819c820c627284872",
+    "evaluation_summary.json": "98580542bd9b2b3d74846bff126f1b5c2fbe1afbf93557f2756a5b01f387ae4d",
+    "experiment_config.json": "54932c13aa894a1f763cb00dd8e2fb95cef9b8ffa860298eac80f27f67b02c1c",
+    "spatial_prediction_summary.json": "a8abc0d7c569fc3cc12f57dd6cf649d6cb48c4cba3eda90d6295f50f1fd0fd70",
+    "synthetic_spatial_prediction.png": "312b818289c9e5e0726ccf35c1c45fe5fe205acede4e5c9b60ab5f79ce9af8f4",
+    "test_predictions.csv": "a05805eddaf9deb599c1ea41a88f9a786656247a29d51f4864042c405af55775",
+    "training_histories.json": "2b0129584ec5aec59ae0de1c759da062a62df25651eee2ea1af389eb6de03ced"
+  }
+}

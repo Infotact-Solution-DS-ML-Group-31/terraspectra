@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from math import isfinite
 from typing import Any, Dict, List, Optional
 import base64
 import io
@@ -194,7 +195,10 @@ def calculate_geometry_area(geojson: Dict[str, Any]) -> Dict[str, float]:
     projected = transform_geometry(geom)
     if not np.isfinite(get_coordinates(projected)).all():
         raise ValueError("Geometry is outside the supported equal-area projection domain.")
-    square_metres = float(abs(projected.area))
+    return _area_units(float(abs(projected.area)))
+
+
+def _area_units(square_metres: float) -> dict[str, float]:
     return {
         "square_metres": square_metres,
         "hectares": square_metres / 10_000.0,
@@ -320,14 +324,16 @@ def stitch_tiles(path: Path, tiles: List[Dict[str, Any]], overlap: int = 0) -> n
         return result
 
 
-def spectral_anomaly(path: Path, reference_region: Optional[Dict[str, int]] = None) -> Dict[str, Any]:
+def spectral_anomaly(
+    path: Path, reference_region: Optional[Dict[str, int]] = None, *, allow_empty: bool = False,
+) -> Dict[str, Any]:
     with open_local_geotiff(path) as src:
         estimated_bytes = src.width * src.height * (src.count * np.dtype(src.dtypes[0]).itemsize * 4 + 32)
         if estimated_bytes > MAX_STITCH_MEMORY_BYTES:
             raise ValueError("Raster exceeds the anomaly-processing memory limit.")
         data = src.read(masked=True)
         hwb = np.moveaxis(np.ma.getdata(data), 0, -1)
-        nodata_mask = np.ma.getmaskarray(data).sum(axis=0) == 0
+        nodata_mask = ~np.ma.getmaskarray(data).any(axis=0)
         valid = nodata_mask & np.isfinite(hwb).all(axis=-1)
         if reference_region:
             required = ("row0", "row1", "col0", "col1")
@@ -343,17 +349,20 @@ def spectral_anomaly(path: Path, reference_region: Optional[Dict[str, int]] = No
             region = hwb
             mask = valid
         flat = region[mask]
-        if flat.size == 0:
+        if flat.size == 0 and (not allow_empty or reference_region):
             raise ValueError("Reference region contains no valid spectra.")
-        reference = np.nanmedian(flat, axis=0)
-        pixel_norms = np.linalg.norm(hwb, axis=-1)
-        reference_norm = float(np.linalg.norm(reference))
-        denom = pixel_norms * reference_norm
-        numerator = np.abs(np.sum(hwb * reference, axis=-1))
-        cosine = np.divide(numerator, denom, out=np.zeros_like(numerator, dtype=np.float64), where=denom > np.finfo(float).eps)
-        cosine = np.clip(cosine, 0.0, 1.0)
-        scores = 1.0 - cosine
-        scores[~valid] = np.nan
+        if flat.size:
+            reference = np.nanmedian(flat, axis=0)
+            with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
+                pixel_norms = np.linalg.norm(hwb, axis=-1)
+                reference_norm = float(np.linalg.norm(reference))
+                denom = pixel_norms * reference_norm
+                numerator = np.abs(np.sum(hwb * reference, axis=-1))
+                cosine = np.divide(numerator, denom, out=np.zeros_like(numerator, dtype=np.float64), where=denom > np.finfo(float).eps)
+            scores = 1.0 - np.clip(cosine, 0.0, 1.0)
+            scores[~(valid & np.isfinite(denom) & np.isfinite(numerator) & np.isfinite(cosine))] = np.nan
+        else:
+            scores = np.full(valid.shape, np.nan)
         return {
             "scores": scores,
             "transform": src.transform,
@@ -361,6 +370,49 @@ def spectral_anomaly(path: Path, reference_region: Optional[Dict[str, int]] = No
             "nodata": np.nan,
             "method": "1 - |dot(pixel, median_reference)| / (||pixel|| * ||median_reference||); median valid-spectrum reference; zero-norm safe",
         }
+
+
+def spectral_anomaly_area(path: Path, threshold: float) -> dict[str, Any]:
+    """Summarize thresholded finite scores on the unreprojected raster grid."""
+    if isinstance(threshold, bool) or not isfinite(threshold) or not 0 <= threshold <= 1:
+        raise ValueError("Anomaly threshold must be a finite value from 0 to 1.")
+
+    analysis = spectral_anomaly(path, allow_empty=True)
+    crs, transform, scores = analysis["crs"], analysis["transform"], analysis["scores"]
+    if crs is None or not crs.is_projected:
+        raise ValueError("Anomaly area requires a projected CRS with metre-based axes.")
+    projected = CRS.from_user_input(crs)
+    axes = projected.axis_info
+    if len(axes) != 2 or any(axis.unit_name not in ("metre", "meter") or axis.unit_conversion_factor != 1 for axis in axes):
+        raise ValueError("Anomaly area requires two metre-based CRS axes.")
+    operation = projected.coordinate_operation
+    method = operation.method_name.lower() if operation else ""
+    if not projected.utm_zone and not any(name in method for name in ("equal area", "equal earth")):
+        raise ValueError("Anomaly area supports UTM and equal-area projected coordinate systems.")
+    pixel_area = abs(transform.determinant)
+    height, width = scores.shape
+    if (transform.b != 0 or transform.d != 0 or not all(isfinite(value) for value in transform)
+            or not isfinite(pixel_area) or pixel_area == 0
+            or not isfinite(transform.a * width + transform.c) or not isfinite(transform.e * height + transform.f)
+            or not isfinite(pixel_area * width * height)):
+        raise ValueError("Anomaly area requires a finite, non-singular, axis-aligned affine transform.")
+
+    finite = np.isfinite(scores)
+    valid_count = int(np.count_nonzero(finite))
+    anomaly_count = int(np.count_nonzero(finite & (scores >= threshold)))
+    return {
+        "threshold": threshold,
+        "comparison": "greater_than_or_equal",
+        "score_method": analysis["method"],
+        "area_method": "projected_affine_pixel_area",
+        "crs": crs.to_string(),
+        "pixel_area_square_metres": pixel_area,
+        "valid_pixel_count": valid_count,
+        "anomalous_pixel_count": anomaly_count,
+        "anomaly_coverage_fraction": anomaly_count / valid_count if valid_count else None,
+        "anomalous_area": _area_units(anomaly_count * pixel_area),
+        "valid_area": _area_units(valid_count * pixel_area),
+    }
 
 
 def preview_band(path: Path, band: int = 1, max_width: int = 512) -> Dict[str, Any]:

@@ -1,0 +1,160 @@
+{
+  "data_provenance": "synthetic_only",
+  "scientific_validation": false,
+  "independent_real_validation": false,
+  "public_inference_eligible": false,
+  "scene_id": "full-visualization-01",
+  "generator_seed": 5733221785059196228,
+  "checkpoint_sha256": "8a40e78bd9df1ba6f9fa2a8a62793373119c4c88758e9d10d1943e200ab6a4fc",
+  "image_path": "synthetic_spatial_prediction.png",
+  "map_type": "Synthetic patch classification displayed on a pixel grid",
+  "patch_size": [
+    8,
+    8
+  ],
+  "patch_grid_shape": [
+    4,
+    4
+  ],
+  "display_shape": [
+    32,
+    32
+  ],
+  "full_patch_count": 16,
+  "scored_patch_count": 16,
+  "skipped_invalid_full_patch_count": 0,
+  "edge_pixel_count": 0,
+  "valid_pixel_count": 1024,
+  "covered_pixel_count": 1024,
+  "patch_coverage": [
+    [
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      true,
+      true,
+      true,
+      true
+    ]
+  ],
+  "class_grid": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ]
+  ],
+  "unscored_class_value": -1,
+  "class_order": [
+    "simulated_normal",
+    "simulated_stress"
+  ],
+  "class_probability_grid": [
+    [
+      [
+        0.9431353807449341,
+        0.056864697486162186
+      ],
+      [
+        0.942658543586731,
+        0.05734151229262352
+      ],
+      [
+        0.9432249665260315,
+        0.05677502229809761
+      ],
+      [
+        0.9430692195892334,
+        0.0569307841360569
+      ]
+    ],
+    [
+      [
+        0.9423038959503174,
+        0.05769604071974754
+      ],
+      [
+        0.07563334703445435,
+        0.9243666529655457
+      ],
+      [
+        0.07437117397785187,
+        0.9256289005279541
+      ],
+      [
+        0.9370059967041016,
+        0.06299404054880142
+      ]
+    ],
+    [
+      [
+        0.9410078525543213,
+        0.058992184698581696
+      ],
+      [
+        0.0748801976442337,
+        0.9251198172569275
+      ],
+      [
+        0.07420533895492554,
+        0.9257946610450745
+      ],
+      [
+        0.07959841936826706,
+        0.9204015731811523
+      ]
+    ],
+    [
+      [
+        0.9428719282150269,
+        0.05712808296084404
+      ],
+      [
+        0.861979603767395,
+        0.1380203366279602
+      ],
+      [
+        0.09344147890806198,
+        0.9065585136413574
+      ],
+      [
+        0.9430292248725891,
+        0.05697081610560417
+      ]
+    ]
+  ]
+}

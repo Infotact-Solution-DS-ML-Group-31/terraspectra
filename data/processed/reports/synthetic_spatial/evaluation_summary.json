@@ -1,0 +1,127 @@
+{
+  "data_provenance": "synthetic_only",
+  "scientific_validation": false,
+  "independent_real_validation": false,
+  "public_inference_eligible": false,
+  "evaluation_unit": "8 x 8 patch; patches are grouped within held-out synthetic scenes",
+  "seed": 42,
+  "mode": "full",
+  "models": {
+    "cnn3d": {
+      "selected_epoch": 4,
+      "selected_validation_f1_macro": 0.9625730994152046,
+      "epochs_completed": 10,
+      "optimizer_steps": 240,
+      "training_seconds": 11.668106500001159,
+      "parameter_count": 2322,
+      "trainable_parameter_count": 2322,
+      "parameters_with_gradients": 2322,
+      "test_metrics": {
+        "accuracy": 0.953125,
+        "balanced_accuracy": 0.96875,
+        "precision_macro": 0.9210526315789473,
+        "recall_macro": 0.96875,
+        "f1_macro": 0.9410138248847926,
+        "confusion_matrix": [
+          [
+            45,
+            3
+          ],
+          [
+            0,
+            16
+          ]
+        ],
+        "class_names": {
+          "0": "simulated_normal",
+          "1": "simulated_stress"
+        },
+        "loss": 0.13593599805608392,
+        "per_class_support": {
+          "simulated_normal": 48,
+          "simulated_stress": 16
+        }
+      },
+      "checkpoint_path": "checkpoints/cnn3d.pt",
+      "checkpoint_sha256": "dd3df1d4a24a1bc5cd53f0e4a99a6d6b68a9c9f670e13e1912310e25e9ef8436"
+    },
+    "vit": {
+      "selected_epoch": 1,
+      "selected_validation_f1_macro": 0.41284403669724773,
+      "epochs_completed": 10,
+      "optimizer_steps": 240,
+      "training_seconds": 4.861189799998101,
+      "parameter_count": 21794,
+      "trainable_parameter_count": 21794,
+      "parameters_with_gradients": 21794,
+      "test_metrics": {
+        "accuracy": 0.75,
+        "balanced_accuracy": 0.5,
+        "precision_macro": 0.375,
+        "recall_macro": 0.5,
+        "f1_macro": 0.42857142857142855,
+        "confusion_matrix": [
+          [
+            48,
+            0
+          ],
+          [
+            16,
+            0
+          ]
+        ],
+        "class_names": {
+          "0": "simulated_normal",
+          "1": "simulated_stress"
+        },
+        "loss": 0.5718914940953255,
+        "per_class_support": {
+          "simulated_normal": 48,
+          "simulated_stress": 16
+        }
+      },
+      "checkpoint_path": "checkpoints/vit.pt",
+      "checkpoint_sha256": "c8b1155e1937b0648147b1a9cf4262b63b9e52239728c0cfd306f171813464b4"
+    },
+    "hybrid": {
+      "selected_epoch": 4,
+      "selected_validation_f1_macro": 0.9410138248847926,
+      "epochs_completed": 10,
+      "optimizer_steps": 240,
+      "training_seconds": 16.857832800000324,
+      "parameter_count": 24710,
+      "trainable_parameter_count": 24710,
+      "parameters_with_gradients": 24642,
+      "test_metrics": {
+        "accuracy": 0.953125,
+        "balanced_accuracy": 0.9479166666666667,
+        "precision_macro": 0.9305381727158948,
+        "recall_macro": 0.9479166666666667,
+        "f1_macro": 0.938755980861244,
+        "confusion_matrix": [
+          [
+            46,
+            2
+          ],
+          [
+            1,
+            15
+          ]
+        ],
+        "class_names": {
+          "0": "simulated_normal",
+          "1": "simulated_stress"
+        },
+        "loss": 0.12604577001184225,
+        "per_class_support": {
+          "simulated_normal": 48,
+          "simulated_stress": 16
+        }
+      },
+      "checkpoint_path": "checkpoints/hybrid.pt",
+      "checkpoint_sha256": "8a40e78bd9df1ba6f9fa2a8a62793373119c4c88758e9d10d1943e200ab6a4fc"
+    }
+  },
+  "total_seconds": 38.905124899996736,
+  "peak_process_working_set_bytes": 553762816
+}

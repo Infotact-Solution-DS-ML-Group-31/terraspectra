@@ -27,3 +27,9 @@ data/processed/reports/viniot_spectral/fold_results/*.json -text whitespace=cr-a
 # Preserve final fitting source fingerprints.
 src/ml/deep_learning/final_spectral_fit.py -text whitespace=cr-at-eol
 src/ml/fit_viniot_spectral_final.py -text whitespace=cr-at-eol
+
+# Preserve the bytes used by the F7 spatial and temporal demonstration pins.
+data/processed/reports/synthetic_spatial/** -text whitespace=cr-at-eol
+data/processed/reports/synthetic_temporal/** -text whitespace=cr-at-eol
+backend/app/services/spatial_demo_integrity.json -text whitespace=cr-at-eol
+backend/app/services/temporal_demo_integrity.json -text whitespace=cr-at-eol

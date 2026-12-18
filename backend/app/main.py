@@ -27,6 +27,8 @@ from backend.app.api import (
     uploads,
     inference,
     geospatial,
+    spatial_demo,
+    temporal_demo,
 )
 from backend.app.services.upload_service import MAX_UPLOAD_BYTES
 from backend.app.api.experimental import (
@@ -158,6 +160,8 @@ app.include_router(models.router, prefix="/api")
 app.include_router(uploads.router, prefix="/api")
 app.include_router(inference.router, prefix="/api")
 app.include_router(geospatial.router, prefix="/api")
+app.include_router(spatial_demo.router, prefix="/api")
+app.include_router(temporal_demo.router, prefix="/api")
 app.include_router(
     experimental_router,
     prefix="/api",

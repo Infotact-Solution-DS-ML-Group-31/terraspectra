@@ -1,8 +1,8 @@
 from pathlib import Path
 import json
-from typing import Dict, Optional
+from typing import Annotated, Dict, Literal, Optional
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 import numpy as np
@@ -17,6 +17,7 @@ from src.geospatial import (
     generate_tiles,
     preview_band,
     spectral_anomaly,
+    spectral_anomaly_area,
     validate_geojson,
     validate_raster,
 )
@@ -36,6 +37,28 @@ class TilesRequest(BaseModel):
 
 class AnomalyRequest(BaseModel):
     reference_region: Optional[Dict[str, int]] = None
+
+
+class AreaUnits(BaseModel):
+    square_metres: float
+    hectares: float
+    acres: float
+
+
+class AnomalyAreaResponse(BaseModel):
+    raster_id: str
+    provenance: Literal["synthetic", "uploaded"]
+    threshold: float
+    comparison: Literal["greater_than_or_equal"]
+    score_method: str
+    area_method: Literal["projected_affine_pixel_area"]
+    crs: str
+    pixel_area_square_metres: float
+    valid_pixel_count: int
+    anomalous_pixel_count: int
+    anomaly_coverage_fraction: float | None
+    anomalous_area: AreaUnits
+    valid_area: AreaUnits
 
 
 def resolve_raster(raster_id: str) -> Path:
@@ -157,6 +180,24 @@ def anomaly(raster_id: str, request: AnomalyRequest):
         }
     except (ValueError, OSError, RasterioError) as exc:
         raise HTTPException(status_code=422, detail={"error": "anomaly_failed", "message": str(exc)})
+
+
+@router.get("/rasters/{raster_id}/anomaly-area", response_model=AnomalyAreaResponse)
+def anomaly_area(raster_id: str, threshold: Annotated[float, Query(ge=0, le=1, allow_inf_nan=False)]):
+    path = resolve_raster(raster_id)
+    try:
+        result = spectral_anomaly_area(path, threshold)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail={"error": "anomaly_area_unavailable", "message": str(exc)}) from None
+    except (OSError, RasterioError):
+        raise HTTPException(status_code=422, detail={
+            "error": "anomaly_area_unavailable", "message": "The raster could not be read for anomaly-area calculation.",
+        }) from None
+    return {
+        "raster_id": raster_id,
+        "provenance": "synthetic" if raster_id == "synthetic-geotiff" else "uploaded",
+        **result,
+    }
 
 
 @router.post("/geometry/validate")

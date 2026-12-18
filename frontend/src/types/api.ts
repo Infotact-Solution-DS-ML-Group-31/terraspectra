@@ -137,8 +137,32 @@ export type ViewId =
   | 'quality-reports'
   | 'dataset-upload'
   | 'model-explorer'
+  | 'spatial-intelligence'
+  | 'temporal-intelligence'
   | 'disease-prediction'
   | 'gis-dashboard';
+
+interface GeospatialAreaUnits {
+  square_metres: number;
+  hectares: number;
+  acres: number;
+}
+
+export interface GeospatialAnomalyArea {
+  raster_id: string;
+  provenance: 'synthetic' | 'uploaded';
+  threshold: number;
+  comparison: 'greater_than_or_equal';
+  score_method: string;
+  area_method: 'projected_affine_pixel_area';
+  crs: string;
+  pixel_area_square_metres: number;
+  valid_pixel_count: number;
+  anomalous_pixel_count: number;
+  anomaly_coverage_fraction: number | null;
+  anomalous_area: GeospatialAreaUnits;
+  valid_area: GeospatialAreaUnits;
+}
 
 export type CubeId = '2436' | '2973' | '3079';
 

@@ -11,6 +11,8 @@ import {
   Boxes,
   Upload,
   Cpu,
+  Grid3X3,
+  History,
   Activity,
   Map,
 } from 'lucide-react';
@@ -32,6 +34,8 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'quality-reports', label: 'Quality & Reports', icon: <ClipboardList size={18} /> },
   { id: 'dataset-upload', label: 'Dataset Upload', icon: <Upload size={18} /> },
   { id: 'model-explorer', label: 'Model Explorer', icon: <Cpu size={18} /> },
+  { id: 'spatial-intelligence', label: 'Spatial Intelligence', icon: <Grid3X3 size={18} /> },
+  { id: 'temporal-intelligence', label: 'Temporal Intelligence', icon: <History size={18} /> },
   { id: 'disease-prediction', label: 'Disease Prediction', icon: <Activity size={18} /> },
   { id: 'gis-dashboard', label: 'GIS Dashboard', icon: <Map size={18} /> },
 ];
@@ -54,11 +58,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
   }[backendStatus];
 
   return (
-    <aside className="flex h-screen w-56 shrink-0 flex-col border-r border-slate-800 bg-slate-900/80 backdrop-blur">
+    <aside className="flex h-full w-12 shrink-0 flex-col border-r border-slate-800 bg-slate-900/80 backdrop-blur sm:w-56">
       {/* Logo */}
-      <div className="flex items-center gap-2.5 border-b border-slate-800 px-4 py-5">
-        <Microscope size={22} className="text-cyan-400" />
-        <div>
+      <div className="flex items-center justify-center gap-2.5 border-b border-slate-800 py-5 sm:justify-start sm:px-4">
+        <Microscope size={22} className="shrink-0 text-cyan-400" aria-hidden="true" />
+        <div className="sr-only sm:not-sr-only">
           <span className="block text-sm font-bold tracking-tight text-slate-100">
             TerraSpectra
           </span>
@@ -69,35 +73,38 @@ export const Sidebar: React.FC<SidebarProps> = ({
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 overflow-y-auto px-2 py-4 space-y-0.5">
+      <nav aria-label="Main navigation" className="flex-1 space-y-0.5 overflow-y-auto px-1 py-4 sm:px-2">
         {NAV_ITEMS.map((item) => (
           <button
             key={item.id}
+            type="button"
+            title={item.label}
+            aria-current={activeView === item.id ? 'page' : undefined}
             onClick={() => onNavigate(item.id)}
             className={clsx(
-              'flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+              'flex w-full items-center justify-center gap-2.5 rounded-md py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan-400 sm:justify-start sm:px-3',
               activeView === item.id
                 ? 'bg-cyan-500/15 text-cyan-300'
                 : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'
             )}
           >
-            <span className={activeView === item.id ? 'text-cyan-400' : 'text-slate-500'}>
+            <span aria-hidden="true" className={activeView === item.id ? 'text-cyan-400' : 'text-slate-500'}>
               {item.icon}
             </span>
-            {item.label}
+            <span className="sr-only sm:not-sr-only">{item.label}</span>
           </button>
         ))}
       </nav>
 
       {/* Backend health pill */}
-      <div className="border-t border-slate-800 px-4 py-3">
-        <div className="flex items-center gap-2">
+      <div className="border-t border-slate-800 py-3 sm:px-4">
+        <div className="flex items-center justify-center gap-2 sm:justify-start" title={`Backend ${backendStatus}`}>
           <span className={clsx('h-2 w-2 rounded-full', statusColor)} />
-          <span className="text-xs text-slate-500 capitalize">
+          <span className="sr-only text-xs capitalize text-slate-500 sm:not-sr-only">
             Backend {backendStatus}
           </span>
         </div>
-        <p className="mt-0.5 text-[10px] text-slate-600">FastAPI · port 8000</p>
+        <p className="mt-0.5 hidden text-[10px] text-slate-600 sm:block">FastAPI · port 8000</p>
       </div>
     </aside>
   );

@@ -1,0 +1,94 @@
+{
+  "data_provenance": "synthetic_only",
+  "scientific_validation": false,
+  "independent_real_validation": false,
+  "public_inference_eligible": false,
+  "mode": "full",
+  "seed": 42,
+  "threads": 4,
+  "noise_std": 0.015,
+  "max_epochs": 10,
+  "epochs": 10,
+  "device": "cpu",
+  "batch_size": 8,
+  "num_workers": 0,
+  "interop_threads": 1,
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "weight_decay": 0.0001,
+  "gradient_clip_norm": 1.0,
+  "loss": "cross_entropy",
+  "generator": "smooth spectra with a spatially coherent elliptical stress field v1",
+  "preprocessing": "none",
+  "scene_shape_hwc": [
+    32,
+    32,
+    204
+  ],
+  "patch_size": 8,
+  "patch_stride": 8,
+  "patch_label_policy": "Strict majority of stress pixels; ties are simulated_normal.",
+  "mixed_patch_interpretation": "One label summarizes all 64 pixels. Ties are retained.",
+  "checkpoint_selection": "Highest validation macro F1; earliest epoch wins exact ties.",
+  "class_order": [
+    "simulated_normal",
+    "simulated_stress"
+  ],
+  "transformer_projection_grid": [
+    17,
+    2,
+    2
+  ],
+  "architectures": {
+    "cnn3d": {
+      "in_channels": 1,
+      "spectral_bands": 204,
+      "num_classes": 2,
+      "embedding_dim": 16,
+      "base_channels": 4,
+      "dropout": 0.25
+    },
+    "vit": {
+      "spectral_bands": 204,
+      "num_classes": 2,
+      "embedding_dim": 16,
+      "depth": 1,
+      "num_heads": 2,
+      "mlp_dim": 32,
+      "patch_spectral": 12,
+      "patch_height": 4,
+      "patch_width": 4,
+      "dropout": 0.1
+    },
+    "hybrid": {
+      "cnn": {
+        "in_channels": 1,
+        "spectral_bands": 204,
+        "num_classes": 2,
+        "embedding_dim": 16,
+        "base_channels": 4,
+        "dropout": 0.25
+      },
+      "transformer": {
+        "spectral_bands": 204,
+        "num_classes": 2,
+        "embedding_dim": 16,
+        "depth": 1,
+        "num_heads": 2,
+        "mlp_dim": 32,
+        "patch_spectral": 12,
+        "patch_height": 4,
+        "patch_width": 4,
+        "dropout": 0.1
+      },
+      "fusion_dim": 16,
+      "num_classes": 2,
+      "dropout": 0.25
+    }
+  },
+  "software": {
+    "python": "3.14.6",
+    "torch": "2.15.0+cpu",
+    "numpy": "2.5.4"
+  }
+}

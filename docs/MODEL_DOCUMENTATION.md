@@ -46,9 +46,15 @@ This helper is isolated software; it is **not wired end-to-end to the public API
 
 The state `evaluated_on_real_data` alone does not establish public eligibility. Nine current configurations have exploratory real-data evaluation but no public eligibility. Before a model could be eligible, the project would need source-verified labels, calibration and biological identity; plant-level/duplicate-aware splits; preprocessing fit only on training data; a pinned compatible artifact and trusted checksum; independent real-data evaluation and metrics; an explicit class mapping; and complete public inference serialization with operational safeguards.
 
-No accuracy, precision, recall, F1, AUC, disease probability, or prediction outcome from synthetic smoke tests should be presented as real model performance. There is no disease segmentation model or temporal forecasting model.
+Synthetic metrics describe the generated evidence. Independently validated real spatial disease classification, segmentation and three-week forecasting remain unavailable.
 
 
 ## Current VINIoT model families and evidence
 
 Seven fitted classical configurations (dummy, baseline/optimized LR, RF, RBF SVM) and two fitted spectral neural models (MLP 7,139 parameters; CNN 755) support restricted replay. Final models are `trained_not_validated`; evaluation records are separate. See [methodology](phase_f6_11_spectral_neural_models.md), [comparison](phase_f6_11_neural_evaluation_results.md) and [integration](phase_f6_11_neural_inference_integration.md). The spatial 3D-CNN/ViT/hybrid remain synthetic-only. Public inference remains unavailable.
+
+## F7 synthetic demonstrations
+
+The compact 3D-CNN, ViT and hybrid trained on the same 204-band generated scene partitions. The best validation macro-F1 checkpoint for each architecture was evaluated on four held-out scenes. Test macro F1 was 94.10% for the 3D-CNN, 42.86% for the ViT and majority baseline, and 93.88% for the hybrid. The separate scene map displays 16 non-overlapping patch predictions. The API serves pinned metrics and PNG evidence without executing checkpoints. [Spatial experiment](phase_f7_4_synthetic_spatial_experiment.md)
+
+The temporal trend fits five generated scene fractions through day 28 and evaluates three later observations from the same simulated sequence. The fitted line and day-28 persistence baseline supply scalar projections. Historical masks come from the simulator and describe the historical state of that scene. [Synthetic sequence](phase_f7_7_synthetic_temporal_sequence.md) · [Temporal evaluation](phase_f7_8_temporal_projection_experiment.md)

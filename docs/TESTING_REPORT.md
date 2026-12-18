@@ -126,3 +126,9 @@ were not verified by this checkpoint.
 These results establish software reproducibility within
 the tested environment, not independent scientific
 disease validation.
+
+## F7.10 integrated verification
+
+The maintained Windows workspace passed 905 tests in 144.41 s, with four symlink-privilege skips and zero failures. The two warnings came from Starlette's TestClient HTTP client deprecation and the deliberate duplicate ZIP-entry fixture. TypeScript and Vite passed in the maintained workspace. The build took 44.47 s and retained the large-chunk advisory.
+
+The 91-path isolated snapshot passed 108 focused tests in 27.17 s and 892 full-suite tests in 107.23 s, with zero failures. The full run skipped four Windows symlink tests and 13 explicit original-data prerequisites. The existing Python environment was reused. A clean offline `npm ci` and TypeScript check passed. After a temporary-path access error with Vite's default config loader, the isolated production build passed with `--configLoader runner` in 14.00 s. [F7.10 integrated verification](phase_f7_10_integrated_verification.md)

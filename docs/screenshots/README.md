@@ -44,3 +44,7 @@ No screenshot contains fabricated disease predictions or edited analytical resul
 ## F6.11 evidence inventory
 
 Local `outputs/` contains `verification_spectral_mlp_evaluation.png`, `verification_spectral_mlp_seed123.png`, `verification_spectral_cnn1d_evaluation.png`, `verification_spectral_cnn1d_seed2026.png`, `verification_neural_classical_compatibility.png`, `verification_neural_mlp_prediction.png`, `verification_neural_cnn1d_prediction.png`, `verification_neural_compatibility_lr.png`, `verification_neural_compatibility_svm.png`, `verification_neural_compatibility_dummy.png`, `verification_neural_prediction_provenance.png`, and `verification_neural_prediction_disabled.png`. Presence and nonzero sizes were reported; visual content has not been independently reviewed. These are proposed evidence, not proof of every interaction. Historical screenshots above remain historical.
+
+## Reviewed F7 captures
+
+F7.10 visually inspected and decoded the six spatial, six temporal and one GIS anomaly-area capture in `outputs/`. All measure 1440 × 1040. The spatial and temporal captures display their synthetic experiment limitations. The GIS capture labels the synthetic raster-derived area and states that it describes spectral anomalies. The images show no visible credentials, secrets, or personal information. [Exact filenames, sizes and review results](../phase_f7_10_integrated_verification.md#artifact-and-screenshot-inventory)

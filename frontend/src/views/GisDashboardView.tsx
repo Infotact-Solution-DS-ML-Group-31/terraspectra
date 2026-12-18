@@ -5,6 +5,7 @@ import { Card } from '../components/Card';
 import { ErrorBanner } from '../components/ErrorBanner';
 import { LoadingState } from '../components/LoadingState';
 import { api } from '../api/client';
+import { GeospatialAnomalyArea } from './GeospatialAnomalyArea';
 
 interface RasterSummary {
   raster_id: string;
@@ -198,6 +199,10 @@ export function GisDashboardView() {
       <div>
         <h1 className="text-2xl font-bold text-slate-100">GIS & Geospatial Analytics</h1>
         <p className="mt-1 text-sm text-slate-400">Georeferenced raster preview and exploratory spatial analysis</p>
+        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-cyan-300 underline underline-offset-4">
+          <a href="#spatial-intelligence">Spatial Intelligence</a>
+          <a href="#temporal-intelligence">Temporal Intelligence</a>
+        </div>
       </div>
       {error && <ErrorBanner message={error} />}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[320px_1fr]">
@@ -269,15 +274,18 @@ export function GisDashboardView() {
           {anomaly && <button type="button" onClick={() => void exportAnomaly()}
             className="w-full rounded border border-amber-800 px-3 py-2 text-xs text-amber-200">Export anomaly score GeoTIFF</button>}
         </Card>
-        <Card className="relative h-[520px] overflow-hidden p-0">
-          {loading ? <LoadingState message="Loading geospatial data..." /> : (
-            <DeckGL viewState={viewState} onViewStateChange={(event) => setViewState(event.viewState)}
-              controller={true} layers={layers as any}
-              onHover={(info) => setCoordinate(info.coordinate ? `${info.coordinate[1].toFixed(6)}, ${info.coordinate[0].toFixed(6)}` : '')}
-              style={{ position: 'relative', width: '100%', height: '100%' }} />
-          )}
-          {coordinate && <div className="absolute bottom-2 left-2 rounded bg-slate-950/80 px-2 py-1 text-xs text-slate-300">{coordinate}</div>}
-        </Card>
+        <div className="min-w-0 space-y-4">
+          <Card className="relative h-[520px] overflow-hidden p-0">
+            {loading ? <LoadingState message="Loading geospatial data..." /> : (
+              <DeckGL viewState={viewState} onViewStateChange={(event) => setViewState(event.viewState)}
+                controller={true} layers={layers as any}
+                onHover={(info) => setCoordinate(info.coordinate ? `${info.coordinate[1].toFixed(6)}, ${info.coordinate[0].toFixed(6)}` : '')}
+                style={{ position: 'relative', width: '100%', height: '100%' }} />
+            )}
+            {coordinate && <div className="absolute bottom-2 left-2 rounded bg-slate-950/80 px-2 py-1 text-xs text-slate-300">{coordinate}</div>}
+          </Card>
+          <GeospatialAnomalyArea key={rasterId} rasterId={rasterId} />
+        </div>
       </div>
       <Card>
         <p className="text-sm font-medium text-amber-300">Scientific limitations</p>

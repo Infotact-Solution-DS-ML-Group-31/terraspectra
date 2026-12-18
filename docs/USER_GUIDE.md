@@ -42,15 +42,23 @@ Choose a supported `.npz`, `.mat`, `.h5`, `.hdf5`, `.tif`, or `.tiff` file. Uplo
 
 ### Model Explorer
 
-Lists model families and their actual registry availability. The classical entries are untrained/unavailable; deep-learning entries are synthetic software smoke-test only. The registry currently contains zero publicly eligible real trained models.
+Lists the registry entries, exploratory VINIoT mean-spectrum evaluations, and artifact and eligibility status. The registry contains zero publicly eligible models.
 
 ### Disease Prediction
 
-Intentionally displays **Prediction unavailable** and disables the action. The public route returns HTTP 503 when no eligible model exists. Installing PyTorch or uploading a cube does not enable disease prediction.
+Public disease inference is disabled. With restricted VINIoT replay explicitly enabled on the backend, choose a verified fitted model and a saved training specimen, acknowledge the research-only scope, and run the replay. [Restricted replay setup](INSTALLATION_GUIDE.md#f611-experimental-replay-and-verification)
+
+### Spatial Intelligence
+
+Open **Spatial Intelligence** or `/#spatial-intelligence` to compare the three synthetic spatial models and the majority baseline. Select a model for its confusion matrix and training history. Switch the 4 × 4 patch map between classes and stress scores, and inspect a patch with focus or selection. The map uses scene-relative coordinates. [Spatial view record](phase_f7_6_spatial_frontend_integration.md)
+
+### Temporal Intelligence
+
+Open **Temporal Intelligence** or `/#temporal-intelligence`. Use the timeline slider, arrow keys or previous and next buttons to select a historical simulation day. The view shows the generated mask, pixel counts, scene coverage and 204-band spectra. Scroll to the day-28 projection and evaluate the 7-, 14- and 21-day horizons against persistence and the held-out observations. The projected value represents a simulated stress fraction. [Temporal and GIS guide](phase_f7_9_temporal_frontend_gis_integration.md)
 
 ### GIS Dashboard
 
-Displays a GeoTIFF preview, raster metadata, optional GeoJSON boundary, geometry area values, and an exploratory anomaly layer. Real greenhouse cubes are not georeferenced field rasters.
+Displays a GeoTIFF preview, raster metadata, optional GeoJSON boundary and exploratory anomaly overlay. The **Spectral anomaly area** panel uses the selected raster and threshold to report valid and selected pixel counts and planar grid area. This area follows the raster's supported projected CRS. The synthetic historical scene has no geographic area.
 
 ## Synthetic GIS demonstration workflow
 
@@ -67,4 +75,4 @@ Displays a GeoTIFF preview, raster metadata, optional GeoJSON boundary, geometry
 8. Choose **Run exploratory anomaly** to calculate `1 - abs(cosine_similarity)` against the component-wise median valid reference. Scores are not disease evidence or probabilities.
 9. **Export selected band** and, after anomaly analysis, **Export anomaly score GeoTIFF**. The application requests a backend-generated file and download.
 
-The workflow's upload, sliders, demo boundary/area, and anomaly action were exercised in browser automation. Visual raster/boundary alignment, small-viewport layout, and browser-side file saving were not conclusively verified. The exports themselves were independently reopened and checked with Rasterio; see [Testing report](TESTING_REPORT.md). Do not treat an HTTP success response alone as proof that a browser saved a file.
+The workflow's upload, sliders, demo boundary area, and anomaly action were exercised in browser automation. F7.9 also verified the threshold area panel and narrow GIS layouts. The earlier verification remained limited for detailed raster/boundary alignment and browser-side file saving. Rasterio independently verified the exported files. [Testing report](TESTING_REPORT.md)

@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 /**
  * Centralized API client for TerraSpectra backend.
  * Uses VITE_API_BASE_URL env variable (defaults to http://127.0.0.1:8000).
@@ -27,24 +29,71 @@ import type {
   ExperimentalSpecimenSummary,
   ExperimentalPredictRequest,
   ExperimentalPredictionResult,
+  GeospatialAnomalyArea,
 } from '../types/api';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const BASE_URL: string = ((import.meta as any).env?.VITE_API_BASE_URL as string | undefined) ?? 'http://127.0.0.1:8000';
+import type {
+  SpatialDemoEvaluation, SpatialDemoMap, SpatialDemoRequestOptions, SpatialDemoStatus,
+} from '../types/spatialDemo';
+import type { TemporalEvaluation, TemporalObservation, TemporalProjection, TemporalStatus, TemporalTimeline } from '../types/temporalDemo';
 
-async function apiFetch<T>(path: string): Promise<T> {
+const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8000';
+const SPATIAL_DEMO_PATH = '/api/spatial-demo';
+const TEMPORAL_DEMO_PATH = '/api/temporal-demo';
+export const SPATIAL_DEMO_IMAGE_PATH = `${SPATIAL_DEMO_PATH}/prediction-map/image`;
+
+export class ApiError extends Error {
+  constructor(readonly status: number, readonly body: string) {
+    super(`API ${status}: ${body}`);
+  }
+}
+
+async function apiRequest(path: string, accept: string, signal?: AbortSignal): Promise<Response> {
   const response = await fetch(`${BASE_URL}${path}`, {
-    headers: { Accept: 'application/json' },
+    headers: { Accept: accept },
     credentials: 'include',
+    signal,
   });
   if (!response.ok) {
-    const text = await response.text().catch(() => 'Unknown error');
-    throw new Error(`API ${response.status}: ${text}`);
+    const body = await response.text().catch(() => 'Unknown error');
+    throw new ApiError(response.status, body);
   }
+  return response;
+}
+
+async function apiFetch<T>(path: string, signal?: AbortSignal): Promise<T> {
+  const response = await apiRequest(path, 'application/json', signal);
   return response.json() as Promise<T>;
 }
 
 export const api = {
+  getTemporalStatus: (signal?: AbortSignal): Promise<TemporalStatus> => apiFetch(`${TEMPORAL_DEMO_PATH}/status`, signal),
+
+  getTemporalTimeline: (signal?: AbortSignal): Promise<TemporalTimeline> => apiFetch(`${TEMPORAL_DEMO_PATH}/timeline`, signal),
+
+  getTemporalObservation: (day: number, signal?: AbortSignal): Promise<TemporalObservation> =>
+    apiFetch(`${TEMPORAL_DEMO_PATH}/observations/${day}`, signal),
+
+  getTemporalProjection: (signal?: AbortSignal): Promise<TemporalProjection> => apiFetch(`${TEMPORAL_DEMO_PATH}/projection`, signal),
+
+  getTemporalEvaluation: (signal?: AbortSignal): Promise<TemporalEvaluation> => apiFetch(`${TEMPORAL_DEMO_PATH}/evaluation`, signal),
+
+  getGeospatialAnomalyArea: (rasterId: string, threshold: number, signal?: AbortSignal): Promise<GeospatialAnomalyArea> =>
+    apiFetch(`/api/geospatial/rasters/${encodeURIComponent(rasterId)}/anomaly-area?threshold=${threshold}`, signal),
+
+  getSpatialDemoStatus: ({ signal }: SpatialDemoRequestOptions = {}): Promise<SpatialDemoStatus> =>
+    apiFetch(`${SPATIAL_DEMO_PATH}/status`, signal),
+
+  getSpatialDemoEvaluation: ({ signal }: SpatialDemoRequestOptions = {}): Promise<SpatialDemoEvaluation> =>
+    apiFetch(`${SPATIAL_DEMO_PATH}/evaluation`, signal),
+
+  getSpatialDemoMap: ({ signal }: SpatialDemoRequestOptions = {}): Promise<SpatialDemoMap> =>
+    apiFetch(`${SPATIAL_DEMO_PATH}/prediction-map`, signal),
+
+  getSpatialDemoImage: async ({ signal }: SpatialDemoRequestOptions = {}): Promise<Blob> => {
+    const response = await apiRequest(SPATIAL_DEMO_IMAGE_PATH, 'image/png', signal);
+    return response.blob();
+  },
 
   getExperimentalDatasetStatus: (): Promise<ExperimentalDatasetStatus> =>
     apiFetch('/api/experimental/viniot/status'),

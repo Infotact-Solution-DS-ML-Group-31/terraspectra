@@ -1,0 +1,354 @@
+{
+  "data_provenance": "synthetic_only",
+  "scientific_validation": false,
+  "independent_real_validation": false,
+  "public_inference_eligible": false,
+  "partitions": {
+    "train": {
+      "scene_count": 12,
+      "scenes": [
+        {
+          "scene_id": "full-train-01",
+          "generator_seed": 10856316263473710281,
+          "cube_sha256": "215460f296ff0e462c7a7828c2e33a7b799323340e6e6a2c4cb24b7dd6c4705a",
+          "stress_mask_sha256": "2068566ddb5cae63c1adf2adb5577992444b2618972c58199ed2da0245f474bc",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 11,
+            "simulated_stress": 5
+          },
+          "mixed_patch_count": 10,
+          "tie_patch_count": 0,
+          "excluded_patch_count": 0
+        },
+        {
+          "scene_id": "full-train-02",
+          "generator_seed": 10218607510287963430,
+          "cube_sha256": "5db21db669865aed377f3d89f7293ce8ba4d539f888b4ca89dc4e56452b61f6d",
+          "stress_mask_sha256": "edf29b06809a5095488905fce65536d6947bcb8000323a64aa7ba3631f493564",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 9,
+            "simulated_stress": 7
+          },
+          "mixed_patch_count": 12,
+          "tie_patch_count": 0,
+          "excluded_patch_count": 0
+        },
+        {
+          "scene_id": "full-train-03",
+          "generator_seed": 6658909928403305310,
+          "cube_sha256": "750c669ee3c0445e059d31aca8371e76f0fefa2a291ff185597187b5935fbd04",
+          "stress_mask_sha256": "5623a65b4c4e970f60214455e7262935c357aa53428e0c184d02fa9ac1c5be12",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 12,
+            "simulated_stress": 4
+          },
+          "mixed_patch_count": 7,
+          "tie_patch_count": 1,
+          "excluded_patch_count": 0
+        },
+        {
+          "scene_id": "full-train-04",
+          "generator_seed": 3349046926722398247,
+          "cube_sha256": "eb984eb0cbfcfa4d245f7845ec5cbeff38ebfb2ea18924d5c2c932356c5bdf56",
+          "stress_mask_sha256": "ba3111e7d4d1a42c338fe07e71a15d439f528d0f842f7b116c6138bd03435827",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 13,
+            "simulated_stress": 3
+          },
+          "mixed_patch_count": 8,
+          "tie_patch_count": 0,
+          "excluded_patch_count": 0
+        },
+        {
+          "scene_id": "full-train-05",
+          "generator_seed": 2724112151029882849,
+          "cube_sha256": "bd2fb981eba541c2ddd68f059718635ab3031d7c8f18d46863043acf27557310",
+          "stress_mask_sha256": "3c7ad416ae69ee40e448ab45f97c6558cfd3155c6607e27e69785c6a3ba64893",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 13,
+            "simulated_stress": 3
+          },
+          "mixed_patch_count": 7,
+          "tie_patch_count": 1,
+          "excluded_patch_count": 0
+        },
+        {
+          "scene_id": "full-train-06",
+          "generator_seed": 13821305034839819905,
+          "cube_sha256": "966e7ae2bb169164d3f39a9360ff4d66625913477d34c2567a456bc8a74dff49",
+          "stress_mask_sha256": "39ddeb142672cae34c8ad56660b4550a9fa127769a7f907d7b8ff6e663b3089e",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 8,
+            "simulated_stress": 8
+          },
+          "mixed_patch_count": 9,
+          "tie_patch_count": 1,
+          "excluded_patch_count": 0
+        },
+        {
+          "scene_id": "full-train-07",
+          "generator_seed": 6394771424426226160,
+          "cube_sha256": "42ea5b77171eba29202f286f19d3edee816a9cc3f2329d4e919bc1a9fd9653fd",
+          "stress_mask_sha256": "be9eef4058b15bf420b1a728ca1c3ab2ae0abbf261be9b4c5e74d4ce81e36ea1",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 10,
+            "simulated_stress": 6
+          },
+          "mixed_patch_count": 9,
+          "tie_patch_count": 0,
+          "excluded_patch_count": 0
+        },
+        {
+          "scene_id": "full-train-08",
+          "generator_seed": 8381928273713664088,
+          "cube_sha256": "ec873650a3e6a5f9d3c7980b1c070ea20ce86afdd5ff7cb91d5d0f35a18f1216",
+          "stress_mask_sha256": "971eb9f4952b0a8f8cc172f25f91bb75ee5c845464a85eb5d922900a865c3e39",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 12,
+            "simulated_stress": 4
+          },
+          "mixed_patch_count": 8,
+          "tie_patch_count": 0,
+          "excluded_patch_count": 0
+        },
+        {
+          "scene_id": "full-train-09",
+          "generator_seed": 14374270782770038298,
+          "cube_sha256": "7e1fa43146bd0b4784ac5db0116944037c5082f12c841aef7760eee6caa732d3",
+          "stress_mask_sha256": "d551740fbfe3083d42324dbe1332947943bbfade7bea8c9f27f5ab734e73d1d3",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 10,
+            "simulated_stress": 6
+          },
+          "mixed_patch_count": 7,
+          "tie_patch_count": 0,
+          "excluded_patch_count": 0
+        },
+        {
+          "scene_id": "full-train-10",
+          "generator_seed": 12354912354603840081,
+          "cube_sha256": "ab28e25ade157e6c0c0045e4d0ab84008c2b8a7d87c83b19bf0465036fb78409",
+          "stress_mask_sha256": "c518f13acdf553baad3356522c069a7f7f5f70a4fc670ef232ecb03fa2f0392d",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 10,
+            "simulated_stress": 6
+          },
+          "mixed_patch_count": 9,
+          "tie_patch_count": 0,
+          "excluded_patch_count": 0
+        },
+        {
+          "scene_id": "full-train-11",
+          "generator_seed": 1517201654786543843,
+          "cube_sha256": "3d4d196b2740a21efe62049c5f985a84b05e0729c323878cf6daf9d0372420db",
+          "stress_mask_sha256": "a09a66e3fb1ee259b665295afe0da529163a2778515056dc1e0dd3ab2b6e79ae",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 12,
+            "simulated_stress": 4
+          },
+          "mixed_patch_count": 7,
+          "tie_patch_count": 0,
+          "excluded_patch_count": 0
+        },
+        {
+          "scene_id": "full-train-12",
+          "generator_seed": 3013765332842902632,
+          "cube_sha256": "5713bbf832e9d1566398f5ec990ae2ba33da578b797f078dfbe1e18ed04b0ae4",
+          "stress_mask_sha256": "b744dafa31a220f3f05cfecb9d358d4ae4ad21fe3649dfbde94fc73bd7929309",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 12,
+            "simulated_stress": 4
+          },
+          "mixed_patch_count": 7,
+          "tie_patch_count": 0,
+          "excluded_patch_count": 0
+        }
+      ],
+      "patch_count": 192,
+      "class_counts": {
+        "simulated_normal": 132,
+        "simulated_stress": 60
+      },
+      "mixed_patch_count": 100,
+      "tie_patch_count": 3,
+      "excluded_patch_count": 0
+    },
+    "validation": {
+      "scene_count": 4,
+      "scenes": [
+        {
+          "scene_id": "full-validation-01",
+          "generator_seed": 6359352876902104282,
+          "cube_sha256": "48a411ca12001dc39d367f9d03ed4ad39de9c8a5b1962e5b0a8024e6c68b577f",
+          "stress_mask_sha256": "9611d59dc58cc007430155dbadee6bf1202de2fae10e7fd976b9de05ee862150",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 12,
+            "simulated_stress": 4
+          },
+          "mixed_patch_count": 6,
+          "tie_patch_count": 0,
+          "excluded_patch_count": 0
+        },
+        {
+          "scene_id": "full-validation-02",
+          "generator_seed": 14961569940498410570,
+          "cube_sha256": "c484fde372b1bc861252c6707aee62bd5f86af60a80fdf49a2355adf9ac611d0",
+          "stress_mask_sha256": "1cf753ab4ef4a8128fbde1377a82e0fd1134a2027352082c1bb7529b744e9b02",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 9,
+            "simulated_stress": 7
+          },
+          "mixed_patch_count": 10,
+          "tie_patch_count": 0,
+          "excluded_patch_count": 0
+        },
+        {
+          "scene_id": "full-validation-03",
+          "generator_seed": 12527810976140848785,
+          "cube_sha256": "88b620ba61b1158b906435c4e907da1146b1614e6ae34a334f9de9435a1e115d",
+          "stress_mask_sha256": "2e315c902d8dbe85eca292178b282b3e2d0abf9c6c91b6b686675d67f6eeeb00",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 12,
+            "simulated_stress": 4
+          },
+          "mixed_patch_count": 8,
+          "tie_patch_count": 0,
+          "excluded_patch_count": 0
+        },
+        {
+          "scene_id": "full-validation-04",
+          "generator_seed": 1267613562876269451,
+          "cube_sha256": "bdf1086e334eb872853390510a44d6a1e92cf1307f18c0ea284fad6ae92b152c",
+          "stress_mask_sha256": "2e35550218b89425bd9c9bc62a6dee05d55f6731d8c6ac11e9b157c9beae0fe6",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 12,
+            "simulated_stress": 4
+          },
+          "mixed_patch_count": 8,
+          "tie_patch_count": 1,
+          "excluded_patch_count": 0
+        }
+      ],
+      "patch_count": 64,
+      "class_counts": {
+        "simulated_normal": 45,
+        "simulated_stress": 19
+      },
+      "mixed_patch_count": 32,
+      "tie_patch_count": 1,
+      "excluded_patch_count": 0
+    },
+    "test": {
+      "scene_count": 4,
+      "scenes": [
+        {
+          "scene_id": "full-test-01",
+          "generator_seed": 17689709125747034249,
+          "cube_sha256": "c3b6e06eb871642631cf2fb9eb3c042b9ee247e76dbd67ca2b2501f246785c50",
+          "stress_mask_sha256": "318e337f10107220ac26015f8fedf09be9f509b108d2888d927982d98d8d2603",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 13,
+            "simulated_stress": 3
+          },
+          "mixed_patch_count": 7,
+          "tie_patch_count": 0,
+          "excluded_patch_count": 0
+        },
+        {
+          "scene_id": "full-test-02",
+          "generator_seed": 10544468721585929685,
+          "cube_sha256": "f4c475113f49b5479a0d07ae42fc5c00d7623fe61c21371e0c2a28623d3836de",
+          "stress_mask_sha256": "22260c9a45a4f513e70a725aa0595c8983b758f158b5441e213a46c0d6d2fa8b",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 12,
+            "simulated_stress": 4
+          },
+          "mixed_patch_count": 10,
+          "tie_patch_count": 0,
+          "excluded_patch_count": 0
+        },
+        {
+          "scene_id": "full-test-03",
+          "generator_seed": 3190732209013239005,
+          "cube_sha256": "35a709d9c880f3c79a2c54b89b962b72bf64a8c3054c149a084b32db25f7bf35",
+          "stress_mask_sha256": "4f1402619a54fb8690475ac11bed67bda62d17b0c00ff701061666ca591041aa",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 12,
+            "simulated_stress": 4
+          },
+          "mixed_patch_count": 8,
+          "tie_patch_count": 0,
+          "excluded_patch_count": 0
+        },
+        {
+          "scene_id": "full-test-04",
+          "generator_seed": 14555307133878700546,
+          "cube_sha256": "a3025c370fd94e1ccb1d0e191b132faff7f18e3a5ca48041e59b5c8c78362d0f",
+          "stress_mask_sha256": "171c853ecd045449e5ea27274a1c7af6d6d34e368eb857863e71b65db61367d7",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 11,
+            "simulated_stress": 5
+          },
+          "mixed_patch_count": 7,
+          "tie_patch_count": 0,
+          "excluded_patch_count": 0
+        }
+      ],
+      "patch_count": 64,
+      "class_counts": {
+        "simulated_normal": 48,
+        "simulated_stress": 16
+      },
+      "mixed_patch_count": 32,
+      "tie_patch_count": 0,
+      "excluded_patch_count": 0
+    },
+    "visualization": {
+      "scene_count": 1,
+      "scenes": [
+        {
+          "scene_id": "full-visualization-01",
+          "generator_seed": 5733221785059196228,
+          "cube_sha256": "98129d3e526378010fb1c3abe3a97f8d8a3bd781a7ae775adc5b8603f286e311",
+          "stress_mask_sha256": "5e9a2210271a87d2f476a6df9ecd1fb54b4da76d533d1c06f08036706dfb7bb1",
+          "patch_count": 16,
+          "class_counts": {
+            "simulated_normal": 10,
+            "simulated_stress": 6
+          },
+          "mixed_patch_count": 11,
+          "tie_patch_count": 0,
+          "excluded_patch_count": 0
+        }
+      ],
+      "patch_count": 16,
+      "class_counts": {
+        "simulated_normal": 10,
+        "simulated_stress": 6
+      },
+      "mixed_patch_count": 11,
+      "tie_patch_count": 0,
+      "excluded_patch_count": 0
+    }
+  }
+}
