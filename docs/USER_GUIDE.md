@@ -10,11 +10,11 @@ This dashboard presents exploratory analysis, not validated disease predictions.
 
 ### Overview
 
-Summarizes the project, local dataset availability, metadata, research phase status, and data-readiness limitations. Treat displayed catalog counts as metadata counts, not counts of local usable hyperspectral cubes or independent training samples.
+Summarizes the project, local dataset availability, metadata, research phase status, and data-readiness limitations. Catalog counts describe metadata records. On a narrow screen, focus the Dataset Composition table region and use the arrow keys or scroll horizontally to reach every column.
 
 ### Dataset Explorer
 
-Select a catalog image to inspect acquisition metadata and a false-color preview. It requires the corresponding local cube/preview and metadata. The 2436, 2973, and 3079 images are three separate *B. pseudocinerea* observations; they are not time points of one plant. Image 2436 alone has a verified wavelength axis; 2973 and 3079 are band-indexed.
+Select a catalog image to inspect acquisition metadata and a false-color preview. The corresponding local cube, preview and metadata are prerequisites. The 2436, 2973 and 3079 images are separate *B. pseudocinerea* observations. Image 2436 has a verified wavelength axis. Images 2973 and 3079 use band indices. Changing cubes supersedes the prior request for acquisition metadata, spectral profiles or quality measurements.
 
 ### Spectral Analytics
 
@@ -22,7 +22,7 @@ Select a cube to inspect whole-cube mean/median band profiles and available dist
 
 ### ROI Comparison
 
-Shows the three manually annotated image-3079 stem regions: visible necrotic lesion, visually unaffected adjacent stem, and preserved comparison stem. It compares band-wise profiles and divergence. The visual regions are not laboratory-confirmed labels or segmentation ground truth; adjacent tissue is not proven healthy.
+Shows three manually annotated image-3079 stem regions. Use the pairing buttons to compare the visible necrotic lesion, visually unaffected adjacent stem and preserved comparison stem. Each pairing shows its own divergence metrics and ranked bands. The regions are visual annotations with no laboratory-confirmed labels or validated segmentation ground truth.
 
 ### PCA Analysis
 
@@ -38,7 +38,7 @@ Select a local cube to view counts of NaN/Inf values, values above 1, affected b
 
 ### Dataset Upload
 
-Choose a supported `.npz`, `.mat`, `.h5`, `.hdf5`, `.tif`, or `.tiff` file. Upload responses receive a server-generated ID; metadata access triggers validation. The interface displays validated file metadata. Uploads are temporary, have size/quota limits and a 24-hour retention policy, and are not added to a persistent dataset catalog. Uploading data does not make it model-eligible or assign labels.
+Use Dataset Upload for `.npz`, `.mat`, `.h5` or `.hdf5` files and GIS Dashboard for `.tif` or `.tiff` rasters. Uploads receive a server-generated ID. Metadata access triggers validation. Temporary uploads have size and quota limits and a 24-hour retention policy. The workflow reports file metadata and leaves dataset cataloging and label assignment to separate processes.
 
 ### Model Explorer
 
@@ -58,7 +58,7 @@ Open **Temporal Intelligence** or `/#temporal-intelligence`. Use the timeline sl
 
 ### GIS Dashboard
 
-Displays a GeoTIFF preview, raster metadata, optional GeoJSON boundary and exploratory anomaly overlay. The **Spectral anomaly area** panel uses the selected raster and threshold to report valid and selected pixel counts and planar grid area. This area follows the raster's supported projected CRS. The synthetic historical scene has no geographic area.
+Open GIS Dashboard or `/#gis-dashboard` for GeoTIFF preview and metadata, an optional GeoJSON boundary and the exploratory anomaly overlay. The **Spectral anomaly area** panel reports counts and planar area on the selected supported projected grid. If a raster is busy when you delete it, wait for the current operation to finish and retry. The upload remains selected and available after the conflict.
 
 ## Synthetic GIS demonstration workflow
 
@@ -75,4 +75,4 @@ Displays a GeoTIFF preview, raster metadata, optional GeoJSON boundary and explo
 8. Choose **Run exploratory anomaly** to calculate `1 - abs(cosine_similarity)` against the component-wise median valid reference. Scores are not disease evidence or probabilities.
 9. **Export selected band** and, after anomaly analysis, **Export anomaly score GeoTIFF**. The application requests a backend-generated file and download.
 
-The workflow's upload, sliders, demo boundary area, and anomaly action were exercised in browser automation. F7.9 also verified the threshold area panel and narrow GIS layouts. The earlier verification remained limited for detailed raster/boundary alignment and browser-side file saving. Rasterio independently verified the exported files. [Testing report](TESTING_REPORT.md)
+F8.5 exercised upload, sliders, synthetic boundary placement, anomaly and threshold controls, and both browser downloads. Rasterio reopened the downloaded files and verified their pixels, CRS, transform and nodata. [Browser verification](phase_f8_5_end_to_end_browser_verification.md)

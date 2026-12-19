@@ -48,3 +48,22 @@ Local `outputs/` contains `verification_spectral_mlp_evaluation.png`, `verificat
 ## Reviewed F7 captures
 
 F7.10 visually inspected and decoded the six spatial, six temporal and one GIS anomaly-area capture in `outputs/`. All measure 1440 × 1040. The spatial and temporal captures display their synthetic experiment limitations. The GIS capture labels the synthetic raster-derived area and states that it describes spectral anomalies. The images show no visible credentials, secrets, or personal information. [Exact filenames, sizes and review results](../phase_f7_10_integrated_verification.md#artifact-and-screenshot-inventory)
+
+## Reviewed F8 captures
+
+The F8 inventory comprises two Overview table checks from F8.3 and eight production browser captures from F8.5. The spatial/temporal shots show synthetic notices. The GIS shot shows the disposable test raster and exploratory overlay. The VINIoT shot identifies a saved research specimen and displays the uncalibrated-probability and training-specimen notices.
+
+| Capture | Resolution | Scope |
+| --- | --- | --- |
+| [Overview 320](../../outputs/verification_overview_responsive_320.png) | 320 × 820 | Focused table scrolled right |
+| [Overview 390](../../outputs/verification_overview_responsive_390.png) | 390 × 820 | Focused table at left |
+| [Overview](../../outputs/verification_final_overview.png) | 1440 × 900 | Data summary and all table columns |
+| [Model Explorer](../../outputs/verification_final_model_explorer.png) | 1440 × 900 | Nested evaluation record and public eligibility |
+| [VINIoT replay](../../outputs/verification_final_experimental_prediction.png) | 1440 × 900 | Restricted MLP saved-specimen replay |
+| [GIS Dashboard](../../outputs/verification_final_gis_dashboard.png) | 1440 × 900 | Raster, boundary, overlay and anomaly controls |
+| [Spatial Intelligence](../../outputs/verification_final_spatial_intelligence.png) | 1440 × 900 | Generated experiment, partition counts and model comparison |
+| [Temporal Intelligence](../../outputs/verification_final_temporal_intelligence.png) | 1440 × 900 | Day-28 origin, scalar projection and held-out errors |
+| [Mobile Overview](../../outputs/verification_final_mobile_overview.png) | 320 × 820 | Scrollable right columns |
+| [Mobile Temporal Intelligence](../../outputs/verification_final_mobile_temporal.png) | 390 × 820 | Sticky notice, timeline and historical mask |
+
+[F8.5 browser verification](../phase_f8_5_end_to_end_browser_verification.md#screenshot-inventory) · [F8.6 release review](../phase_f8_6_final_release_verification.md)

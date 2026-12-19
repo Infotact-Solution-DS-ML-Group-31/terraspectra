@@ -68,7 +68,7 @@ Use the committed `package-lock.json`; `npm ci` installs the locked dependency t
 Start the backend from the repository root in one PowerShell terminal:
 
 ```powershell
-& .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+& .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
 Start the frontend from `frontend` in another:
@@ -83,7 +83,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 - Swagger UI: <http://127.0.0.1:8000/docs>
 - Health check: <http://127.0.0.1:8000/api/health>
 
-The API permits configured localhost origins on ports 5173, 3000, and 8000. `VITE_API_BASE_URL` can override the frontend API base URL at build time; it defaults to `http://127.0.0.1:8000`. Optional backend limit overrides are `TERRASPECTRA_MAX_UNCOMPRESSED_UPLOAD_BYTES` and `TERRASPECTRA_MAX_STORED_UPLOAD_BYTES`. No credentials or API keys are required for local operation. Do not expose the development servers to an untrusted network.
+The API permits configured localhost origins on ports 5173, 3000, and 8000. The frontend's build-time `VITE_API_BASE_URL` defaults to `http://127.0.0.1:8000`. Optional backend limit overrides are `TERRASPECTRA_MAX_UNCOMPRESSED_UPLOAD_BYTES` and `TERRASPECTRA_MAX_STORED_UPLOAD_BYTES`. Use one loopback-bound worker. Upload records and read/delete reservations live in that process. Browser CORS and the VINIoT opt-in flag control different parts of the local workflow. Public deployment requires authentication and authorization.
 
 Use **Ctrl+C** in each terminal to stop its server.
 
@@ -108,3 +108,9 @@ The full test command can be run without restoring raw datasets. Tests explicitl
 ## F7 demonstration evidence
 
 The F7 checkpoint includes pinned spatial and temporal reports and their figures. Keep the exact bytes and directory names intact. The read-only demonstration routes and browser views serve these reports without using PyTorch or spatial weight files. Optional offline reproduction commands write to fresh output directories. Generate the local synthetic GeoTIFF and boundary separately to populate the GIS Dashboard after exporting a Git snapshot. [Spatial experiment](phase_f7_4_synthetic_spatial_experiment.md) · [Temporal experiment](phase_f7_8_temporal_projection_experiment.md) · [Integrated verification](phase_f7_10_integrated_verification.md)
+
+F7.10 installed 240 locked frontend packages with `npm ci --offline --no-audit --no-fund` using an existing npm cache in an isolated Git export. The maintained workspace built with the default config loader. If the Windows default loader reports a temporary-path access error in an isolated checkout, run `npm.cmd run build -- --configLoader runner`. On systems that allow the npm PowerShell shim, `npm run build -- --configLoader runner` is equivalent. [F7.10 isolated snapshot](phase_f7_10_integrated_verification.md#isolated-git-snapshot)
+
+F8.4 installed the core requirements and optional CPU PyTorch from cached wheel payloads into a fresh Windows virtual environment. Both installations passed `pip check`. Pinned demos responded without PyTorch, and saved-specimen neural replay responded after the optional installation and explicit opt-in. The npm and Python vulnerability advisory checks remain incomplete. [F8.4 installation audit](phase_f8_4_security_reproducibility_audit.md#dependencies-and-offline-installation)
+
+For the production demonstration, build from `frontend` with `npm.cmd run build` and serve the build with `npm.cmd run preview -- --host 127.0.0.1 --port 5173 --strictPort`. Use `npx.cmd tsc --noEmit` for the standalone type check. The pinned demo reports and registered VINIoT replay artifacts come from Git. Generate GIS fixtures and restore original-data analytics prerequisites separately. [Final release verification](phase_f8_6_final_release_verification.md)

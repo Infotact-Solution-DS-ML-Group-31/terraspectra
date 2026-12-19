@@ -49,10 +49,15 @@ export const OverviewView: React.FC = () => {
 
       {/* Dataset composition */}
       <section>
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-widest text-slate-400">
+        <h2 id="dataset-composition-heading" className="mb-3 text-sm font-semibold uppercase tracking-widest text-slate-400">
           Dataset Composition
         </h2>
-        <div className="rounded-lg border border-slate-700 bg-slate-900/60 overflow-hidden">
+        <div
+          role="region"
+          aria-labelledby="dataset-composition-heading"
+          tabIndex={0}
+          className="overflow-x-auto rounded-lg border border-slate-700 bg-slate-900/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
+        >
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-slate-700 text-left">

@@ -2,19 +2,20 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Sidebar } from './components/Sidebar';
 import { OverviewView } from './views/OverviewView';
 import { DatasetExplorerView } from './views/DatasetExplorerView';
-import { SpectralAnalyticsView } from './views/SpectralAnalyticsView';
-import { RoiComparisonView } from './views/RoiComparisonView';
 import { QualityReportsView } from './views/QualityReportsView';
+import { DatasetUploadView } from './views/DatasetUploadView';
+import { api } from './api/client';
+import type { ViewId } from './types/api';
+
+const SpectralAnalyticsView = lazy(() => import('./views/SpectralAnalyticsView').then((module) => ({ default: module.SpectralAnalyticsView })));
+const RoiComparisonView = lazy(() => import('./views/RoiComparisonView').then((module) => ({ default: module.RoiComparisonView })));
 const PcaAnalysisView = lazy(() => import('./views/PcaAnalysisView').then((module) => ({ default: module.PcaAnalysisView })));
 const ClusteringView = lazy(() => import('./views/ClusteringView').then((module) => ({ default: module.ClusteringView })));
-import { DatasetUploadView } from './views/DatasetUploadView';
-import { ModelExplorerView } from './views/ModelExplorerView';
-import { DiseasePredictionView } from './views/DiseasePredictionView';
+const ModelExplorerView = lazy(() => import('./views/ModelExplorerView').then((module) => ({ default: module.ModelExplorerView })));
+const DiseasePredictionView = lazy(() => import('./views/DiseasePredictionView'));
 const GisDashboardView = lazy(() => import('./views/GisDashboardView').then((module) => ({ default: module.GisDashboardView })));
 const SpatialIntelligenceView = lazy(() => import('./views/SpatialIntelligenceView'));
 const TemporalIntelligenceView = lazy(() => import('./views/TemporalIntelligenceView'));
-import { api } from './api/client';
-import type { ViewId } from './types/api';
 
 const linkedViews: readonly ViewId[] = ['spatial-intelligence', 'temporal-intelligence', 'gis-dashboard'];
 const viewFromHash = () => linkedViews.find((view) => window.location.hash === `#${view}`);

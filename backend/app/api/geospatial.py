@@ -1,14 +1,16 @@
-from pathlib import Path
+from contextlib import contextmanager
 import json
+from pathlib import Path
 from typing import Annotated, Dict, Literal, Optional
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 import numpy as np
 from rasterio.errors import RasterioError
 
 from src.data.ingestion.adapters import registry
+from src.data.ingestion.exceptions import IngestionError
 from src.geospatial import (
     anomaly_preview,
     calculate_geometry_area,
@@ -21,7 +23,8 @@ from src.geospatial import (
     validate_geojson,
     validate_raster,
 )
-from backend.app.config import PROJECT_ROOT, UPLOAD_DIR
+from backend.app.config import PROJECT_ROOT
+from backend.app.services.upload_service import UploadBusyError, upload_service
 
 
 router = APIRouter(prefix="/geospatial", tags=["Geospatial"])
@@ -61,27 +64,40 @@ class AnomalyAreaResponse(BaseModel):
     valid_area: AreaUnits
 
 
-def resolve_raster(raster_id: str) -> Path:
+@contextmanager
+def use_raster(raster_id: str):
     if raster_id == "synthetic-geotiff":
-        path = SYNTHETIC_RASTER
-    elif len(raster_id) == 32 and all(c in "0123456789abcdef" for c in raster_id):
-        record = None
-        from backend.app.services.upload_service import upload_service
-        record = upload_service.get(raster_id)
-        if record is None or record["status"] != "validated":
-            raise HTTPException(status_code=404, detail={"error": "not_found", "message": "Raster was not found."})
-        path = (UPLOAD_DIR / record["stored_filename"]).resolve()
-        try:
-            path.relative_to(UPLOAD_DIR.resolve())
-        except ValueError as exc:
-            raise HTTPException(status_code=404, detail={"error": "not_found", "message": "Raster was not found."}) from exc
-        if path.suffix.lower() not in (".tif", ".tiff"):
-            raise HTTPException(status_code=415, detail={"error": "unsupported_format", "message": "The upload is not a GeoTIFF."})
-    else:
-        raise HTTPException(status_code=404, detail={"error": "not_found", "message": "Raster was not found."})
-    if not path.is_file():
-        raise HTTPException(status_code=404, detail={"error": "raster_missing", "message": "The raster fixture is unavailable."})
-    return path
+        if not SYNTHETIC_RASTER.is_file():
+            raise HTTPException(status_code=404, detail={"error": "raster_missing", "message": "The raster fixture is unavailable."})
+        yield SYNTHETIC_RASTER
+        return
+    not_found = {"error": "not_found", "message": "Raster was not found."}
+    try:
+        with upload_service.use_upload(raster_id) as record:
+            if record is None or record["status"] != "validated":
+                raise HTTPException(status_code=404, detail=not_found)
+            try:
+                path = upload_service.stored_upload_path(record)
+                exists = path.is_file()
+            except (OSError, ValueError):
+                raise HTTPException(status_code=404, detail=not_found) from None
+            if not exists:
+                raise HTTPException(status_code=404, detail=not_found)
+            if path.suffix not in (".tif", ".tiff"):
+                raise HTTPException(status_code=415, detail={"error": "unsupported_format", "message": "The upload is not a GeoTIFF."})
+            yield path
+    except UploadBusyError:
+        raise HTTPException(status_code=409, detail={
+            "error": "upload_busy", "message": "Retry after the current upload operation finishes.",
+        }) from None
+
+
+def raster_path(raster_id: str):
+    with use_raster(raster_id) as path:
+        yield path
+
+
+RasterPath = Annotated[Path, Depends(raster_path, scope="function")]
 
 
 @router.get("/status")
@@ -108,16 +124,12 @@ def rasters():
             "band_count": meta.spectral_band_count,
             "crs": meta.georeferencing["crs"],
         })
-    from backend.app.services.upload_service import upload_service
     for record in upload_service.list_validated_geotiff_uploads():
-        path = (UPLOAD_DIR / record["stored_filename"]).resolve()
         try:
-            path.relative_to(UPLOAD_DIR.resolve())
-        except ValueError:
+            with use_raster(record["upload_id"]) as path:
+                validation = validate_raster(path)
+        except (HTTPException, OSError, RasterioError):
             continue
-        if path.suffix.lower() not in (".tif", ".tiff") or not path.is_file():
-            continue
-        validation = validate_raster(path)
         items.append({
             "raster_id": record["upload_id"],
             "name": record["original_filename"],
@@ -131,15 +143,18 @@ def rasters():
 
 
 @router.get("/rasters/{raster_id}/metadata")
-def metadata(raster_id: str):
-    path = resolve_raster(raster_id)
-    meta = registry.inspect_file(path)
+def metadata(path: RasterPath):
+    try:
+        meta = registry.inspect_file(path)
+    except (IngestionError, OSError, RasterioError):
+        raise HTTPException(status_code=422, detail={
+            "error": "metadata_failed", "message": "The raster metadata could not be read.",
+        }) from None
     return meta.model_dump(exclude={"original_file_path"})
 
 
 @router.get("/rasters/{raster_id}/preview")
-def preview(raster_id: str, band: int = 1, max_width: int = 512):
-    path = resolve_raster(raster_id)
+def preview(path: RasterPath, band: int = 1, max_width: int = 512):
     try:
         validation = validate_raster(path)
         if not validation["valid"]:
@@ -147,23 +162,25 @@ def preview(raster_id: str, band: int = 1, max_width: int = 512):
         if not validation["axis_aligned"]:
             raise ValueError("Rotated or skewed rasters are unsupported for rectangular map overlays.")
         return preview_band(path, band=band, max_width=max_width)
-    except (ValueError, OSError) as exc:
+    except (OSError, RasterioError):
+        raise HTTPException(status_code=422, detail={"error": "preview_failed", "message": "The raster could not be read."}) from None
+    except ValueError as exc:
         raise HTTPException(status_code=422, detail={"error": "preview_failed", "message": str(exc)})
 
 
 @router.post("/rasters/{raster_id}/tiles")
-def tiles(raster_id: str, request: TilesRequest):
-    path = resolve_raster(raster_id)
+def tiles(raster_id: str, request: TilesRequest, path: RasterPath):
     try:
         tiles_list = generate_tiles(path, request.tile_height, request.tile_width, request.overlap)
         return {"raster_id": raster_id, "tile_count": len(tiles_list), "tiles": tiles_list}
+    except (OSError, RasterioError):
+        raise HTTPException(status_code=422, detail={"error": "invalid_tiles", "message": "The raster could not be read."}) from None
     except ValueError as exc:
         raise HTTPException(status_code=422, detail={"error": "invalid_tiles", "message": str(exc)})
 
 
 @router.post("/rasters/{raster_id}/anomaly")
-def anomaly(raster_id: str, request: AnomalyRequest):
-    path = resolve_raster(raster_id)
+def anomaly(raster_id: str, request: AnomalyRequest, path: RasterPath):
     try:
         result = spectral_anomaly(path, request.reference_region)
         scores = result["scores"]
@@ -178,21 +195,22 @@ def anomaly(raster_id: str, request: AnomalyRequest):
             "maximum": float(finite.max()) if finite.size else None,
             "preview": image,
         }
-    except (ValueError, OSError, RasterioError) as exc:
+    except (OSError, RasterioError):
+        raise HTTPException(status_code=422, detail={"error": "anomaly_failed", "message": "The raster could not be read."}) from None
+    except ValueError as exc:
         raise HTTPException(status_code=422, detail={"error": "anomaly_failed", "message": str(exc)})
 
 
 @router.get("/rasters/{raster_id}/anomaly-area", response_model=AnomalyAreaResponse)
-def anomaly_area(raster_id: str, threshold: Annotated[float, Query(ge=0, le=1, allow_inf_nan=False)]):
-    path = resolve_raster(raster_id)
+def anomaly_area(raster_id: str, threshold: Annotated[float, Query(ge=0, le=1, allow_inf_nan=False)], path: RasterPath):
     try:
         result = spectral_anomaly_area(path, threshold)
-    except ValueError as exc:
-        raise HTTPException(status_code=422, detail={"error": "anomaly_area_unavailable", "message": str(exc)}) from None
     except (OSError, RasterioError):
         raise HTTPException(status_code=422, detail={
             "error": "anomaly_area_unavailable", "message": "The raster could not be read for anomaly-area calculation.",
         }) from None
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail={"error": "anomaly_area_unavailable", "message": str(exc)}) from None
     return {
         "raster_id": raster_id,
         "provenance": "synthetic" if raster_id == "synthetic-geotiff" else "uploaded",
@@ -221,8 +239,7 @@ def geometry_area(geojson: Dict):
 
 
 @router.post("/rasters/{raster_id}/export")
-def export(raster_id: str, band: Optional[int] = None):
-    path = resolve_raster(raster_id)
+def export(raster_id: str, path: RasterPath, band: Optional[int] = None):
     output_dir = PROJECT_ROOT / "data" / "geospatial" / "generated"
     output_path = output_dir / f"{raster_id}_band_{band or 'all'}_{raster_id}.tif"
     try:
@@ -233,13 +250,14 @@ def export(raster_id: str, band: Optional[int] = None):
             "band_count": result["band_count"],
             "size_bytes": result["size_bytes"],
         }
-    except (ValueError, OSError, RasterioError) as exc:
+    except (OSError, RasterioError):
+        raise HTTPException(status_code=422, detail={"error": "export_failed", "message": "The raster export could not be completed."}) from None
+    except ValueError as exc:
         raise HTTPException(status_code=422, detail={"error": "export_failed", "message": str(exc)})
 
 
 @router.post("/rasters/{raster_id}/export/anomaly")
-def export_anomaly(raster_id: str, request: AnomalyRequest):
-    path = resolve_raster(raster_id)
+def export_anomaly(raster_id: str, request: AnomalyRequest, path: RasterPath):
     output_dir = PROJECT_ROOT / "data" / "geospatial" / "generated"
     output_path = output_dir / f"{raster_id}_anomaly.tif"
     try:
@@ -250,7 +268,9 @@ def export_anomaly(raster_id: str, request: AnomalyRequest):
             "band_count": result["band_count"],
             "size_bytes": result["size_bytes"],
         }
-    except (ValueError, OSError, RasterioError) as exc:
+    except (OSError, RasterioError):
+        raise HTTPException(status_code=422, detail={"error": "anomaly_export_failed", "message": "The anomaly export could not be completed."}) from None
+    except ValueError as exc:
         raise HTTPException(status_code=422, detail={"error": "anomaly_export_failed", "message": str(exc)})
 
 

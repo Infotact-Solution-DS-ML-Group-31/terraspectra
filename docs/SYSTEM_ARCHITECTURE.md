@@ -129,7 +129,7 @@ flowchart LR
 flowchart TD
   REG["Model registry entry"] --> ELIG{"availability_status ==<br/>evaluated_on_real_data?"}
   ELIG -- "No (current state)" --> 503["Public predict returns HTTP 503"]
-  ELIG -- "Yes, only after future evidence" --> INCOMPLETE["Required model-to-artifact-to-preprocessing<br/>execution integration is not implemented"]
+  ELIG -- "Future public release" --> REVIEW["Independent validation, promotion<br/>and operational review required"]
   CKPT["Standalone DL checkpoint helper"] --> HASH["Trusted SHA-256 comparison"]
   HASH --> SAFE["torch.load(weights_only=True)<br/>config compatibility checks"]
   SAFE --> STATUS{"training_status"}
@@ -142,7 +142,7 @@ Public requests remain gated with HTTP 503 for registered unavailable models. Th
 
 ## F7 synthetic evidence services
 
-The offline runners write separate spatial and temporal reports. The spatial service verifies seven files and serves evaluation metrics, patch classes and scores, and the approved PNG. The temporal service verifies eight files and serves the historical timeline, procedural masks and spectra, scalar projections and held-out evaluation. Both services verify fixed file allowlists, size and path constraints, and SHA-256 digests before returning evidence. The lazy-loaded React views access these routes through the configured API client. HTTP requests load reports without training models or executing spatial checkpoints. [API routes](API_REFERENCE.md) · [Integrated verification](phase_f7_10_integrated_verification.md)
+The offline runners write separate spatial and temporal reports. The spatial service verifies seven files and serves evaluation metrics, patch classes and scores, and the approved PNG. The temporal service verifies eight files and serves the historical timeline, procedural masks and spectra, scalar projections and held-out evaluation. Both services verify fixed file allowlists, size and path constraints, and SHA-256 digests before returning evidence. The lazy-loaded React views access these routes through the configured API client. HTTP requests load reports without training models or executing spatial checkpoints. The other chart views and GIS also load on demand, leaving those libraries outside Overview's initial request graph. [API routes](API_REFERENCE.md) · [Frontend optimization](phase_f8_2_frontend_performance_optimization.md)
 
 ## Geospatial workflow
 
@@ -177,7 +177,7 @@ stateDiagram-v2
   Rejected --> Deleted: DELETE or 24-hour expiry
 ```
 
-Upload records are held in process memory, files are temporary, and records are not a durable multi-worker database. Uploads are not training labels and do not activate model inference.
+Upload records and reservations are process-local. The supported loopback deployment runs one worker. Raster readers reserve the upload before path resolution and hold it through the last file operation. Deletion reserves exclusive access and removes the record after the file is absent. Active work returns 409, and an unlink failure returns a sanitized 503 and retains the record. Expiry uses the same deletion path. [Lifecycle verification](phase_f8_3_backend_robustness.md)
 
 ## Storage layout
 

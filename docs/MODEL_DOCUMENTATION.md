@@ -40,7 +40,7 @@ These safeguards do not make an invalid dataset suitable: the current local cube
 
 The checkpoint utility verifies a SHA-256 digest supplied by a trusted caller before loading weights with PyTorch `weights_only=True`. It checks expected spectral-band count, class count, payload shape, and strict model state-dict compatibility. `InferenceInterface` additionally rejects synthetic/untrained checkpoints and exposes logits/probabilities for a compatible injected module.
 
-This helper is isolated software; it is **not wired end-to-end to the public API**. The public model route has no complete registry→trusted artifact→real-data preprocessing→model execution→result serialization integration. `trained_not_validated` is not publicly eligible. Synthetic test checkpoints remain test artifacts and must not be registered as disease models.
+This helper exercises controlled checkpoint loading. Public prediction remains gated for the current registry and returns 503 for recognized unavailable models. The `trained_not_validated` fitted VINIoT artifacts support restricted replay. Synthetic test checkpoints remain local test artifacts.
 
 ## Eligibility and evaluation requirements
 
@@ -51,10 +51,10 @@ Synthetic metrics describe the generated evidence. Independently validated real 
 
 ## Current VINIoT model families and evidence
 
-Seven fitted classical configurations (dummy, baseline/optimized LR, RF, RBF SVM) and two fitted spectral neural models (MLP 7,139 parameters; CNN 755) support restricted replay. Final models are `trained_not_validated`; evaluation records are separate. See [methodology](phase_f6_11_spectral_neural_models.md), [comparison](phase_f6_11_neural_evaluation_results.md) and [integration](phase_f6_11_neural_inference_integration.md). The spatial 3D-CNN/ViT/hybrid remain synthetic-only. Public inference remains unavailable.
+VINIoT grouped exploratory evaluation uses mean spectra from 204 candidate specimens. Seven fitted classical configurations (dummy, baseline/optimized LR, RF, RBF SVM) and two fitted spectral neural models (MLP with 7,139 parameters and CNN with 755) support replay of saved training specimens. The fitted artifacts are `trained_not_validated`. Evaluation records have their own scope, and independent final-artifact validation remains unavailable. Public inference stays disabled. [Methodology](phase_f6_11_spectral_neural_models.md) · [Comparison](phase_f6_11_neural_evaluation_results.md) · [Replay](phase_f6_11_neural_inference_integration.md)
 
 ## F7 synthetic demonstrations
 
-The compact 3D-CNN, ViT and hybrid trained on the same 204-band generated scene partitions. The best validation macro-F1 checkpoint for each architecture was evaluated on four held-out scenes. Test macro F1 was 94.10% for the 3D-CNN, 42.86% for the ViT and majority baseline, and 93.88% for the hybrid. The separate scene map displays 16 non-overlapping patch predictions. The API serves pinned metrics and PNG evidence without executing checkpoints. [Spatial experiment](phase_f7_4_synthetic_spatial_experiment.md)
+The 204-band spatial experiment partitioned 20 generated scenes into 12 training, four validation and four test scenes. The 64 held-out test patches yielded 95.31% accuracy for both the 3D-CNN and hybrid. Macro F1 was 94.10% for the 3D-CNN and 93.88% for the hybrid. The ViT matched the majority baseline at 42.86% macro F1. The separate visualization scene displays 16 non-overlapping patch predictions. The API serves pinned metrics and PNG evidence without executing checkpoints. [Spatial experiment](phase_f7_4_synthetic_spatial_experiment.md)
 
-The temporal trend fits five generated scene fractions through day 28 and evaluates three later observations from the same simulated sequence. The fitted line and day-28 persistence baseline supply scalar projections. Historical masks come from the simulator and describe the historical state of that scene. [Synthetic sequence](phase_f7_7_synthetic_temporal_sequence.md) · [Temporal evaluation](phase_f7_8_temporal_projection_experiment.md)
+The temporal trend fits five generated observations through day 28. It evaluates 7-, 14- and 21-day scalar projections against three later observations from the same sequence. Fraction MAE was 0.018555 for the linear trend and 0.079102 for day-28 persistence. Historical masks describe the simulated scene. Real three-week forecast accuracy remains unverified. [Synthetic sequence](phase_f7_7_synthetic_temporal_sequence.md) · [Temporal evaluation](phase_f7_8_temporal_projection_experiment.md)

@@ -33,7 +33,7 @@ All responses are JSON except preview and download routes. The API has no authen
 
 | Method and route | Inputs | Successful response structure | Errors / notes |
 |---|---|---|---|
-| `GET /api/datasets/3079/roi-analysis` | None | `{image_id, spectral_axis, wavelength_calibration, region_pixel_counts, pairwise_divergence, scientific_disclaimers}` | Fixed image-3079 analysis; 404 if saved analysis unavailable |
+| `GET /api/datasets/3079/roi-analysis` | None | `{image_id, spectral_axis, wavelength_calibration, region_pixel_counts, pairwise_divergence, scientific_disclaimers}` | Fixed image-3079 analysis. Pair keys are `lesion_vs_adjacent_unaffected`, `lesion_vs_comparison_stem` and `adjacent_unaffected_vs_comparison_stem`. 404 if saved analysis is unavailable. |
 | `GET /api/reports` | None | Array of `{id, title, type, description, filename}` | Lists configured reports |
 | `GET /api/reports/{report_id}` | Path `report_id` | `{id, title, type, content}` | 404 if report ID does not exist |
 
@@ -78,11 +78,11 @@ PCA is independently fit per cube; component bases are not interchangeable. This
 | `GET /api/models/{model_id}/evaluation` | Path `model_id` | `{model_id, evaluation_status, metrics, reason, synthetic_metrics_are_not_reported}` | 404 unknown ID |
 | `POST /api/uploads` | Multipart required field `file` | HTTP 202; record `{upload_id, original_filename, stored_filename, format, size_bytes, sha256, status, created_at, metadata, validation}` | 413 size/quota, 415 unsupported extension/signature |
 | `GET /api/uploads/{upload_id}` | Path `upload_id` | Current upload record | 404 unknown/expired ID |
-| `GET /api/uploads/{upload_id}/metadata` | Path `upload_id` | Validated format, dimensions, band axis, calibration, georeferencing, checks and (for non-GeoTIFF) spectral statistics | Triggers validation if needed; 404 unknown; 422 validation failure |
-| `GET /api/uploads/{upload_id}/validation` | Path `upload_id` | `{upload_id, status, validation}` | Triggers validation if needed; 404 unknown |
-| `DELETE /api/uploads/{upload_id}` | Path `upload_id` | HTTP 204, empty body | 404 unknown ID |
+| `GET /api/uploads/{upload_id}/metadata` | Path `upload_id` | Validated format, dimensions, band axis, calibration, georeferencing, checks and (for non-GeoTIFF) spectral statistics | Triggers validation if needed. 404 unknown, 409 concurrent validation or deletion, 422 validation failure. |
+| `GET /api/uploads/{upload_id}/validation` | Path `upload_id` | `{upload_id, status, validation}` | Triggers validation if needed. 404 unknown or 409 concurrent validation or deletion. |
+| `DELETE /api/uploads/{upload_id}` | Path `upload_id` | HTTP 204, empty body, after the file is absent and the registry entry is removed | 404 unknown ID, 409 `upload_busy` during an active upload operation, 503 `upload_delete_failed` if the file cannot be safely removed. |
 
-Upload records live in process memory and files are temporary. A successful upload is not equivalent to a validated dataset or an eligible model.
+Upload records and operation reservations live in one backend process. Retry a 409 after the active operation finishes and a 503 after the storage issue clears. Both responses preserve the registry entry. Expiry cleanup defers busy uploads and retries failed removals on a later request. The supported demonstration uses one Uvicorn worker.
 
 ## Public inference (2 operations)
 
@@ -94,6 +94,8 @@ Upload records live in process memory and files are temporary. A successful uplo
 The route does not execute classical or deep-learning inference end-to-end. HTTP 503 is the expected current state for unavailable models; no probability or disease label is produced.
 
 ## Geospatial and geometry (13 operations)
+
+Uploaded-raster operations reserve the source file before opening it. A request that arrives during deletion receives HTTP 409 `upload_busy`. The raster listing omits uploads that become unavailable while the list is assembled.
 
 | Method and route | Inputs | Successful response structure | Errors / notes |
 |---|---|---|---|
@@ -122,6 +124,7 @@ Configured CORS origins are localhost/127.0.0.1 on ports 5173, 3000, and 8000, w
 - `VITE_API_BASE_URL`: frontend build-time API base; default `http://127.0.0.1:8000`.
 - `TERRASPECTRA_MAX_UNCOMPRESSED_UPLOAD_BYTES`: backend uncompressed upload limit; default 512 MiB.
 - `TERRASPECTRA_MAX_STORED_UPLOAD_BYTES`: temporary upload storage quota; default 1 GiB.
+- `TERRASPECTRA_ENABLE_VINIOT_EXPERIMENTS`: local saved-specimen replay opt-in. Unset or false leaves the experimental routes disabled. This setting does not change public model eligibility.
 
 No secrets are required for local development. Avoid putting server paths, credentials, or raw data in API examples or logs intended for publication.
 

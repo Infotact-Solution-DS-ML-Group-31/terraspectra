@@ -64,12 +64,20 @@ export const SpectralAnalyticsView: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    const controller = new AbortController();
     setLoading(true);
     setProfile(null);
-    api.getSpectralProfile(selectedId)
-      .then(setProfile)
-      .catch((e: unknown) => setError(String(e)))
-      .finally(() => setLoading(false));
+    api.getSpectralProfile(selectedId, controller.signal)
+      .then((next) => {
+        if (!controller.signal.aborted) setProfile(next);
+      })
+      .catch((e: unknown) => {
+        if (!controller.signal.aborted) setError(String(e));
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+    return () => controller.abort();
   }, [selectedId]);
 
   const chartData = profile?.data.map((pt) => ({

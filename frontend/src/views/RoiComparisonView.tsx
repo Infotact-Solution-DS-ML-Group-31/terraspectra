@@ -39,12 +39,12 @@ function PairwiseTooltip({ active, payload, label }: TooltipProps<number, string
   );
 }
 
-type PairKey = 'lesion_vs_adjacent_unaffected' | 'lesion_vs_comparison' | 'unaffected_vs_comparison';
+type PairKey = keyof RoiAnalysisResponse['pairwise_divergence'];
 
 const PAIR_LABELS: Record<PairKey, { label: string; color: string }> = {
   lesion_vs_adjacent_unaffected: { label: 'Lesion vs Unaffected', color: '#f87171' },
-  lesion_vs_comparison: { label: 'Lesion vs Comparison', color: '#a78bfa' },
-  unaffected_vs_comparison: { label: 'Unaffected vs Comparison', color: '#fbbf24' },
+  lesion_vs_comparison_stem: { label: 'Lesion vs Comparison', color: '#a78bfa' },
+  adjacent_unaffected_vs_comparison_stem: { label: 'Unaffected vs Comparison', color: '#fbbf24' },
 };
 
 export const RoiComparisonView: React.FC = () => {
@@ -74,8 +74,8 @@ export const RoiComparisonView: React.FC = () => {
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-slate-100">ROI Comparison — Image 3079</h1>
         <p className="mt-1 text-sm text-slate-400">
-          Three-region spectral comparison from manual lesion-level annotation. All 10 integrity
-          checks passed. Bands use zero-based indices (no wavelength calibration).
+          Three-region spectral comparison from manual lesion-level annotation.
+          Bands use zero-based indices (no wavelength calibration).
         </p>
       </div>
 
@@ -105,7 +105,7 @@ export const RoiComparisonView: React.FC = () => {
               <MetricCard
                 label="Comparison Stem"
                 value={counts.preserved_comparison_stem.toLocaleString()}
-                sub="lesion-free reference"
+                sub="preserved comparison ROI"
                 accent="cyan"
               />
               <MetricCard
@@ -160,7 +160,7 @@ export const RoiComparisonView: React.FC = () => {
                   sub="across 204 bands"
                   accent="slate"
                 />
-                {activePair === 'unaffected_vs_comparison' ? (
+                {activePair === 'adjacent_unaffected_vs_comparison_stem' ? (
                   <>
                     <MetricCard
                       label="Unaffected mean at peak"
@@ -179,7 +179,7 @@ export const RoiComparisonView: React.FC = () => {
                   <>
                     <MetricCard
                       label="Lesion mean at peak"
-                      value={divergence.lesion_mean_at_max_band.toFixed(4)}
+                      value={divergence.lesion_mean_at_max_band?.toFixed(4) ?? '—'}
                       sub={`band ${divergence.max_abs_diff_band}`}
                       accent="rose"
                     />
@@ -232,8 +232,8 @@ export const RoiComparisonView: React.FC = () => {
                   </ResponsiveContainer>
                 </div>
                 <p className="mt-2 text-[10px] text-slate-500">
-                  Rank 1 = highest absolute mean difference between regions. Band 121 is the peak
-                  divergence band across all pairings.
+                  Rank 1 = highest absolute mean difference between regions. Band {divergence.max_abs_diff_band}
+                  {' '}is the peak divergence band for this pairing.
                 </p>
               </div>
             )}

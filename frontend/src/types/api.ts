@@ -79,7 +79,7 @@ export interface RoiPixelCounts {
 export interface DivergenceStats {
   max_abs_diff_band: number;
   max_abs_diff_value: number;
-  lesion_mean_at_max_band: number;
+  lesion_mean_at_max_band?: number;
   comparison_mean_at_max_band?: number;
   unaffected_mean_at_max_band?: number;
   mean_abs_diff_all_bands: number;
@@ -91,7 +91,10 @@ export interface RoiAnalysisResponse {
   spectral_axis: string;
   wavelength_calibration: string;
   region_pixel_counts: RoiPixelCounts;
-  pairwise_divergence: Record<string, DivergenceStats>;
+  pairwise_divergence: Record<
+    'lesion_vs_adjacent_unaffected' | 'lesion_vs_comparison_stem' | 'adjacent_unaffected_vs_comparison_stem',
+    DivergenceStats
+  >;
   scientific_disclaimers: string[];
 }
 

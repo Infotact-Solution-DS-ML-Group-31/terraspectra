@@ -27,13 +27,21 @@ export const DatasetExplorerView: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    const controller = new AbortController();
     setMetaLoading(true);
     setMetadata(null);
     setPreviewError(false);
-    api.getMetadata(selectedId)
-      .then(setMetadata)
-      .catch((e: unknown) => setError(String(e)))
-      .finally(() => setMetaLoading(false));
+    api.getMetadata(selectedId, controller.signal)
+      .then((next) => {
+        if (!controller.signal.aborted) setMetadata(next);
+      })
+      .catch((e: unknown) => {
+        if (!controller.signal.aborted) setError(String(e));
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setMetaLoading(false);
+      });
+    return () => controller.abort();
   }, [selectedId]);
 
   const selected = datasets.find((d) => d.image_id === selectedId);
@@ -55,7 +63,7 @@ export const DatasetExplorerView: React.FC = () => {
         {CUBE_IDS.map((id) => (
           <button
             key={id}
-            onClick={() => setSelectedId(id)}
+            onClick={() => { setSelectedId(id); setError(null); }}
             className={`rounded-md border px-4 py-2 text-sm font-mono font-semibold transition-colors ${
               selectedId === id
                 ? 'border-cyan-500 bg-cyan-500/15 text-cyan-300'

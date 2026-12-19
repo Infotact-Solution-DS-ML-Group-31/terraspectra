@@ -36,12 +36,20 @@ export const QualityReportsView: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    const controller = new AbortController();
     setQualityLoading(true);
     setQuality(null);
-    api.getQuality(selectedCube)
-      .then(setQuality)
-      .catch((e: unknown) => setError(String(e)))
-      .finally(() => setQualityLoading(false));
+    api.getQuality(selectedCube, controller.signal)
+      .then((next) => {
+        if (!controller.signal.aborted) setQuality(next);
+      })
+      .catch((e: unknown) => {
+        if (!controller.signal.aborted) setError(String(e));
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setQualityLoading(false);
+      });
+    return () => controller.abort();
   }, [selectedCube]);
 
   function handleOpenReport(id: string) {

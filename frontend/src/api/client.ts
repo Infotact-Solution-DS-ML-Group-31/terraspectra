@@ -214,21 +214,21 @@ export const api = {
   listDatasets: (): Promise<DatasetSummary[]> =>
     apiFetch('/api/datasets'),
 
-  getMetadata: (imageId: string): Promise<DatasetMetadata> =>
-    apiFetch(`/api/datasets/${imageId}/metadata`),
+  getMetadata: (imageId: string, signal?: AbortSignal): Promise<DatasetMetadata> =>
+    apiFetch(`/api/datasets/${imageId}/metadata`, signal),
 
   /** Returns a URL string (not fetched); use as <img src=…> */
   previewUrl: (imageId: string): string =>
     `${BASE_URL}/api/datasets/${imageId}/preview`,
 
-  getSpectralProfile: (imageId: string): Promise<SpectralProfileResponse> =>
-    apiFetch(`/api/datasets/${imageId}/spectral-profile`),
+  getSpectralProfile: (imageId: string, signal?: AbortSignal): Promise<SpectralProfileResponse> =>
+    apiFetch(`/api/datasets/${imageId}/spectral-profile`, signal),
 
   getRoiAnalysis: (): Promise<RoiAnalysisResponse> =>
     apiFetch('/api/datasets/3079/roi-analysis'),
 
-  getQuality: (imageId: string): Promise<QualityMetricsResponse> =>
-    apiFetch(`/api/datasets/${imageId}/quality`),
+  getQuality: (imageId: string, signal?: AbortSignal): Promise<QualityMetricsResponse> =>
+    apiFetch(`/api/datasets/${imageId}/quality`, signal),
 
   listReports: (): Promise<ReportSummary[]> =>
     apiFetch('/api/reports'),
@@ -296,6 +296,12 @@ export const api = {
       method: 'DELETE',
       credentials: 'include',
     });
+    if (response.status === 409) {
+      throw new Error('This upload is in use. Try deleting it again after the current operation finishes.');
+    }
+    if (response.status === 503) {
+      throw new Error('The upload could not be removed. Try again later.');
+    }
     if (!response.ok) throw new Error(`API ${response.status}: Could not delete upload`);
   },
 

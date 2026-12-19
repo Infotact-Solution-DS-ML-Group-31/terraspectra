@@ -3,10 +3,13 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import re
+import stat
 import threading
 import time
 import uuid
 import zipfile
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Dict, Optional
 
@@ -38,12 +41,21 @@ SIGNATURES = {
     b"\x89HDF\r\n\x1a\n",
 }
 
+class UploadBusyError(Exception):
+    """An upload operation conflicts with a read, validation, or deletion."""
+
+
+class UploadDeletionError(Exception):
+    """The upload file could not be safely removed."""
+
 
 class UploadService:
     def __init__(self) -> None:
         UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
         self._records: Dict[str, Dict[str, Any]] = {}
         self._lock = threading.Lock()
+        self._active_operations: dict[str, int] = {}
+        self._deleting: set[str] = set()
         self._validation_semaphore = asyncio.Semaphore(MAX_CONCURRENT_VALIDATIONS)
         self._reserved_upload_bytes = 0
 
@@ -79,11 +91,15 @@ class UploadService:
     async def upload(self, file: UploadFile) -> Dict[str, Any]:
         self.cleanup_expired()
         with self._lock:
-            stored_bytes = sum(
-                item.stat().st_size
-                for item in UPLOAD_DIR.iterdir()
-                if item.is_file()
-            )
+            stored_bytes = 0
+            for item in UPLOAD_DIR.iterdir():
+                try:
+                    entry = item.stat(follow_symlinks=False)
+                except FileNotFoundError:
+                    # A reserved deletion can finish while quota is being counted.
+                    continue
+                if stat.S_ISREG(entry.st_mode):
+                    stored_bytes += entry.st_size
             available_bytes = (
                 MAX_STORED_UPLOAD_BYTES
                 - stored_bytes
@@ -203,24 +219,51 @@ class UploadService:
             record = self._records.get(upload_id)
             return dict(record) if record is not None else None
 
+    @contextmanager
+    def use_upload(self, upload_id: str) -> Iterator[Dict[str, Any] | None]:
+        """Reserve the source file before resolving it and through the last read."""
+        if not SAFE_ID_RE.fullmatch(upload_id):
+            yield None
+            return
+        self.cleanup_expired()
+        with self._lock:
+            if upload_id in self._deleting:
+                raise UploadBusyError
+            record = self._records.get(upload_id)
+            if record is not None:
+                record = dict(record)
+                self._active_operations[upload_id] = self._active_operations.get(upload_id, 0) + 1
+        try:
+            yield record
+        finally:
+            if record is not None:
+                with self._lock:
+                    self._active_operations[upload_id] -= 1
+                    if not self._active_operations[upload_id]:
+                        del self._active_operations[upload_id]
+
+    def stored_upload_path(self, record: Dict[str, Any]) -> Path:
+        """Return the checked directory entry for a server-issued upload record."""
+        filename = record.get("stored_filename")
+        if not isinstance(filename, str) or (
+            Path(filename).name != filename
+            or Path(filename).stem != record["upload_id"]
+            or Path(filename).suffix not in SUPPORTED_EXTENSIONS
+        ):
+            raise ValueError("Upload record has an invalid stored filename.")
+        candidate = UPLOAD_DIR / filename
+        if candidate.is_symlink():
+            raise ValueError("Upload file must not be a symbolic link.")
+        if candidate.resolve().parent != UPLOAD_DIR.resolve():
+            raise ValueError("Upload path escapes temporary storage.")
+        return candidate
+
     def resolve_validated_upload(self, upload_id: str) -> tuple[Dict[str, Any], Path] | None:
-        """Resolve only a server-issued, validated upload ID to its contained file."""
+        """Check a validated upload's path and checksum before inference."""
         record = self.get(upload_id)
         if record is None or record.get("status") != "validated":
             return None
-        filename = record.get("stored_filename")
-        if not isinstance(filename, str) or not re.fullmatch(
-            r"[0-9a-f]{32}\.(?:npz|mat|h5|hdf5|tif|tiff)", filename
-        ) or not filename.startswith(f"{upload_id}."):
-            raise ValueError("Validated upload record has an invalid stored filename.")
-        candidate = UPLOAD_DIR / filename
-        if candidate.is_symlink():
-            raise ValueError("Validated upload file must not be a symbolic link.")
-        path = candidate.resolve()
-        try:
-            path.relative_to(UPLOAD_DIR.resolve())
-        except ValueError as exc:
-            raise ValueError("Validated upload path escapes temporary storage.") from exc
+        path = self.stored_upload_path(record).resolve()
         if not path.is_file() or path.stat().st_size > MAX_UPLOAD_BYTES:
             raise ValueError("Validated upload file is missing or exceeds its size limit.")
         digest = hashlib.sha256()
@@ -249,23 +292,35 @@ class UploadService:
                 for upload_id, record in self._records.items()
                 if record["created_at"] < cutoff
             ]
-            for upload_id in expired:
-                record = self._records.pop(upload_id)
-                (UPLOAD_DIR / record["stored_filename"]).unlink(missing_ok=True)
+        for upload_id in expired:
+            try:
+                self.delete(upload_id)
+            except (UploadBusyError, UploadDeletionError):
+                # Leave the record and retry expiry on a later request.
+                continue
 
     async def validate(self, upload_id: str) -> Optional[Dict[str, Any]]:
-        record = self.get(upload_id)
-        if record is None:
-            return None
-        if record["status"] != "uploaded":
-            return record
-        with self._lock:
-            self._records[upload_id]["status"] = "validating"
-        path = UPLOAD_DIR / record["stored_filename"]
+        with self.use_upload(upload_id) as record:
+            if record is None:
+                return None
+            with self._lock:
+                record = self._records[upload_id]
+                if record["status"] == "validating":
+                    raise UploadBusyError
+                if record["status"] != "uploaded":
+                    return dict(record)
+                record["status"] = "validating"
+            try:
+                return await self._validate_reserved(upload_id, record)
+            finally:
+                with self._lock:
+                    if record["status"] == "validating":
+                        record["status"] = "uploaded"
+
+    async def _validate_reserved(self, upload_id: str, record: Dict[str, Any]) -> Dict[str, Any]:
         async with self._validation_semaphore:
             try:
-                resolved = path.resolve()
-                resolved.relative_to(UPLOAD_DIR.resolve())
+                resolved = self.stored_upload_path(record)
                 if resolved.suffix.lower() == ".npz":
                     with zipfile.ZipFile(resolved, "r") as archive:
                         expanded_bytes = sum(
@@ -353,8 +408,8 @@ class UploadService:
                                 "valid_pixel_count": int(finite.shape[0]),
                                 "whole_cube_analysis": True,
                             }
-                    except Exception as exc:
-                        result["errors"].append(f"Spectral statistics unavailable: {exc}")
+                    except Exception:
+                        result["errors"].append("Spectral statistics could not be calculated.")
                 status = "validated" if meta.is_valid else "rejected"
             except AmbiguousSpectralAxisError as exc:
                 status = "rejected"
@@ -363,7 +418,10 @@ class UploadService:
                     "warnings": [],
                     "errors": [str(exc)],
                 }
-            except (MalformedDatasetError, IngestionError, OSError, ValueError, zipfile.BadZipFile) as exc:
+            except OSError:
+                status = "rejected"
+                result = {"is_valid": False, "warnings": [], "errors": ["The upload file could not be read."]}
+            except (IngestionError, ValueError, zipfile.BadZipFile) as exc:
                 status = "rejected"
                 result = {
                     "is_valid": False,
@@ -378,14 +436,26 @@ class UploadService:
             return dict(record)
 
     def delete(self, upload_id: str) -> bool:
-        if not SAFE_ID_RE.match(upload_id):
+        if not SAFE_ID_RE.fullmatch(upload_id):
             return False
         with self._lock:
-            record = self._records.pop(upload_id, None)
-        if record is None:
-            return False
-        (UPLOAD_DIR / record["stored_filename"]).unlink(missing_ok=True)
-        return True
+            record = self._records.get(upload_id)
+            if record is None:
+                return False
+            if self._active_operations.get(upload_id) or upload_id in self._deleting:
+                raise UploadBusyError
+            self._deleting.add(upload_id)
+        try:
+            self.stored_upload_path(record).unlink(missing_ok=True)
+        except (OSError, ValueError):
+            raise UploadDeletionError from None
+        else:
+            with self._lock:
+                del self._records[upload_id]
+            return True
+        finally:
+            with self._lock:
+                self._deleting.remove(upload_id)
 
 
 upload_service = UploadService()
