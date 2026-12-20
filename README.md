@@ -1,6 +1,8 @@
 # TerraSpectra — Hyperspectral Crop Disease Forecasting
 
-TerraSpectra is a research prototype for hyperspectral analytics, machine-learning infrastructure, and geospatial visualization directed toward crop-disease research. It provides data inspection and exploratory workflows; **scientifically validated disease forecasting has not been achieved**. There is no eligible real trained disease model, and the public prediction route is unavailable.
+TerraSpectra is a reproducible local research and engineering demonstrator for hyperspectral analytics, machine learning and geospatial visualization. It combines exploratory real-data analysis, grouped VINIoT evaluation, synthetic spatial and temporal experiments, and a browser dashboard. Public disease inference remains disabled.
+
+**Engineering release:** `ffd4793` on `wip/f6-inference-infrastructure`. **Final handoff:** the report, presentation, demo guide and recording script are complete. Manual video recording is deferred. [Final deliverables](#deliverables--reports)
 
 ## Problem and motivation
 
@@ -8,7 +10,7 @@ Visual crop inspection can miss subtle or early changes and is difficult to stan
 
 ## Project objectives and status
 
-The original project brief/assignment document was not found in the repository during the earlier audit; it is available separately in the project context. The scope below is reconstructed from [Phase F4.1 traceability](docs/phase_f4_1_requirements_traceability.md) and later implementation evidence; it does not replace the original requirements.
+Infotact Solutions’ assignment `ITS/DSML/1571` sets an early-warning research objective. The original project period was 10 November–10 December 2026. The [final report](docs/reports/TerraSpectra_Final_Report.pdf) records the assigned milestones and the evidence each outcome supports.
 
 | Objective | Current status |
 |---|---|
@@ -27,7 +29,7 @@ The original project brief/assignment document was not found in the repository d
 - Dataset metadata, quality checks, spectral profiles, ROI comparisons, saved per-cube PCA, exploratory clustering, and normalization-sensitivity analysis.
 - Biological plant grouping and duplicate-content leakage checks for training splits.
 - Classical ML pipelines and optional PyTorch model/trainer/checkpoint software.
-- Secure, quota-limited temporary uploads and a registry that reports model availability.
+- Quota-limited temporary uploads with validation, read/delete coordination and a registry that reports model availability.
 - GeoTIFF metadata, tiling and stitching, GeoJSON boundary area, exploratory cosine-dissimilarity overlays, thresholded anomaly area, and georeferenced exports.
 - Spatial Intelligence and Temporal Intelligence display pinned synthetic evidence through read-only APIs. Disease Prediction supports nine restricted VINIoT training-specimen replay models when explicitly enabled.
 
@@ -82,34 +84,45 @@ outputs/           Generated figures and verification artifacts (not source data
 
 ## Quick start (PowerShell)
 
-From a fresh clone, install dependencies, create local demo fixtures, and start the services in separate terminals:
+Use Windows PowerShell and the verified Python 3.14.6, Node 22.23.1 and npm 10.9.8 environment. From a fresh checkout:
 
 ```powershell
-git clone https://github.com/Infotact-Solution-DS-ML-Group-31/terraspectra.git
+git clone --branch wip/f6-inference-infrastructure https://github.com/Infotact-Solution-DS-ML-Group-31/terraspectra.git
 Set-Location terraspectra
+git rev-parse --short HEAD
 py -3.14 -m venv .venv
-& .\.venv\Scripts\python.exe -m pip install --upgrade pip
 & .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+# Generate the synthetic GIS raster and boundary if they are absent.
 & .\.venv\Scripts\python.exe src\data\create_synthetic_geotiff.py
 ```
 
-Backend terminal, from the repository root:
+Check the demo ports before starting. An empty result means neither port has a listener.
+
+```powershell
+netstat -ano -p tcp | Select-String ':(8000|5173)\s+\S+\s+LISTENING'
+```
+
+**Backend terminal, from the repository root**
 
 ```powershell
 & .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
-Frontend terminal:
+**Frontend terminal, from the repository root**
 
 ```powershell
 Set-Location frontend
-npm ci
-npm run dev -- --host 127.0.0.1 --port 5173
+npm.cmd ci
+npm.cmd run build
+if ($LASTEXITCODE -ne 0) { throw 'Frontend build failed' }
+npm.cmd run preview -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Open `http://127.0.0.1:5173`. The backend health endpoint is `http://127.0.0.1:8000/api/health`; interactive API documentation is `http://127.0.0.1:8000/docs`. Press **Ctrl+C** in each terminal to stop its server. The analytics views that use ignored real-data or saved-analysis files require those files to be separately restored; a fresh clone does not contain them.
+Open [Dashboard](http://127.0.0.1:5173/), [API health](http://127.0.0.1:8000/api/health) or [Swagger UI](http://127.0.0.1:8000/docs). Use **Ctrl+C** in each terminal to stop its server. The checkout carries portable evidence and replay artifacts. Restore the original files and saved analysis assets separately for the local tomato workflows. Use the [installation guide](docs/INSTALLATION_GUIDE.md) and [demo preflight](docs/FINAL_DEMO_GUIDE.md) for offline setup, fixture preservation and troubleshooting.
 
-More detailed setup, optional PyTorch instructions, fixture generation, and dataset restoration notes are in the [Installation guide](docs/INSTALLATION_GUIDE.md).
+### Restricted VINIoT replay
+
+To run the optional neural replay, install `requirements-deeplearning.txt` in the project virtual environment. In the backend terminal set `$env:TERRASPECTRA_ENABLE_VINIOT_EXPERIMENTS = 'true'` before starting Uvicorn. In **Disease Prediction**, choose a fitted model and saved training specimen, acknowledge the research scope and run the experiment. After stopping the backend, clear the flag with `Remove-Item Env:TERRASPECTRA_ENABLE_VINIOT_EXPERIMENTS -ErrorAction SilentlyContinue`. Public inference stays disabled even when replay is enabled. [Restricted replay reference](docs/phase_f6_11_neural_inference_integration.md)
 
 ## Data sources and scientific boundaries
 
@@ -117,13 +130,35 @@ Three local tomato *Botrytis pseudocinerea* cubes are available in the working e
 
 Synthetic hyperspectral and geospatial fixtures exercise the software under generated conditions. Their labels, scores, and spatial coordinates describe the simulations. Real-data evidence comes from the separate grouped exploratory VINIoT evaluations.
 
+## Model methodology and results
+
+VINIoT contains 204 candidate grapevine specimens, 204 ordered mean-spectrum features and five vineyard groups. The classical comparison uses vineyard holdout, and optimized configurations select parameters inside grouped inner folds. The spectral MLP and 1D-CNN use three nested evaluation seeds. Each model has 612 repeated predictions across 204 unique specimens. Separate fitted artifacts replay saved training specimens. They have no independent prospective validation. [Model documentation](docs/MODEL_DOCUMENTATION.md) · [VINIoT frozen comparisons](data/processed/reports/viniot_spectral/classical_comparison.csv)
+
+| Evidence | Verified result | Scope |
+|---|---|---|
+| Real VINIoT exploratory classification | Optimized logistic regression **69.26%**, spectral MLP **66.52%**, spectral 1D-CNN **47.02%** macro F1 | Grouped evaluation on original source labels |
+| Synthetic spatial classification | 3D-CNN **94.10%**, hybrid **93.88%**, ViT **42.86%** macro F1 | 204-band generated scenes, with 64 test patches from four held-out scenes |
+| Synthetic temporal projection | Trend MAE **0.018555**, persistence MAE **0.079102**, **76.54%** relative reduction | Five historical and three later observations of one procedural sequence |
+| Synthetic GIS anomaly area | Threshold **0.010**, **2,048** of **4,092** valid pixels, **50.05%** coverage, **20.48 ha** | Planar spectral anomaly area on the synthetic EPSG:32643 raster |
+
+See the frozen [spatial evaluation](data/processed/reports/synthetic_spatial/evaluation_summary.json), [temporal evaluation](data/processed/reports/synthetic_temporal/evaluation_summary.json) and [GIS browser verification](docs/phase_f8_5_end_to_end_browser_verification.md).
+
 ## Dashboard and API
 
 The 13 views are Overview, Dataset Explorer, Spectral Analytics, ROI Comparison, PCA Analysis, Exploratory Clustering, Quality & Reports, Dataset Upload, Model Explorer, Disease Prediction, GIS Dashboard, Spatial Intelligence, and Temporal Intelligence. The last three support direct hash links. The spatial and temporal views serve pinned synthetic evidence. [User guide](docs/USER_GUIDE.md) · [API reference](docs/API_REFERENCE.md) · [OpenAPI UI](http://127.0.0.1:8000/docs)
 
 ## Testing and verification
 
-F8 production browser verification passed 45 scenarios across all 13 views. Chrome completed both GIS exports, and Rasterio verified the downloaded files. The final maintained frontend build reduced initial JavaScript from 656,049 to 192,099 minified bytes, a 70.72% reduction. F8.2 measured a separate 67.87% reduction in browser JavaScript transfer on its tested build. Full regression passed 913 tests in the maintained workspace and 900 in the isolated Git export, with zero failures in either. [Final release verification](docs/phase_f8_6_final_release_verification.md) · [Testing history](docs/TESTING_REPORT.md)
+| F8.6 Python suite | Passed | Skipped | Failed | Warnings | Runtime |
+|---|---:|---:|---:|---:|---:|
+| Maintained workspace | 913 | 4 | 0 | 2 | 115.16 s |
+| Isolated Git snapshot | 900 | 17 | 0 | 2 | 116.97 s |
+
+Thirteen additional isolated skips require original data. The release passed standalone TypeScript and Vite production checks, and the Windows offline Python and clean npm installations were verified. Browser and API verification covered **45 scenarios across 13 views**, including both GIS downloads validated with Rasterio. The evidence audit recorded **338 preserved files** and **422 numerical parity comparisons with zero mismatches**. These checks verify the software and frozen artifacts.
+
+### Frontend performance
+
+The initial emitted JavaScript fell from **656,049** to **192,099 minified bytes** (**70.72%**) and from **184,009** to **59,160 gzip bytes** (**67.85%**). The earlier F8.2 cold-browser run separately measured a **67.87%** JavaScript transfer reduction. On-demand map and chart loading reduce initial assets. The GIS chunk retains its Vite size advisory. [F8.6 release verification](docs/phase_f8_6_final_release_verification.md) · [Testing history](docs/TESTING_REPORT.md)
 
 ## Application preview
 
@@ -149,16 +184,16 @@ Additional captured application views and the evidence inventory are listed in [
 
 ## Deliverables & reports
 
-The binaries below are the existing pre-F8 deliverables. The F9 refresh will align them with the final verification record.
+- **F9.1 report:** [DOCX](docs/reports/TerraSpectra_Final_Report.docx) · [PDF](docs/reports/TerraSpectra_Final_Report.pdf)
+- **F9.2 presentation:** [PPTX](docs/reports/TerraSpectra_Final_Presentation.pptx) · [PDF](docs/reports/TerraSpectra_Final_Presentation.pdf)
+- **F9.3 demonstration:** [Runbook](docs/FINAL_DEMO_GUIDE.md) · [7:30 recording script](docs/FINAL_DEMO_SCRIPT.md)
+- **F9.4–F9.5 handoff:** [Submission checklist](docs/FINAL_SUBMISSION_CHECKLIST.md) · [Deliverable manifest](docs/FINAL_DELIVERABLE_MANIFEST.json) · [Checkpoint verification](docs/phase_f9_final_submission_preparation.md)
 
-- [Final Report (DOCX)](docs/reports/TerraSpectra_Final_Report.docx) — updated (`460,010` bytes, SHA-256 `218a8d8e10e0de9c527cc5ad898174bbe4c98cb4901b055561f879bd5f487fda`), prepared locally for final checkpoint.
-- [Final Report (PDF)](docs/reports/TerraSpectra_Final_Report.pdf) — updated (`621,244` bytes, SHA-256 `5fa5aa9b090b378a875dd55c8b5749baa8a73e294284c86880b17b0e2a092236`), prepared locally for final checkpoint.
-- [Final Presentation (PPTX)](docs/reports/TerraSpectra_Final_Presentation.pptx) — 22 slides (`239,205` bytes, SHA-256 `443b669d2ab6f9fed8c2ae4e41ed677e5ce0989ba2f5ba7578702e54f6c4f623`), prepared locally for final checkpoint.
-- [Final Demo Guide](docs/FINAL_DEMO_GUIDE.md) and [Final Submission Checklist](docs/FINAL_SUBMISSION_CHECKLIST.md) — prepared locally for final checkpoint.
+Manual recording of `TerraSpectra_Final_Demonstration.mp4` is deferred. The final package is prepared locally. External submission and Git publication of F9 await authorization.
 
 ## Limitations
 
-- Insufficient validated, class-diverse biological data; **zero eligible real trained disease models**.
+- The available biological data and validation support **zero public-eligible disease models**.
 - Exploratory grouped VINIoT evaluation exists; final fitted artifacts lack independent validation.
 - Public prediction returns HTTP 503 for recognized models. Restricted VINIoT replay requires explicit local opt-in.
 - Independent real spatial classification, validated disease segmentation, and verified three-week disease forecasting remain unavailable. The historical timeline and projection are synthetic.
@@ -177,9 +212,4 @@ Scientifically justified next steps include acquiring calibrated, labelled data;
 
 Git author metadata identifies **Kuldeep Katre** as a repository contributor; it does not establish individual ownership of every project task. TerraSpectra was undertaken in the **Infotact Solutions** Data Science and Machine Learning internship context.
 
-Dataset source attribution and citation details are listed in [Dataset documentation](docs/DATASET_DOCUMENTATION.md), including DataverseLV records, Zenodo DOI `10.5281/zenodo.15800414`, and the USDA Ag Data Commons candidate. No repository software license file is present; no software license is asserted here.
-
-
-## F6.11 historical checkpoint
-
-F6.11 recorded 785 passing tests, one skip and two warnings before final Model Explorer corrections. The registry contains 25 entries, nine families, nine evaluated real-data configurations and nine fitted replay artifacts. To replay saved training specimens locally, set `$env:TERRASPECTRA_ENABLE_VINIOT_EXPERIMENTS="true"` before backend startup and install optional PyTorch for neural models. Git carries the derived VINIoT feature CSV. Original raw data must be restored separately. [Evaluation methodology](docs/phase_f6_11_spectral_neural_models.md) · [Restricted replay](docs/phase_f6_11_neural_inference_integration.md)
+Dataset source attribution and citation details are listed in [Dataset documentation](docs/DATASET_DOCUMENTATION.md), including the DataverseLV Botrytis and Alternaria records, Zenodo DOI `10.5281/zenodo.15800414`, Maxime Ryckewaert’s VINIoT dataset DOI `10.17632/b33r2dzng8.1`, and the USDA Ag Data Commons candidate. No repository software license file is present; no software license is asserted here.

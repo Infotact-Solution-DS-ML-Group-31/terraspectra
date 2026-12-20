@@ -1,0 +1,125 @@
+{
+  "project": {
+    "title": "TerraSpectra: Hyperspectral Crop Disease Forecasting",
+    "organization": "Infotact Solutions",
+    "contributor": "Kuldeep Katre",
+    "assignment_reference": "ITS/DSML/1571",
+    "assigned_project_period": {
+      "start": "2026-11-10",
+      "end": "2026-12-10"
+    }
+  },
+  "engineering": {
+    "branch": "wip/f6-inference-infrastructure",
+    "commit": "ffd4793cffe51a76240d2885a4c65182fc786e06",
+    "branch_url": "https://github.com/Infotact-Solution-DS-ML-Group-31/terraspectra/tree/wip/f6-inference-infrastructure",
+    "commit_url": "https://github.com/Infotact-Solution-DS-ML-Group-31/terraspectra/tree/ffd4793cffe51a76240d2885a4c65182fc786e06",
+    "remote_ref_verified": true,
+    "runtime_and_tracked_evidence_unchanged": true
+  },
+  "status": {
+    "package_prepared": true,
+    "externally_submitted": false,
+    "f9_committed_or_pushed": false
+  },
+  "setup": {
+    "installation": "INSTALLATION_GUIDE.md",
+    "demo_runbook": "FINAL_DEMO_GUIDE.md",
+    "script": "FINAL_DEMO_SCRIPT.md",
+    "backend": "http://127.0.0.1:8000",
+    "frontend": "http://127.0.0.1:5173",
+    "backend_workers": 1
+  },
+  "files": [
+    {
+      "filename": "TerraSpectra_Final_Report.docx",
+      "repository_path": "docs/reports/TerraSpectra_Final_Report.docx",
+      "bytes": 1306118,
+      "sha256": "ef4d2143912ede9a31147128f93ce5f3d49a9f00c97065704a8c646d1ff498a7",
+      "status": "approved_hash_verified"
+    },
+    {
+      "filename": "TerraSpectra_Final_Report.pdf",
+      "repository_path": "docs/reports/TerraSpectra_Final_Report.pdf",
+      "bytes": 1452968,
+      "sha256": "e9969686554edb80343289ca56288051583b07621a77dd3334bae307a93e0e37",
+      "status": "approved_hash_verified"
+    },
+    {
+      "filename": "TerraSpectra_Final_Presentation.pptx",
+      "repository_path": "docs/reports/TerraSpectra_Final_Presentation.pptx",
+      "bytes": 979688,
+      "sha256": "8e0f1b74452ddff27087f7045d09e754bc1dfabedf7d6f637c09c9ec583d545e",
+      "status": "approved_hash_verified"
+    },
+    {
+      "filename": "TerraSpectra_Final_Presentation.pdf",
+      "repository_path": "docs/reports/TerraSpectra_Final_Presentation.pdf",
+      "bytes": 1247012,
+      "sha256": "c282158c1a5c8133caeafc96a63b53ce727c02b5cf75d4842a7e3c8a71c8c283",
+      "status": "approved_hash_verified"
+    },
+    {
+      "filename": "FINAL_DEMO_GUIDE.md",
+      "repository_path": "docs/FINAL_DEMO_GUIDE.md",
+      "bytes": 10642,
+      "sha256": "b8d185901725ec472b7d9e5dd75cb7ec2923fe3e7fd56bb0a89557de02a404f2",
+      "status": "verified"
+    },
+    {
+      "filename": "FINAL_DEMO_SCRIPT.md",
+      "repository_path": "docs/FINAL_DEMO_SCRIPT.md",
+      "bytes": 10262,
+      "sha256": "964b8f08539ad367fac7e9fe0bf83f236b3df8942a8511ddc7208876ed734988",
+      "status": "verified"
+    },
+    {
+      "filename": "FINAL_SUBMISSION_CHECKLIST.md",
+      "repository_path": "docs/FINAL_SUBMISSION_CHECKLIST.md",
+      "bytes": 4467,
+      "sha256": "723c236d98bd70ddfc27ae619f680b7915ee47360ea55e0f85694539e30b1606",
+      "status": "verified"
+    },
+    {
+      "filename": "INSTALLATION_GUIDE.md",
+      "repository_path": "docs/INSTALLATION_GUIDE.md",
+      "bytes": 9724,
+      "sha256": "ecbdb46d66ca183d91b4e0a6d7219e42cc9fa9278bee07ac1e6a211b79e53c87",
+      "status": "verified"
+    },
+    {
+      "filename": "Source_Code_Link.txt",
+      "repository_path": null,
+      "bytes": 711,
+      "sha256": "97206ed9527da7cdb9358c4e0980927c5e7848f934564298bfcc518c2793a07a",
+      "status": "branch_and_commit_verified",
+      "location": "package_only"
+    }
+  ],
+  "manifest": {
+    "filename": "FINAL_DELIVERABLE_MANIFEST.json",
+    "repository_path": "docs/FINAL_DELIVERABLE_MANIFEST.json",
+    "hash_record": "docs/phase_f9_final_submission_preparation.md",
+    "self_hash_included": false
+  },
+  "archive": {
+    "filename": "TerraSpectra_Final_Submission.zip",
+    "member_count": 10,
+    "source_archive_included": false,
+    "verification_record": "docs/phase_f9_final_submission_preparation.md"
+  },
+  "deferred_video": {
+    "status": "intentionally_deferred",
+    "filename": "TerraSpectra_Final_Demonstration.mp4",
+    "packaged": false
+  },
+  "limits": [
+    "VINIoT classification is exploratory and saved-specimen replay has no independent prospective validation.",
+    "Spatial and temporal experiments are synthetic.",
+    "Independent real disease segmentation and three-week forecasting remain unverified.",
+    "Projected-grid spectral anomaly area does not quantify infected acreage.",
+    "Public disease inference remains disabled.",
+    "External deployment requires authorization and additional security controls. Dependency advisory coverage is incomplete.",
+    "The supported demonstration uses loopback and one backend worker."
+  ]
+}

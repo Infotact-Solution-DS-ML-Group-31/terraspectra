@@ -1,0 +1,11 @@
+README.md
+docs/FINAL_DELIVERABLE_MANIFEST.json
+docs/FINAL_DEMO_GUIDE.md
+docs/FINAL_DEMO_SCRIPT.md
+docs/FINAL_SUBMISSION_CHECKLIST.md
+docs/phase_f9_checkpoint_allowlist.txt
+docs/phase_f9_final_submission_preparation.md
+docs/reports/TerraSpectra_Final_Presentation.pdf
+docs/reports/TerraSpectra_Final_Presentation.pptx
+docs/reports/TerraSpectra_Final_Report.docx
+docs/reports/TerraSpectra_Final_Report.pdf
